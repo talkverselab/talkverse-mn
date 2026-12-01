@@ -54,9 +54,15 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 <li>전체 빈도 합의 55%·60%를 넘기 직전 순위가 L0A·L0B 끝입니다.</li>
 <li>L0를 뺀 나머지를 100%로 놓고 55% 직전이 L1 끝입니다.</li>
 <li>L0·L1을 뺀 나머지를 100%로 놓고 60·70·80% 직전이 L2·L3·L4 끝입니다. 그 뒤는 「L4 밖」입니다.</li>
-<li>세는 단위: 격접사·어미를 각각 한 토큰으로, 용언은 어간(기본형)으로 셉니다. 2026-11-03 산출과 같은 규칙입니다.</li>
+<li>세는 단위: 모든 어형을 형태소 사전으로 기본형에 묶고, 격접사·어미는 각각 한 토큰으로 셉니다. 사전에 없는 꼴(사람 이름·오타·소리)은 셈에서 뺐습니다.</li>
 </ul>
 <p class="note" id="basis"></p>
+</section>
+
+<section>
+<h2>세는 법에 따른 차이</h2>
+<div class="scroll"><table id="cmp"></table></div>
+<p class="sub" id="cmpnote"></p>
 </section>
 
 <section>
@@ -67,9 +73,9 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 
 <section>
 <h2>누적 곡선</h2>
-<div class="chart" id="c1"><h3>L0 포함 — 전체 누적 (1~700위)</h3></div>
-<div class="chart" id="c2"><h3>L0 제외 — 나머지를 100%로 (71위부터)</h3></div>
-<div class="chart" id="c3"><h3>L0·L1 제외 — 나머지를 100%로 (644위부터)</h3></div>
+<div class="chart" id="c1"><h3>L0 포함 — 전체 누적</h3></div>
+<div class="chart" id="c2"><h3>L0 제외 — 나머지를 100%로</h3></div>
+<div class="chart" id="c3"><h3>L0·L1 제외 — 나머지를 100%로</h3></div>
 <p class="sub">점선이 끊는 자리입니다. 그래프 위에 손가락이나 마우스를 올리면 순위와 누적 값이 나옵니다.</p>
 </section>
 
@@ -82,7 +88,7 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 
 <section>
 <h2>구간별 낱말</h2>
-<p class="sub">순위 · 낱말 · 독음 · 뜻 · 횟수. 뜻은 앱 단어장(1,500)에 있는 낱말만 붙였고, 독음은 자동 변환이라 틀릴 수 있습니다. 「-」로 끝나는 것은 용언 어간, 「-」로 시작하는 것은 접사입니다.</p>
+<p class="sub">순위 · 낱말 · 독음 · 뜻 · 횟수. 뜻은 앱 단어장(1,500)에 있는 낱말만 붙였고, 독음은 자동 변환이라 틀릴 수 있습니다. 「-」로 끝나는 것은 용언 어간, 「-」로 시작하는 것은 접사입니다. ё 는 е 로 합쳐 적었습니다.</p>
 <div id="lists" style="display:flex;flex-direction:column;gap:8px"></div>
 </section>
 
@@ -90,8 +96,8 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 <h2>읽을 때 주의</h2>
 <ul>
 <li>말뭉치가 작습니다(자막 34편, 약 27만 토큰, 번역 자막이 대부분). 자국 작품 대사 말뭉치가 없어 신뢰도가 낮습니다.</li>
-<li>L3·L4는 말뭉치에 5번 안팎만 나온 낱말들이라 경계가 우연에 크게 좌우됩니다. 더 큰 말뭉치가 생기면 다시 계산해야 합니다.</li>
-<li>낱말 쪼개기는 규칙 기반 근사입니다. 접사를 지나치게 떼거나 못 떼는 경우가 있습니다.</li>
+<li>L3·L4는 말뭉치에 몇 번만 나온 낱말들이라 경계가 우연에 크게 좌우됩니다. 더 큰 말뭉치가 생기면 다시 계산해야 합니다.</li>
+<li>기본형 묶기는 맞춤법 사전의 어간 분석을 따랐습니다. 같은 글자의 체언과 용언 어간(예: гар 손 / гар- 나가다)은 따로 셉니다. 접사 토큰은 떼어 낸 꼬리를 알려진 접사 꼴로 읽은 것이라 일부는 놓칩니다.</li>
 <li>회화의 사람 이름·지명은 빈도표에 없어 「모르는 낱말」로 셉니다. 그래서 통째로 읽히는 줄 비율이 실제보다 낮게 나옵니다.</li>
 </ul>
 </section>
@@ -100,7 +106,9 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 const D=/*DATA*/;
 const $=s=>document.querySelector(s),f=n=>n.toLocaleString('ko-KR');
 $('#ends').innerHTML=D.levels.map(l=>`<div><b>${f(l.to)}</b><span>${l.level} 끝 순위</span></div>`).join('');
-$('#basis').textContent=`토큰 ${f(D.tokens)}개 · 낱말 종류 ${f(D.types)}개. 옛 방식(전체 누적 55·60·70·80%)의 끝 순위는 ${D.old.join('·')}였고, 같은 표로 다시 계산해 그대로 나오는 것을 확인했습니다.`;
+$('#basis').textContent=`토큰 ${f(D.tokens)}개 · 종류 ${f(D.types)}개(기본형 + 접사). 원래 낱말 ${f(D.rawTokens)}개 중 사전에 없는 꼴 ${D.dropped}%를 뺐습니다. 접사·어미는 상위 100위 안에 ${D.affTop100}개, 토큰의 ${D.affShare}%입니다.`;
+$('#cmp').innerHTML='<tr><th>세는 법</th><th>종류 수</th>'+D.levels.map(l=>`<th>${l.level} 끝</th>`).join('')+'</tr>'+[['기본형 + 접사 토큰 (이 문서의 기준)',D.types,D.ends],['기본형만 (접사는 안 셈)',D.wordOnly.types,D.wordOnly.ends],['고치기 전 — 규칙으로만 쪼갬',11779,D.prev]].map(([n,t,e])=>`<tr><td>${n}</td><td class="num">${f(t)}</td>`+e.map(x=>`<td class="num">${f(x)}</td>`).join('')+'</tr>').join('');
+$('#cmpnote').textContent='처음 올린 값(맨 아래 줄)은 같은 낱말의 어형이 따로 세어져 뒤 구간이 부풀어 있었습니다. 기본형으로 묶어 다시 계산했습니다. 접사를 토큰으로 세면 앞 구간(L0)을 접사가 채워 끝 순위가 앞당겨집니다.';
 $('#main').innerHTML='<tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당</th><th>회화에서 아는 낱말</th><th>통째로 읽히는 줄</th></tr>'+D.levels.map(l=>`<tr><td>${l.level}</td><td class="num">${f(l.from)}~${f(l.to)}</td><td class="num">${f(l.words)}</td><td class="num">${l.share.toFixed(2)}%p</td><td class="num">${l.cum.toFixed(1)}%</td><td class="num">${l.per100.toFixed(2)}%p</td><td class="num">${l.talkKnown.toFixed(1)}%</td><td class="num">${l.talkLines.toFixed(1)}%</td></tr>`).join('');
 const names=D.levels.map(l=>l.level),reg={R1:'회화 L1 (내부 R1)',R2:'회화 L2 (내부 R2)',R3:'회화 L3 (내부 R3)'};
 $('#talk').innerHTML='<tr><th>회화 단계</th><th>턴 수</th>'+names.map(n=>`<th>${n}까지 알면</th>`).join('')+'</tr>'+Object.entries(D.talk.byRegion).map(([k,v])=>`<tr><td>${reg[k]||k}</td><td class="num">${f(v.lines)}</td>`+v.known.map((x,i)=>`<td class="num">${x.toFixed(1)}% <span style="color:var(--sub)">/ ${v.full[i].toFixed(1)}%</span></td>`).join('')+'</tr>').join('');
@@ -125,9 +133,9 @@ function chart(id,pts,x0,x1,cuts,base){
  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{hair.hidden=dot.hidden=tip.hidden=true});
 }
 const E=D.ends;
-chart('#c1',D.curves.all,1,700,[[E[0],'L0A'],[E[1],'L0B'],[E[2],'L1']],'전체 누적');
-chart('#c2',D.curves.noL0,E[1]+1,3000,[[E[2],'L1']],'L0 제외 누적');
-chart('#c3',D.curves.noL0L1,E[2]+1,6000,[[E[3],'L2'],[E[4],'L3'],[E[5],'L4']],'L0·L1 제외 누적');
+chart('#c1',D.curves.all,1,Math.ceil(E[2]*1.6/100)*100,[[E[0],'L0A'],[E[1],'L0B'],[E[2],'L1']],'전체 누적');
+chart('#c2',D.curves.noL0,E[1]+1,Math.ceil(E[3]*1.4/100)*100,[[E[2],'L1']],'L0 제외 누적');
+chart('#c3',D.curves.noL0L1,E[2]+1,Math.ceil(E[5]*1.3/100)*100,[[E[3],'L2'],[E[4],'L3'],[E[5],'L4']],'L0·L1 제외 누적');
 $('#lists').innerHTML=D.levels.map((l,i)=>`<details data-i="${i}"><summary>${l.level}<span>${f(l.from)}~${f(l.to)}위 · ${f(l.words)}개 · 회화에 나온 것 ${l.talkHas.toFixed(1)}%</span></summary><div class="words"><p class="sub" style="padding:10px 12px">불러오는 중…</p></div></details>`).join('');
 let words=null;
 document.querySelectorAll('#lists details').forEach(d=>d.addEventListener('toggle',async()=>{

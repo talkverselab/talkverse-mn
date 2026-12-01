@@ -3,7 +3,8 @@
 
   python3 tools/freq/cliff_mn.py            → data/freq/cliff_analysis_mn.json (+ data/freq/mn_freq.csv 다시 만듦)
 
-- 빈도표: data/freq/mn_wordforms.json(낱말꼴별 횟수) → 격접사·어미를 각각 한 토큰, 용언은 어간(기본형)으로 — 2026-11-03 재산출과 같은 규칙(49·71·185·522 재현).
+- 빈도표: data/freq/mn_wordforms.json(낱말꼴별 횟수) → data/freq/mn_lemma_map.json(형태소 사전으로 기본형에 묶음, tools/freq/lemma_map_mn.py)으로 기본형 + 접사 토큰. 사전에 없는 꼴(이름·오타)은 뺀다.
+  옛 규칙 기반 쪼개기(split, 2026-11-03 — 49·71·185·522)는 어형이 안 묶여 뒤 구간이 부풀었다(12-01 사용자 지적).
 - 회화: app/assets/data/dialogues/R*/ 150편을 같은 규칙으로 쪼개 순위와 맞춘다. 줄 = 한 턴, 구두점·{name} 제거.
 - 분석만. 앱의 구간·단원·기록 키는 바꾸지 않는다.
 """
@@ -53,9 +54,19 @@ def split(w):
     return ((vstem(s) + '-') if verbal else s), sufs
 
 
+LEMMA = None
+WORD_ONLY = False
+
+
 def tokens(w):
-    b, sufs = split(w)
-    return [b] + ['-' + k.replace('dat1', 'dat') for k in sufs]
+    """낱말꼴 → 토큰(기본형 + 접사). 사전에 없는 꼴은 [] (셈에서 뺌). WORD_ONLY 면 기본형만."""
+    global LEMMA
+    if LEMMA is None:
+        LEMMA = json.load(open(ROOT / 'data/freq/mn_lemma_map.json', encoding='utf-8'))
+    t = LEMMA.get(w)
+    if not t:
+        return []
+    return t[:1] if WORD_ONLY else t
 
 
 def ends(f, start, targets):
@@ -67,15 +78,19 @@ def ends(f, start, targets):
     return out
 
 
-def main():
+def main(save=True):
     cnt = json.load(open(ROOT / 'data/freq/mn_wordforms.json', encoding='utf-8'))
     T = collections.Counter()
+    dropped = sum(c for w, c in cnt.items() if not tokens(w)); raw = sum(cnt.values())
     for w, c in cnt.items():
         for t in tokens(w):
             T[t] += c
     r = T.most_common()
-    with open(ROOT / 'data/freq/mn_freq.csv', 'w', newline='', encoding='utf-8') as fh:
-        csv.writer(fh).writerows([['word', 'freq']] + [list(x) for x in r])
+    if save:
+        with open(ROOT / 'data/freq/mn_freq.csv', 'w', newline='', encoding='utf-8') as fh:
+            csv.writer(fh).writerows([['word', 'freq']] + [list(x) for x in r])
+    if not save:
+        a, b = ends(f := [c for _, c in r], 0, [55, 60]); (l1,) = ends(f, b, [55]); return [a, b, l1, *ends(f, l1, [60, 70, 80])], len(r), sum(f)
     f = [c for _, c in r]; tot = sum(f); rank = {k: i + 1 for i, (k, _) in enumerate(r)}
     a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3, l4 = ends(f, l1, [60, 70, 80])
     names = ['L0A', 'L0B', 'L1', 'L2', 'L3', 'L4']; E = [a, b, l1, l2, l3, l4]
@@ -85,6 +100,8 @@ def main():
     gloss = {}
     for row in csv.DictReader(open(ROOT / 'app/assets/data/freq/mn_words.csv', encoding='utf-8')):
         w = row['word'].lower().replace('ё', 'е'); cands = [w, split(w)[0]]
+        if w.endswith('х'):
+            cands += [w[:-1] + '-', w[:-2] + '-']
         if w.endswith('х'):
             cands += [vstem(w[:-1]) + '-', w[:-1] + '-'] + [vstem(w[:-2]) + '-', w[:-2] + '-']
         for c in cands:
@@ -104,7 +121,7 @@ def main():
         d = json.load(open(p, encoding='utf-8'))
         for t in d['turns']:
             ws = re.findall(r'[А-Яа-яЁёӨөҮү]+', re.sub(r'\{[a-z_]+\}', ' ', t['tl']))
-            tk = [x for w in ws for x in tokens(w.lower().replace('ё', 'е'))]
+            tk = [x for w in ws for x in (tokens(w.lower().replace('ё', 'е')) or ['?'])]
             if tk:
                 lv = [lev_of(rank[x]) if x in rank else 6 for x in tk]
                 lines.append((d['region'], lv))
@@ -136,11 +153,17 @@ def main():
             if (i - start) < 60 or (i - start) % max(1, (len(f) - start) // 400) == 0 or i + 1 in E or i == len(f) - 1:
                 pts.append([i + 1, round(s / base * 100, 2)])
         return pts
-    out = {'tokens': tot, 'types': len(r), 'ends': E, 'old': [49, 71, 185, 522], 'levels': out_levels, 'talk': {'episodes': 150, 'lines': len(lines), 'tokens': ntok, 'byRegion': by_region},
+    global WORD_ONLY
+    WORD_ONLY = True; wo = main(save=False); WORD_ONLY = False
+    top100 = sum(k.startswith('-') and k[1:] in AFF_KO for k, _ in r[:100])
+    affshare = round(sum(c for k, c in r if k.startswith('-') and k[1:] in AFF_KO) / tot * 100, 1)
+    out = {'tokens': tot, 'types': len(r), 'ends': E, 'old': [49, 71, 185, 522], 'prev': [48, 70, 643, 2420, 3233, 4550], 'rawTokens': raw, 'dropped': round(dropped / raw * 100, 1),
+           'wordOnly': {'ends': wo[0], 'types': wo[1], 'tokens': wo[2]}, 'affTop100': top100, 'affShare': affshare, 'levels': out_levels, 'talk': {'episodes': 150, 'lines': len(lines), 'tokens': ntok, 'byRegion': by_region},
            'curves': {'all': curve(0), 'noL0': curve(b), 'noL0L1': curve(l1)}, 'glossed': len(gloss)}
     (ROOT / 'data/freq/cliff_analysis_mn.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     for l in out_levels:
         print(l['level'], f"{l['from']}~{l['to']}", l['words'], l['share'], l['cum'], l['per100'], '회화', l['talkKnown'], l['talkLines'], l['talkHas'])
+    print('word-only', wo, 'aff top100', top100, 'aff share', affshare, 'dropped', out['dropped'])
     print(by_region, 'gloss', len(gloss), 'freq≤2 from rank', next(i + 1 for i, c in enumerate(f) if c <= 2), 'freq1 from', next(i + 1 for i, c in enumerate(f) if c <= 1))
 
 

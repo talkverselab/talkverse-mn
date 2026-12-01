@@ -8,7 +8,7 @@ out = R / 'data/freq/artifact'
 (out / 'words.json').write_text(json.dumps([{'level': l['level'], 'list': l['list']} for l in A['levels']], ensure_ascii=False), encoding='utf-8')
 E = A['ends']
 data = {'levels': [{k: v for k, v in l.items() if k != 'list'} for l in A['levels']], 'ends': E, 'old': A['old'], 'tokens': A['tokens'], 'types': A['types'],
-        'talk': A['talk'], 'curves': A['curves'], 'glossed': A['glossed']}
+        'talk': A['talk'], 'curves': A['curves'], 'glossed': A['glossed'], **{k: A[k] for k in ('prev', 'rawTokens', 'dropped', 'wordOnly', 'affTop100', 'affShare')}}
 html = (R / 'tools/freq/cliff_artifact_mn.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False))
 (out / 'index.html').write_text(html, encoding='utf-8')
 print(len(html), (out / 'words.json').stat().st_size)
