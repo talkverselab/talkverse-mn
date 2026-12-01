@@ -8,7 +8,7 @@ import '../services/dialogue_service.dart';
 
 /// 이용권 — Talkverse 계정 이용권(lang 'mn', auth.talkverse.uk) 또는 이 기기에서 산·복원한 스토어 구매(lang_mn_* · all_*).
 /// 무료·유료 범위 = `~/talkverse/PAYWALL_SPEC.md` §2(2026-11-23 사용자 「1 2 모두 진행」, 범위는 uk 의 정함):
-/// 무료 = 커리큘럼 1단계·회화 1단계(R0·R1)·글자/발음/단어 기본·문법 앞 2스텝·언어감각 1급. 유료 = 그 밖. 잠긴 곳은 숨기지 않고 자물쇠 → 결제 화면.
+/// 무료 = 커리큘럼 1단계·회화 1단계(R0·R1)·글자/발음/단어 기본·문법 앞 2스텝·언어감각 S1~S5(사용자 11-29). 유료 = 그 밖. 잠긴 곳은 숨기지 않고 자물쇠 → 결제 화면.
 class Entitlement {
   Entitlement._();
   static const lang = 'mn';
@@ -27,7 +27,7 @@ class Entitlement {
   /// 회화 레벨(R*) 묶음이 무료인가(목록 머리 자물쇠용).
   static bool regionFree(String region) => const {'R0', 'R1', 'L1'}.contains(region);
 
-  /// 문법 스텝·언어감각 급의 무료 한도(서버 커리큘럼 JSON freeSteps·freeSenseLevels, 없으면 2·1). [index] 는 0부터.
+  /// 문법 스텝·언어감각 급의 무료 한도(서버 커리큘럼 JSON freeSteps·freeSenseLevels, 없으면 2·5). [index] 는 0부터.
   static bool grammarStepFree(int index) => index < CurriculumStages.instance.freeSteps;
   static bool senseLevelFree(int index) => index < CurriculumStages.instance.freeSenseLevels;
 

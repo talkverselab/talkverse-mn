@@ -6,6 +6,20 @@ const int kWordCap = 1500;
 const double kWordCapPct = 89.2;
 const int kUnit = 20;
 
+/// 화면 이름: 절벽 구간 R1~R5 → L0A·L0B·L1·L2·L3(사용자 12-01, 기준 vi 579c4b4 — L0 문장 과정이 앞 두 구간을 함께 덮음).
+/// 내부 키(R1~R5·편 id·경로·열람 기록 page id)는 그대로, 글자만.
+const List<String> kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+String cliffLabel(String region) {
+  final n = region.startsWith('R') ? int.tryParse(region.substring(1)) : null;
+  return n != null && n >= 1 && n <= kCliffNames.length ? kCliffNames[n - 1] : region;
+}
+
+/// 화면 이름: 회화 단계 내부 키 R1~R4 → L1~L4(번호 그대로, 절벽 구간과 다른 대응). 옛 이야기(내부 키 `L1`)는 이름만 보이게 빈 글자.
+String talkLabel(String region) => region.startsWith('R') ? 'L${region.substring(1)}' : '';
+
+/// 화면 이름: 언어감각 급 id L1~L10 → S1~S10(S = 세션). 내부 id 는 그대로.
+String senseLabel(String id) => id.startsWith('L') ? 'S${id.substring(1)}' : id;
+
 String regionOf(int rank) {
   for (var i = 0; i < kCliffs.length; i++) {
     if (rank <= kCliffs[i]) return 'R${i + 1}';

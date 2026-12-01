@@ -43,9 +43,9 @@ class EpisodeCatalog {
   static const List<String> levels = ['L1', 'L2', 'L3'];
 
   static Map<String, String> get levelLabels => {
-    'L1': tr('L1 스토리 — 첫 만남'),
-    'L2': tr('L2 일상 챗'),
-    'L3': tr('L3 내러티브'),
+    'L1': tr('이야기 — 첫 만남'),
+    'L2': tr('일상 챗'),
+    'L3': tr('내러티브'),
   };
 
   List<EpisodeMeta> forLevel(String level) => _byLevel[level] ?? const [];
@@ -163,7 +163,7 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
     return Scaffold(
       backgroundColor: AppColors.cal,
       appBar: AppBar(
-        title: Text('${widget.meta.level} · ${widget.meta.title}'),
+        title: Text('${tr('이야기')} · ${widget.meta.title}'),
         actions: [
           IconButton(
             tooltip: tr('문장 카드로 연습'),

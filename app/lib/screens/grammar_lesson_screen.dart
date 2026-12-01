@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../services/usage.dart';
 import '../data/entitlement.dart';
 import '../core/theme.dart';
 import '../services/ko_reading.dart';
@@ -70,6 +71,11 @@ class GrammarHubScreen extends StatefulWidget {
 class _GrammarHubScreenState extends State<GrammarHubScreen> {
   List<GrammarLesson>? _lessons;
 
+  void _openStep(GrammarLesson l, Widget screen) {
+    Usage.grammar(l.number);
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -108,15 +114,9 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
                           trailing: IconButton(
                             tooltip: tr('테스트'),
                             icon: const Icon(Icons.quiz, color: AppColors.rojo),
-                            onPressed: () => Entitlement.guard(context, Entitlement.grammarStepFree(i), () => Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => GrammarTestScreen(lesson: l)),
-                            )),
+                            onPressed: () => Entitlement.guard(context, Entitlement.grammarStepFree(i), () => _openStep(l, GrammarTestScreen(lesson: l))),
                           ),
-                          onTap: () => Entitlement.guard(context, Entitlement.grammarStepFree(i), () => Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => GrammarLessonScreen(lesson: l)),
-                          )),
+                          onTap: () => Entitlement.guard(context, Entitlement.grammarStepFree(i), () => _openStep(l, GrammarLessonScreen(lesson: l))),
                         ),
                       ),
                   ],

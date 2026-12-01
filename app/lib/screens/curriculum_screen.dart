@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../services/usage.dart';
+import '../core/cliff.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
@@ -174,7 +176,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
             onTap: () => _setLevel(lv),
             selected: _st.level == lv,
             child: Row(children: [
-              TileBadge(text: lv, size: 40, color: AppColors.rojo),
+              TileBadge(text: lv.startsWith('R') ? talkLabel(lv) : lv, size: 40, color: AppColors.rojo),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -456,6 +458,12 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
   bool _stop = false;
 
   Dialogue get d => widget.dialogue;
+
+  @override
+  void initState() {
+    super.initState();
+    Usage.dialogue(d);
+  }
 
   @override
   void dispose() {

@@ -4,6 +4,13 @@
 
 
 
+## 2026-12-01 — 절벽 구간 L0A~L3 · VI_STANDARD 맞춤
+- §1 화면 글자: 절벽 R1~R5 → L0A·L0B·L1·L2·L3(`cliffLabel`), 회화 R1~R3 → L1~L3(`talkLabel`, 번호 그대로). 옛 이야기(내부 키 `L1`)는 배지 없이 「이야기」. 내부 키·경로·편 id 그대로. **회화와 구간 어긋남(낱말 몇 % 읽히나)은 아직 안 잼.**
+- §2 언어감각 S1~S10(`senseLabel`, id 는 L 그대로). §3 무료 S5: `curriculum_mn.json` rev 4(서버 3)·freeSenseLevels 5, 결제 화면 문구는 그 값에서.
+- §4 열람 기록: `lib/usage_log.dart`(공용 v2 복사)·`services/usage.dart`, 화면 ID = 편 id · sense/<회 id> · grammar/lesson<번호>, 「내 정보」 열람률, 결제 화면 한 줄. 목록 `app/tool/usage_catalog.json`(174 = free 104·pro 70, `python3 tools/usage_catalog.py`) — 올리기는 uk.
+- §5 새로 할 것 없음(녹음 2984줄 일치는 11-23 확인, 없는 줄은 앱 음성). §6 해당 없음(맞춤 회화 메뉴 숨김).
+- 남은 것: 홈에 옛 템플릿 글자(「¡Hola!」「Minjun & Lucía」) 남아 있음 — 고치지 않음.
+
 ## 2026-11-23 — 세션 종료(허브 「심사 완료 검토까지 간 세션 종료」) · 지금 상태
 - **회화 150편 끝**: Grok 판 → Gemini 4 Neon 검수 138/138(지적 71편 + 30편) → Grok 이 지적 줄만 고침(줄별 대조, 다른 줄 손상은 버림) → R1 7·R2 9 낱말 넘은 줄 Grok 줄이기 → 대사에 없는 표현 목록 정리. 검사 오류 0·턴 잠금 경고 0. Azure 음성 2984줄 = 지금 대사.
 - **서버 원고 rev 6**(작업 기록 칸 review 를 묶음·공개 원고에서 뺌 → `data/review/meta/<편id>.json`, grok_io·apply_fix 도 그쪽에 씀).

@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../services/usage.dart';
 import '../services/script_sync.dart';
 
+import '../core/cliff.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
@@ -136,7 +138,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
         child: Row(children: [
           Expanded(
-            child: Text('${lv['id']}  ${lv['title']}',
+            child: Text('${senseLabel('${lv['id']}')}  ${lv['title']}',
                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
           ),
           if (!Entitlement.premium && !Entitlement.senseLevelFree((d['levels'] as List).indexOf(lv))) const LockBadge(),
@@ -220,7 +222,9 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
   void initState() {
     super.initState();
     SenseCourse.load().then((d) {
-      if (mounted) setState(() => _all = SenseCourse.flat(d));
+      if (!mounted) return;
+      setState(() => _all = SenseCourse.flat(d));
+      Usage.sense('${_all![widget.index].$2['id']}');
     });
   }
 
@@ -260,7 +264,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${lv['id']} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
+        title: Text('${senseLabel('${lv['id']}')} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
         actions: const [KoReadingToggleAction()],
       ),
       body: ListView(

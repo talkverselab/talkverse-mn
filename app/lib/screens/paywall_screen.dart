@@ -5,6 +5,8 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../data/account.dart';
 import '../data/purchase.dart';
+import '../services/curriculum_service.dart';
+import '../services/usage.dart';
 import '../widgets/legal_links.dart';
 import 'custom_script_screen.dart' show kCustomScriptLive;
 import 'login_screen.dart';
@@ -75,10 +77,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   // 이용권으로 열리는 것(PAYWALL_SPEC §2 유료 목록 그대로)
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
                   _row(Icons.check_circle, tr('회화 2단계 이상 편 전부')),
-                  _row(Icons.check_circle, tr('문법 3스텝부터 · 언어감각 익히기 2급부터')),
+                  _row(Icons.check_circle, trf('문법 {0}스텝부터 · 언어감각 익히기 S{1}부터', [CurriculumStages.instance.freeSteps + 1, CurriculumStages.instance.freeSenseLevels + 1])),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
-                  _row(Icons.check_circle_outline, tr('무료: 커리큘럼·회화 1단계, 글자·발음·단어, 문법 1~2스텝, 언어감각 1급'), muted: true),
+                  _row(Icons.check_circle_outline, trf('무료: 커리큘럼·회화 1단계, 글자·발음·단어, 문법 1~{0}스텝, 언어감각 S1~S{1}', [CurriculumStages.instance.freeSteps, CurriculumStages.instance.freeSenseLevels]), muted: true),
                   if (Purchase.loadState.value == 'failed' || (Purchase.loadState.value == 'ok' && Purchase.products.value.isEmpty))
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -154,6 +156,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4),
                   ),
+                  Text(tr(Usage.storeRefundLine), textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
                   const LegalLinks(),
                 ]),
               ),

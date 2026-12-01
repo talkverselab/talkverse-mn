@@ -349,7 +349,7 @@ class _TodayMissionState extends State<_TodayMission> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              meta.level == 'L1' ? 'PRINCIPIANTE 1' : meta.level,
+              tr('이야기'),
               style: const TextStyle(
                 color: AppColors.gualdaBright,
                 fontSize: 11,
@@ -359,7 +359,7 @@ class _TodayMissionState extends State<_TodayMission> {
             ),
             const SizedBox(height: 6),
             Text(
-              '${meta.level} · ${meta.title}',
+              meta.title,
               style: const TextStyle(
                 color: AppColors.cal,
                 fontSize: 19,
@@ -429,7 +429,7 @@ class _MenuGrid extends StatelessWidget {
             builder: (_) => const CustomScriptScreen()),
       ]),
       (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: 'R1~R5', badge: 'F', color: AppColors.mongol,
+        _MenuItem(label: tr('절벽 단어'), sub: 'L0A~L3', badge: 'F', color: AppColors.mongol,
           builder: (_) => const WordFreqScreen()),
         _MenuItem(label: tr('주제 단어'), sub: 'Үг', badge: 'W', color: AppColors.oliva,
           builder: (_) => const TopicVocabScreen()),

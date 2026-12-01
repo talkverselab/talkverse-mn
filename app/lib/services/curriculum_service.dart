@@ -336,8 +336,8 @@ class CurriculumStages {
 
   int rev = 0;
   List<CurriculumStage>? stages; // null = JSON 없음 → 회화 레벨(R*)로
-  /// 무료 한도(PAYWALL_SPEC §2) — 문법 스텝 앞 N개, 언어감각 앞 N급. JSON 최상위 값, 없으면 2·1.
-  int freeSteps = 2, freeSenseLevels = 1;
+  /// 무료 한도(PAYWALL_SPEC §2) — 문법 스텝 앞 N개, 언어감각 앞 N급. JSON 최상위 값, 없으면 2·5(S5 통일, 사용자 11-29).
+  int freeSteps = 2, freeSenseLevels = 5;
   Future<void>? _loading;
 
   /// 시험용 — 받은 JSON 을 바로 넣는다.
@@ -356,7 +356,7 @@ class CurriculumStages {
 
   void _limits(Map<String, dynamic>? j) {
     freeSteps = (j?['freeSteps'] as num?)?.toInt() ?? 2;
-    freeSenseLevels = (j?['freeSenseLevels'] as num?)?.toInt() ?? 1;
+    freeSenseLevels = (j?['freeSenseLevels'] as num?)?.toInt() ?? 5;
   }
 
   Future<void> _load() async {

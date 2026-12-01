@@ -41,7 +41,7 @@ void aboutFits(double width) => testWidgets('About screen fits at $width', (t) a
       addTearDown(t.view.reset);
       await t.pumpWidget(MaterialApp(theme: AppTheme.light(), home: const AboutScreen()));
       await t.pump();
-      expect(find.text('R5'), findsOneWidget);
+      expect(find.text('L3'), findsWidgets);
       expect(find.text('523-1500'), findsOneWidget);
       expect(t.takeException(), isNull);
     });

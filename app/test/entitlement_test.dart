@@ -14,7 +14,7 @@ void main() {
   SharedPreferences.setMockInitialValues({});
   tearDown(() => Purchase.owned.value = const {});
 
-  test('묶음 커리큘럼 rev 2: 1단계만 무료, 문법 2스텝·언어감각 1급 무료', () async {
+  test('묶음 커리큘럼 rev 2: 1단계만 무료, 문법 2스텝·언어감각 S5 까지 무료', () async {
     await DialogueService.instance.ensureLoaded();
     final raw = json.decode(File('assets/data/curriculum_mn.json').readAsStringSync()) as Map<String, dynamic>;
     expect(raw['rev'], greaterThanOrEqualTo(2));
@@ -25,8 +25,8 @@ void main() {
     expect(svc.levelFree('3'), isFalse);
     expect(Entitlement.grammarStepFree(1), isTrue);
     expect(Entitlement.grammarStepFree(2), isFalse);
-    expect(Entitlement.senseLevelFree(0), isTrue);
-    expect(Entitlement.senseLevelFree(1), isFalse);
+    expect(Entitlement.senseLevelFree(4), isTrue);
+    expect(Entitlement.senseLevelFree(5), isFalse);
     final r1 = DialogueService.instance.list(region: 'R1').first, r2 = DialogueService.instance.list(region: 'R2').first;
     expect(Entitlement.dialogueFree(r1), isTrue);
     expect(Entitlement.dialogueFree(r2), isFalse);

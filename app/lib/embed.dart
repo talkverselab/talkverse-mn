@@ -9,6 +9,7 @@ import 'data/db/seed_loader.dart';
 import 'data/purchase.dart';
 import 'screens/main_screen.dart';
 import 'screens/sync_screen.dart';
+import 'services/usage.dart';
 import 'services/achievement_service.dart';
 import 'services/content_sync.dart';
 import 'services/ko_reading.dart';
@@ -41,6 +42,7 @@ Future<void> embedInit({bool standalone = false}) async {
   await LearnerPrefs.load(); // 학습자 이름·성별 — 화자 A 의 목소리·{name}
   await AchievementService.instance.load(); // 성과(편 완주·그림 카드)
   Account.load(); // Talkverse ID — 저장된 로그인 표시 + 뒤에서 토큰 갱신(기다리지 않음)
+  Usage.init().ignore(); // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱에는 영향 없음
   // 통합 앱이면 스토어 구매 스트림은 공용 결제가 듣고 이 언어 상품만 Purchase.onPurchaseUpdates 로 넘긴다
   Purchase.ownStream = standalone;
   Purchase.configure('mn', kMnPlans); // 상품 ID·가격 = ~/talkverse/PRICING.md(2026-11-09 사용자 확정)

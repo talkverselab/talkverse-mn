@@ -120,7 +120,7 @@ class _KeyboardScreenState extends State<KeyboardScreen> {
                 child: Column(children: [
                   Wrap(spacing: 6, children: [
                     for (final r in ['R1', 'R2', 'R3', 'R4', 'R5'])
-                      ChoiceChip(label: Text(r), selected: _region == r, showCheckmark: false, onSelected: (_) => _pick(r)),
+                      ChoiceChip(label: Text(cliffLabel(r)), selected: _region == r, showCheckmark: false, onSelected: (_) => _pick(r)),
                   ]),
                   const SizedBox(height: 14),
                   if (w != null)

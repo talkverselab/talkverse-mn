@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../services/usage.dart';
 import '../data/entitlement.dart';
+import '../core/cliff.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/pane.dart';
@@ -116,8 +118,10 @@ class _LevelHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
         child: Row(children: [
-          GradText(lv, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-          const SizedBox(width: 8),
+          if (talkLabel(lv).isNotEmpty) ...[
+            GradText(talkLabel(lv), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const SizedBox(width: 8),
+          ],
           Text(tr(DialogueService.levelKo[lv] ?? lv), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.sumi)),
           const SizedBox(width: 8),
           Text(trf('{0}편', [count]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
@@ -206,6 +210,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
   void initState() {
     super.initState();
     DialogueService.instance.setLastOpened(d.id);
+    Usage.dialogue(d);
   }
 
   @override
