@@ -9,6 +9,7 @@
 - §2 언어감각 S1~S10(`senseLabel`, id 는 L 그대로). §3 무료 S5: `curriculum_mn.json` rev 4(서버 3)·freeSenseLevels 5, 결제 화면 문구는 그 값에서.
 - §4 열람 기록: `lib/usage_log.dart`(공용 v2 복사)·`services/usage.dart`, 화면 ID = 편 id · sense/<회 id> · grammar/lesson<번호>, 「내 정보」 열람률, 결제 화면 한 줄. 목록 `app/tool/usage_catalog.json`(174 = free 104·pro 70, `python3 tools/usage_catalog.py`) — 올리기는 uk.
 - §5 새로 할 것 없음(녹음 2984줄 일치는 11-23 확인, 없는 줄은 앱 음성). §6 해당 없음(맞춤 회화 메뉴 숨김).
+- **절벽구간 분석(12-01 방식, 분석만 — 앱은 안 바꿈)**: 끝 순위 L0A 48 · L0B 70 · L1 643 · L2 2,420 · L3 3,233 · L4 4,550. 아티팩트 https://claude.ai/artifact/DcsW7NKrtsM8UczBSvXURu . 다시 만들기 `python3 tools/freq/cliff_mn.py && python3 tools/freq/cliff_artifact_mn.py`(빈도 원본 `data/freq/mn_wordforms.json`, 옛 49·71·185·522 재현). 회화 150편은 L1 까지 알면 낱말 78.9%·통째로 읽히는 줄 16.2%. 말뭉치가 작아 L3·L4 경계는 믿기 어려움.
 - 남은 것: 홈에 옛 템플릿 글자(「¡Hola!」「Minjun & Lucía」) 남아 있음 — 고치지 않음.
 
 ## 2026-11-23 — 세션 종료(허브 「심사 완료 검토까지 간 세션 종료」) · 지금 상태
