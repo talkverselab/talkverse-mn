@@ -36,7 +36,9 @@ def run(c):
         return 'BLOCKED' if 'google.com/sorry' in (c.ev('location.href') or '') else 'NOINPUT'
     # 2026-11-23: 「자동 모드」가 한도가 아니라 구글 로그아웃 화면이었다(uk 확인) — 「로그인」 단추가 보이면 LOGGEDOUT(재시도하지 않음)
     if c.ev("[...document.querySelectorAll('a,button')].filter(e=>/^(로그인|Sign in)$/.test((e.innerText||'').trim())).length>0&&!document.querySelector('[aria-label*=\"Google 계정\"],[aria-label*=\"Google Account\"]')"): return 'LOGGEDOUT'
-    if not any(x in model for x in ('Argon', 'Pro', 'Neon', '심층 분석')):
+    if os.environ.get('GEMINI_AUTO'):  # 자동 모드 그대로 보낸다(사용자 11-25 vi 창 「심층 분석 안해도 충분히 분석해줘」, uk 12-02) — 모델을 고르지 않음(결제 안내가 뜸)
+        pass
+    elif not any(x in model for x in ('Argon', 'Pro', 'Neon', '심층 분석')):
         # 2026-12-02: 새 탭은 늘 「자동」으로 열린다 — 이 탭에서 「심층 분석」을 고른다(한도면 메뉴에 「한도」 문구 → 그대로 BADMODEL)
         c.ev("(()=>{const b=[...document.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||'').includes('모드 선택'));if(b)b.click()})()"); time.sleep(2)
         st = c.ev("(()=>{const e=[...document.querySelectorAll('[role=menuitem],[role=menuitemradio],.mat-mdc-menu-item')].find(e=>e.innerText.includes('심층 분석'));if(!e)return 'none';const t=e.innerText.replace(/\\s+/g,' ');if(/한도/.test(t))return 'LIMIT';e.click();return 'ok'})()")
@@ -44,7 +46,8 @@ def run(c):
         if c.ev("/업그레이드/.test([...document.querySelectorAll('[role=dialog],mat-dialog-container,.cdk-overlay-pane')].map(e=>e.innerText).join(' '))"):
             return 'BADMODEL 업그레이드 안내 — 이 계정으로는 「심층 분석」을 고를 수 없음(요금제·한도, 사람이 확인)'
         if st != 'ok': return 'BADMODEL ' + model + ' ' + str(st)
-    if 'Lite' in model or not any(x in model for x in ('Argon', 'Pro', 'Neon', '심층 분석')): return 'BADMODEL ' + model  # 2026-11-22 Argon 이 목록에서 빠지고 「4 Neon」만 남음 — 최상위라 받음  # 2026-11-11 한도 뒤 Flash 로 떨어져 빈 답(오류 0) — Argon·Pro 만 받음
+    if not os.environ.get('GEMINI_AUTO') and ('Lite' in model or not any(x in model for x in ('Argon', 'Pro', 'Neon', '심층 분석'))): return 'BADMODEL ' + model  # 2026-11-22 Argon 이 목록에서 빠지고 「4 Neon」만 남음 — 최상위라 받음  # 2026-11-11 한도 뒤 Flash 로 떨어져 빈 답(오류 0) — Argon·Pro 만 받음
+    c.ev("document.title='[몽골어 mn] Gemini 검수 — '+document.title")  # 창 이름으로 어느 세션 것인지 보이게
     c.ev(BOX + ".focus()")
     c.call('Input.insertText', text=open(src, encoding='utf-8').read().strip()); time.sleep(1)
     for _ in range(5):
@@ -76,9 +79,26 @@ def run(c):
     return 'OK ' + dst
 
 
-tid = browser('Target.createTarget', url='https://gemini.google.com/app', background=True)['targetId']
+# 공용 크롬에서 다른 세션 탭과 섞이지 않게 자기 창을 따로 쓴다(사용자 12-02 「탭 나누자 헷갈린다」·「창이 계속 떠 있는 편이 좋아」).
+# 창 이름이 「[몽골어 mn]」으로 시작하는 창이 있으면 그 창을 다시 쓰고(새 대화로), 없으면 새 창을 연다. 끝나도 닫지 않는다 —
+# 작업을 다 마치면 `GEMINI_CLOSE=1 … gemini_send.py` 로 그 창만 닫는다.
+MARK = '[몽골어 mn]'
+mine = [t for t in json.load(urllib.request.urlopen(g.BASE + '/json/list')) if t.get('type') == 'page' and t.get('title', '').startswith(MARK)]
+if os.environ.get('GEMINI_CLOSE'):
+    for t in mine:
+        urllib.request.urlopen(g.BASE + '/json/close/' + t['id']).read()
+    print('CLOSED', len(mine)); sys.exit(0)
+if mine:
+    tid = mine[0]['id']
+    c0 = g.CDP({'webSocketDebuggerUrl': f'ws://127.0.0.1:{PORT}/devtools/page/{tid}'}); c0.call('Page.navigate', url='https://gemini.google.com/app'); time.sleep(4)
+else:
+    tid = browser('Target.createTarget', url='https://gemini.google.com/app', newWindow=True, background=True)['targetId']
+c = g.CDP({'webSocketDebuggerUrl': f'ws://127.0.0.1:{PORT}/devtools/page/{tid}'})
 try:
-    r = run(g.CDP({'webSocketDebuggerUrl': f'ws://127.0.0.1:{PORT}/devtools/page/{tid}'}))
+    r = run(c)
 finally:
-    urllib.request.urlopen(g.BASE + '/json/close/' + tid).read()
+    try:
+        c.ev("document.title.startsWith('%s')||(document.title='%s Gemini 검수 — '+document.title)" % (MARK, MARK))
+    except Exception:
+        pass
 print(r); sys.exit(0 if r.startswith('OK') else 1)
