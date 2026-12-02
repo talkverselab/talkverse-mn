@@ -127,3 +127,6 @@
 - L1 20편은 리뷰 전에 이미 앱에 들어갔다(R1/chat, 빌드 33, Zealot /847, 서버 원고 rev 8, 음성 320개). 리뷰에서 고칠 줄이 나오면 편 파일 → `azure_pack.py <id> --upload` → `script_publish.py --publish`(빌드 불필요).
 - L2 30편: Gemini 원고 `data/newtalk/l2/out`, Claude 검수본 `data/newtalk/l2/final`(`tools/newtalk_fix_l2_mn.py`, 205줄 고침). **앱에 넣지 않았다 — 사용자 리뷰가 끝난 뒤에 넣는다.** 고치면서 넣을 낱말 쓰임이 220 → 96 으로 줄었다(억지로 끼운 줄을 뺀 탓) — 사용자에게 알림, 낱말을 다시 채울지는 미정.
 - M4 크롬 9235(`~/chrome-grok-mn`)와 M6 터널(pid 는 스크래치패드 `tunnel9235.pid`)은 사용자가 「창이 계속 떠 있는 편이 좋아」 해서 켜 둠.
+- 사용자 12-02 오후: L1 리뷰 반영(`tools/newtalk_user_l1_mn.py`, 65줄 — 3편 통째, 19편 장면 바뀜). 리뷰 페이지에서 L1 은 뺐고 L2 30편만 남김. 여성 학습자 이름 = 스텔라(Стелла). **「L3를 리뷰 안하고 일단 출시하는것으로 하자」 — 새 L3 회화는 사용자 리뷰 없이 앱에 넣는다**(아직 쓰지 않음, 영역 묶음도 미정). 회화는 낱말 목표보다 자연스러움이 먼저.
+- 사용자 12-02: **L3 Gemini 프롬프트에는 반전 요소를 넣지 않는다**(「반전요소를 프롬프터에 넣지마 제미나이가 바보네」) — L2 에서 반전 줄(twist·twist_type)을 주자 Gemini 가 뜻이 안 통하는 줄을 지어냈다. L3 뼈대(plan)에도 twist 칸을 두지 않고, 장면·화자·넣을 낱말만 준다. `tools/prompts/write_l2_mn.md` 를 베껴 쓸 때 반전 항목을 지울 것.
+- 아티팩트(jhaha 계정, `mcp__claude-artifacts__publish_files` 로 다시 게시): **진행률** https://claude.ai/artifact/53rdcKrk5oezJ8PgR1racK (slug 20caa0e4-955e-47d1-adf5-500dbfa08a0c, `tools/freq/cliff_artifact_mn.py` — 맨 위 「새 회화 쓰기와 리뷰 진행률」 표 PROG 는 손으로 고침) · **리뷰** https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw (slug 8e668df2-cb94-4991-9cca-0d0fc4b47424). 옛 진행률 주소(DcsW7N…)는 옛 계정 것이라 이 계정에서 못 고친다.

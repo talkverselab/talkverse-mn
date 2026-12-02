@@ -38,7 +38,7 @@ def check(e, P):
         if t['num'] != i: errs.append(f'{i}턴 번호')
         if t['speaker'] not in e['speakers']: errs.append(f'{i}턴 화자')
         n = len(words(t['tl']))
-        if n > MAXW[reg]: errs.append(f'{i}턴 낱말 {n}')
+        if n > MAXW[reg] and e.get('island') != 'chat': errs.append(f'{i}턴 낱말 {n}')  # 채팅 묶음은 사용자 리뷰 문장을 그대로 싣는다 — 자연스러움이 낱말 수보다 먼저(2026-12-02)
         if n == 1 and i != e.get('twist') and i != len(T) and fold(t['tl']) not in P: errs.append(f'{i}턴 1단어')
         if not t.get('ko'): errs.append(f'{i}턴 한국어 없음')
         if not t.get('rd'): errs.append(f'{i}턴 독음 없음')

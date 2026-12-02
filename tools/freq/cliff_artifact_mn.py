@@ -172,6 +172,23 @@ days = ''.join(f'<details class="lv"{" open" if i == 0 else ""}><summary>{dot("L
                for i, t in enumerate(Z['days']))
 mix = Z['mix']; mt = sum(mix.values())
 now = datetime.datetime.now().strftime('%Y년 %-m월 %-d일 %H:%M')
+# 새 회화 쓰기·리뷰 진행률 — 손으로 고친다(바뀔 때마다 이 표와 날짜를 고치고 다시 게시). 리뷰 페이지 = tools/newtalk_review_page_mn.py
+REVIEW_URL = 'https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw'
+PROG_AT = '2026-12-02 15:50'
+PROG = [  # 레벨, 묶음, 쓴 편/예정, 쓴 곳, 검수, 사용자 리뷰(끝난 편, 대상 편 — 대상 0 이면 리뷰 없음), 리뷰 메모, 앱
+    ('L0', '자주 쓰는 문장 200', '200 / 200문장', 'Claude', 'Gemini — 틀린 곳 0', (0, 0), '리뷰 대상 아님', '들어감 · 음성 400개'),
+    ('L1', '채팅 20편 · 8줄', '20 / 20편', 'Grok', 'Gemini 지적 → Claude 82줄 고침', (20, 20), '65줄 반영 — 3편 통째, 19편 장면 바뀜', '들어감(빌드 33) · 고친 줄 음성 다시 만드는 중'),
+    ('L2', '30편 · 12줄', '30 / 30편', 'Gemini', 'Claude 205줄 고침', (0, 30), '리뷰 기다리는 중', '아직 — 리뷰 뒤에 넣음'),
+    ('L3', '영역별 · 줄 수 제한 없음', '0편 (편 수 미정)', 'Gemini 예정(반전 지시 없이)', '—', (0, 0), '리뷰 없이 출시하기로 함', '아직'),
+]
+def _bar(d, n):
+    if not n: return '<span class="mut">—</span>'
+    return f'<span style="display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line,#ddd);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:{d * 100 // n}%;background:var(--c3,#1f8a6b)"></span></span> <b>{d} / {n}편</b>'
+_rd = sum(x[5][0] for x in PROG); _rn = sum(x[5][1] for x in PROG)
+prog = (f'<section><h2>새 회화 쓰기와 리뷰 진행률</h2><p>사용자 리뷰는 대상 {_rn}편 가운데 {_rd}편이 끝났습니다({PROG_AT} 기준). 리뷰는 <a href="{REVIEW_URL}">몽골어 회화 리뷰 페이지</a>에서 합니다. 지금 그 페이지에는 L2 30편이 올라가 있습니다.</p>'
+        '<div class="tw" style="margin-top:10px"><table><thead><tr><th>레벨</th><th style="text-align:left">묶음</th><th>쓴 것</th><th style="text-align:left">쓴 곳</th><th style="text-align:left">검수</th><th style="text-align:left">사용자 리뷰</th><th style="text-align:left">리뷰 메모</th><th style="text-align:left">앱</th></tr></thead><tbody>'
+        + ''.join(f'<tr><td><b>{a}</b></td><td style="text-align:left">{e(b)}</td><td>{e(c)}</td><td style="text-align:left">{e(d)}</td><td style="text-align:left">{e(g)}</td><td style="text-align:left;white-space:nowrap">{_bar(*r)}</td><td style="text-align:left">{e(m)}</td><td style="text-align:left">{e(ap)}</td></tr>' for a, b, c, d, g, r, m, ap in PROG)
+        + '</tbody></table></div><p class="mut" style="margin-top:10px">검수에서 고친 몽골어는 원어민 확인을 받지 않았습니다. 회화는 레벨 낱말 목표보다 자연스러움을 먼저 둡니다.</p></section>')
 page = f"""<title>몽골어 절벽구간과 진행률</title>
 {CSS}<main>
 <header><h1>몽골어 절벽구간과 진행률</h1>
@@ -179,6 +196,7 @@ page = f"""<title>몽골어 절벽구간과 진행률</title>
 <section><h2>레벨의 뜻과 회화 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">음성</th></tr></thead><tbody>{''.join(drow(l) for l in LVS)}</tbody></table></div>
 <p class="mut" style="margin-top:10px">레벨은 L3까지입니다. 옛 회화 {nOld}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3로 옮기고 도메인별로 묶습니다. L3는 턴 수 제한이 없습니다. L1·L2에는 쓸 만한 편만 남기고, 나머지는 절벽구간 낱말에 맞춰 새로 씁니다. 목표는 L1 {PL['n1']}편(8턴), L2 {PL['n2']}편(12턴)입니다. L1·L2에 남길 옛 회화는 아직 고르지 않았고, 새 회화는 아직 쓰기 전이라 0편입니다.</p></section>
+{prog}
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표(95%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{''.join(wrow(l) for l in LVS)}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 이런 뜻입니다. 예를 들어 L1 줄은, L0 문장과 L1 회화를 모두 공부한 사람이 L1 낱말 {len(band['L1'])}개 가운데 실제로 한 번이라도 본 낱말 수입니다. 지금은 새 L1·L2 회화가 없어서 L0 문장에서 만나는 수만 들어 있습니다. 목표 95%는 다른 언어의 기준을 그대로 적은 것이고, 몽골어에 적용할지는 아직 정하지 않았습니다. 오른쪽 칸은 레벨과 상관없이 L0 문장과 앱의 어느 회화에든 나오는 낱말 수입니다. 제외한 낱말은 없습니다. 사람 이름과 사전에 없는 꼴은 빈도표를 만들 때 이미 뺐습니다(토큰의 {A['dropped']}%).</p></section>

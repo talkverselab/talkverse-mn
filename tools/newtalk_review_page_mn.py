@@ -50,6 +50,9 @@ sec = lambda lv: ''.join(f"<section class=ep id={ep['id'].replace('_', '-')}><h2
                f"<p class=sc>{e(ep['scene'])} · {e(ep['reg'])}</p><p class=wd>넣을 낱말: <span lang=mn>{e(' · '.join(ep['words']))}</span></p><ol class=lines>{''.join(row(ep, r) for r in ep['rows'])}</ol>"
                f"<label class=epm>이 편 전체 의견<input type=text class=epmemo data-k='{ep['id']}' placeholder='예: 통째로 다시 쓰기, 장면 바꾸기'></label></section>" for ep in eps if ep['lv'] == lv)
 toc = lambda lv: ''.join(f"<a href='#{ep['id'].replace('_', '-')}'>{int(ep['id'][-2:])}</a>" for ep in eps if ep['lv'] == lv)
+L1SEC = f"""<section class=lv><h2>L1 채팅 — {sum(1 for x in eps if x['lv'] == 'L1')}편, 8줄씩</h2><p class=mut>Grok이 쓰고 Gemini가 검수했고, 지적된 줄은 Claude가 고쳤습니다. 이미 앱에 들어가 있습니다.</p><nav class=toc aria-label="L1 편 목록">{toc('L1')}</nav></section>
+{sec('L1')}"""
+DONE = {'L1'}  # 사용자 리뷰가 끝난 레벨은 페이지에서 뺀다(2026-12-02 「리뷰완료된거는 아티팩트에서 지워주고」) — L1 은 tools/newtalk_user_l1_mn.py 로 반영됨
 page = f"""<!DOCTYPE html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>몽골어 회화 리뷰</title>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -78,9 +81,8 @@ input[type=text]{{width:100%;margin-top:7px;font:inherit;font-size:14px;padding:
 textarea{{width:100%;min-height:120px;font:inherit;font-size:13px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}}
 </style></head><body><main>
 <header><h1>몽골어 회화 리뷰</h1>
-<p class=mut style="margin-top:6px">고칠 줄은 「고칠 것」을 누르고 필요하면 메모를 적으세요. 다 보면 맨 아래 「검토 결과 복사」를 눌러 대화창에 붙여 주시면 됩니다. 표시는 이 브라우저에만 저장됩니다. 원어민 확인은 받지 않았습니다.</p></header>
-<section class=lv><h2>L1 채팅 — {sum(1 for x in eps if x['lv'] == 'L1')}편, 8줄씩</h2><p class=mut>Grok이 쓰고 Gemini가 검수했고, 지적된 줄은 Claude가 고쳤습니다({nfix}줄). 이미 앱에 들어가 있습니다(빌드 33).</p><nav class=toc aria-label="L1 편 목록">{toc('L1')}</nav></section>
-{sec('L1')}
+<p class=mut style="margin-top:6px">고칠 줄은 「고칠 것」을 누르고 필요하면 메모를 적으세요. 다 보면 맨 아래 「검토 결과 복사」를 눌러 대화창에 붙여 주시면 됩니다. 표시는 이 브라우저에만 저장됩니다. 원어민 확인은 받지 않았습니다. 전체 진행률은 <a href="https://claude.ai/artifact/53rdcKrk5oezJ8PgR1racK">몽골어 절벽구간과 진행률</a>에 있습니다.</p></header>
+{'' if 'L1' in DONE else L1SEC}
 <section class=lv><h2>L2 — {sum(1 for x in eps if x['lv'] == 'L2')}편, 12줄씩</h2><p class=mut>Gemini가 쓰고 Claude가 검수했습니다. 뜻이 안 통하거나 낱말을 억지로 끼운 줄, 9낱말을 넘는 줄을 고쳤습니다({nfix2}줄). 고치면서 넣기로 한 낱말이 많이 빠졌습니다. 앱에는 아직 넣지 않았습니다.</p><nav class=toc aria-label="L2 편 목록">{toc('L2')}</nav></section>
 {sec('L2')}
 <section class=ep><h2>검토 결과</h2><p class=mut>「검토 결과 복사」가 안 되면 아래 글을 직접 골라 복사하세요.</p><textarea id=out readonly aria-label="검토 결과"></textarea></section>
