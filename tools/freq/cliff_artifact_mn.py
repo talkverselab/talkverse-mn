@@ -48,10 +48,10 @@ def est(n1, n2, t2):
     return {'n1': n1, 'n2': n2, 't2': t2, 'l1': a, 'l2': b}
 need = {}
 for t2 in (12, 16):
-    need[t2] = next(n for n in range(20, 81) if est(30, n, t2)['l2'] >= 0.95 * len(B[1]))
+    need[t2] = next(n for n in range(20, 81) if est(20, n, t2)['l2'] >= 0.95 * len(B[1]))
 allold = set().union(*[e for v in old.values() for e in v])
-data['forecast'] = {'bands': [len(x) for x in B], 'l0has': [len(l0set & B[0]), len(l0set & B[1])], 'plans': [est(30, 20, 12), est(30, 20, 16)], 'need': need, 'target': TARGET,
-                    'alts': [est(30, n, t) for t in (12, 16) for n in (20, 30, 40, 50)], 'oldEps': sum(len(v) for v in old.values()), 'oldL3': len(allold & B[2])}
+data['forecast'] = {'bands': [len(x) for x in B], 'l0has': [len(l0set & B[0]), len(l0set & B[1])], 'plans': [est(20, 30, 12)], 'need': need, 'target': TARGET,
+                    'alts': [est(20, n, t) for t in (12, 16) for n in (20, 30, 40, 50)], 'oldEps': sum(len(v) for v in old.values()), 'oldL3': len(allold & B[2])}
 html = (R / 'tools/freq/cliff_artifact_mn.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False))
 (out / 'index.html').write_text(html, encoding='utf-8')
 print(len(html), (out / 'words.json').stat().st_size)
