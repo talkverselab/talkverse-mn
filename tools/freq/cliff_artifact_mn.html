@@ -36,7 +36,7 @@ summary{cursor:pointer;padding:10px 12px;font-weight:600;display:flex;gap:10px;a
 summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 summary span{font-weight:400;color:var(--sub);font-size:13px}
 .words{max-height:420px;overflow:auto;border-top:1px solid var(--line)}
-.words td,.words th{text-align:left;padding:5px 10px}.words td:first-child{font-family:var(--mono);font-weight:400;color:var(--sub)}.words td:last-child{text-align:right;font-family:var(--mono)}
+.words td,.words th{text-align:left;padding:5px 10px}.words td:first-child{font-family:var(--mono);font-weight:400;color:var(--sub)}.words td:last-child{text-align:right;font-family:var(--mono)}#l0days .words{max-height:none}#l0days td{white-space:normal}
 .mn{font-weight:600}.note{border-left:3px solid var(--mark);padding:6px 12px;background:var(--panel);font-size:13.5px}
 ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 </style>
@@ -47,6 +47,15 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 <p class="sub">확정안: L3 끝을 2,130위에서 끊고, 레벨은 L3까지입니다(2026-12-02). 분석만 한 것이고 앱의 구간·단원·기록 키는 바꾸지 않았습니다.</p>
 <div class="ends" id="ends"></div>
 </header>
+
+<section>
+<h2>L0 「자주 쓰는 문장」 초안</h2>
+<p id="l0sum"></p>
+<p class="note">초안입니다. 외부 검수(Gemini·Grok)와 음성, 앱 반영은 아직 하지 않았습니다. 한글 독음은 자동 변환이라 틀릴 수 있습니다.</p>
+<div class="scroll"><table id="l0mix"></table></div>
+<details><summary>L0 낱말 42개가 문장에 나온 횟수<span id="l0cov"></span></summary><div class="words"><table id="l0uses"></table></div></details>
+<div id="l0days" style="display:flex;flex-direction:column;gap:8px"></div>
+</section>
 
 <section>
 <h2>끊는 법</h2>
@@ -144,6 +153,12 @@ function chart(id,pts,x0,x1,cuts,base){
   tip.textContent=`${f(best[0])}위 · ${base} ${best[1].toFixed(1)}%`;const tx=X(best[0])/W*b.width+svg.offsetLeft;tip.style.left=Math.min(Math.max(tx-60,4),el.clientWidth-tip.offsetWidth-4)+'px';tip.style.top=(svg.offsetTop+Y(best[1])/H*b.height-34)+'px'};
  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{hair.hidden=dot.hidden=tip.hidden=true});
 }
+const Z=D.l0,mixT=Object.values(Z.mix).reduce((a,b)=>a+b,0),esc0=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('#l0sum').textContent=`${Z.sentences.length}문장, 하루 20문장씩 ${Z.days.length}일. L0 낱말 ${Z.target}개 중 ${Z.covered}개가 문장에 한 번 이상 나옵니다(목표 95%). 화자가 실제로 많이 쓰는 문장으로 골랐고, 길이는 맞추지 않았으며 L0 낱말이 여러 문장에 겹쳐 나옵니다.`;
+$('#l0mix').innerHTML='<tr><th>문장 속 낱말의 구간</th>'+['L0','L1','L2','L3','밖'].map(k=>`<th>${k==='밖'?'구간 밖':k}</th>`).join('')+'</tr><tr><td>토큰 비율</td>'+['L0','L1','L2','L3','밖'].map(k=>`<td class="num">${((Z.mix[k]||0)/mixT*100).toFixed(1)}%</td>`).join('')+'</tr>';
+$('#l0cov').textContent=`${Z.covered}/${Z.target}`;
+$('#l0uses').innerHTML='<tr><th>순위</th><th>낱말</th><th style="text-align:right">나온 횟수</th></tr>'+Z.uses.map((u,i)=>`<tr><td>${i+1}</td><td class="mn">${esc0(u[0])}</td><td>${u[1]}</td></tr>`).join('');
+$('#l0days').innerHTML=Z.days.map((t,i)=>`<details${i?'':' open'}><summary>${i+1}일차 · ${esc0(t)}<span>${i*20+1}~${i*20+20}</span></summary><div class="words"><table><tr><th>번호</th><th>몽골어</th><th>독음</th><th>뜻</th></tr>`+Z.sentences.map((x,n)=>[n+1,x]).filter(([n,x])=>x[0]===i+1).map(([n,x])=>`<tr><td>${n}</td><td class="mn">${esc0(x[1])}</td><td>${esc0(x[2])}</td><td style="text-align:left;font-family:var(--sans)">${esc0(x[3])}</td></tr>`).join('')+'</table></div></details>').join('');
 const E=D.ends;
 chart('#c1',D.curves.all,1,Math.ceil(E[2]*1.6/100)*100,[[E[0],'L0A'],[E[1],'L0B'],[E[2],'L1']],'전체 누적');
 chart('#c2',D.curves.noL0,E[1]+1,Math.ceil(E[3]*1.4/100)*100,[[E[2],'L1']],'L0 제외 누적');

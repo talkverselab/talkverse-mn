@@ -35,6 +35,10 @@ def main(dic):
     for p in glob.glob(str(ROOT / 'app/assets/data/dialogues/R[0-4]/*/*.json')):
         for t in json.load(open(p, encoding='utf-8'))['turns']:
             words |= {w.lower().replace('ё', 'е') for w in re.findall(r'[А-Яа-яЁёӨөҮү]+', re.sub(r'\{[a-z_]+\}', ' ', t['tl']))}
+    l0 = ROOT / 'data/l0/mn_l0_draft.json'  # L0 「자주 쓰는 문장」 초안의 낱말꼴도 같은 사전으로
+    if l0.exists():
+        for x in json.load(open(l0, encoding='utf-8'))['sentences']:
+            words |= {w.lower().replace('ё', 'е') for w in re.findall(r'[А-Яа-яЁёӨөҮү]+', x['tl'])}
     out = {}
     for w in sorted(words):
         if w in PCASE:
