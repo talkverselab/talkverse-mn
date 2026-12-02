@@ -121,3 +121,9 @@
 - Supabase `tts` 버킷의 옛 몽골어 음성 삭제.
 - M6 디스크 정리.
 - 회화 샘플·150편 톤 확인(리뷰 페이지).
+
+## 2026-12-02 오후 — 새 회화 리뷰 대기 (사용자 「리뷰 받고 넣었어야 했는데」)
+- 리뷰 페이지(아티팩트, L1 20편 + L2 30편): https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw — `tools/newtalk_review_page_mn.py` 가 만든다. 사용자가 「검토 결과 복사」로 붙여 주면 그 줄을 고친다.
+- L1 20편은 리뷰 전에 이미 앱에 들어갔다(R1/chat, 빌드 33, Zealot /847, 서버 원고 rev 8, 음성 320개). 리뷰에서 고칠 줄이 나오면 편 파일 → `azure_pack.py <id> --upload` → `script_publish.py --publish`(빌드 불필요).
+- L2 30편: Gemini 원고 `data/newtalk/l2/out`, Claude 검수본 `data/newtalk/l2/final`(`tools/newtalk_fix_l2_mn.py`, 205줄 고침). **앱에 넣지 않았다 — 사용자 리뷰가 끝난 뒤에 넣는다.** 고치면서 넣을 낱말 쓰임이 220 → 96 으로 줄었다(억지로 끼운 줄을 뺀 탓) — 사용자에게 알림, 낱말을 다시 채울지는 미정.
+- M4 크롬 9235(`~/chrome-grok-mn`)와 M6 터널(pid 는 스크래치패드 `tunnel9235.pid`)은 사용자가 「창이 계속 떠 있는 편이 좋아」 해서 켜 둠.

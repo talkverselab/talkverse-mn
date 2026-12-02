@@ -12,7 +12,7 @@ for f in sorted(glob.glob(str(R / 'data/newtalk/l1/review/gemini_a*.md'))):
         m = re.match(r'(l1_chat_\d+)\s+(\d)줄?\s*\|\s*([①②③④]+)\s*\|\s*(.*?)\s*\|', l)
         if m: gem[(m[1], int(m[2]))] = (m[3], m[4])
 LINE = re.compile(r'^([1-8]) ([ABC]) \((\w+)\): (.+?) / (.+)$', re.M)
-eps = []; nfix = 0
+eps = []; nfix = 0; nfix2 = 0
 for p in plan:
     d = json.load(open(R / f"app/assets/data/dialogues/R1/chat/{p['id']}.json", encoding='utf-8'))
     raw = {int(a): (d_, k) for a, b, c, d_, k in LINE.findall((R / f"data/newtalk/l1/out/{p['id']}.md").read_text(encoding='utf-8'))}
@@ -22,24 +22,35 @@ for p in plan:
         o = raw.get(t['num'], ('', '')); ch = o[0].strip() != t['tl'] or o[1].strip() != t['ko']; nfix += ch
         g = gem.get((p['id'], t['num']))
         rows.append(dict(n=t['num'], sp=t['speaker'], who='알렉스(나)' if t['speaker'] == 'A' else d['speakers'][t['speaker']], tl=nm(t['tl']), rd=t['rd'].replace('{name}', '알렉스'), ko=t['ko'].replace('{name}', '알렉스'),
-                         old=(nm(o[0]), o[1].replace('{name}', '알렉스')) if ch else None, gem=g, tw=t['num'] == d['twist']))
-    eps.append(dict(id=p['id'], title=d['title'], emoji=d['emoji'], scene=p['scene'], reg=p['register'], words=p['words'], rows=rows))
+                         old=(nm(o[0]), o[1].replace('{name}', '알렉스')) if ch else None, gem=g, tw=t['num'] == d['twist'], src='Grok'))
+    eps.append(dict(id=p['id'], lv='L1', title=d['title'], emoji=d['emoji'], scene=p['scene'], reg=p['register'], words=p['words'], rows=rows))
+# L2 — Gemini 가 쓰고 Claude 가 검수(tools/newtalk_fix_l2_mn.py). 앱에는 아직 넣지 않았다.
+L2 = re.compile(r'^[\s*`]*(\d{1,2})\s+([ABC])\s*\(([^)]*)\)\s*:\s*(.+?)\s+/\s+(.+?)\s*$', re.M)
+for p in json.load(open(R / 'data/newtalk/l2/plan.json')):
+    names = re.findall(r'[А-ЯӨҮЁ][а-яөүё]+', p['who']); other = [x.strip() for x in p['who'].split(',')]
+    raw = {int(a): (d_.replace('`', ''), k.replace('`', '')) for a, b, c, d_, k in L2.findall((R / f"data/newtalk/l2/out/{p['id']}.md").read_text(encoding='utf-8'))}
+    rows = []
+    for a, b, c, tl, ko in L2.findall((R / f"data/newtalk/l2/final/{p['id']}.md").read_text(encoding='utf-8')):
+        o = raw.get(int(a), ('', '')); ch = o != (tl, ko); nfix2 += ch
+        rows.append(dict(n=int(a), sp=b, who='알렉스(나)' if b == 'A' else other['BC'.index(b)] if 'BC'.index(b) < len(other) else b, tl=nm(tl), rd='', ko=ko.replace('{name}', '알렉스'),
+                         old=(nm(o[0]) or '(줄이 깨져 있었음)', o[1].replace('{name}', '알렉스')) if ch else None, gem=None, tw=int(a) == p.get('twist'), src='Gemini'))
+    eps.append(dict(id=p['id'], lv='L2', title=p['scene'], emoji='', scene=p['who'], reg=p.get('register', ''), words=p.get('pool', p.get('words', []))[:22], rows=rows))
 def row(ep, r):
     k = f"{ep['id']}:{r['n']}"
     x = ''
     if r['old']:
-        x += f"<div class=was><span class=tag>Grok 원문</span> <span lang=mn>{e(r['old'][0])}</span> <span class=wk>{e(r['old'][1])}</span></div>"
+        x += f"<div class=was><span class=tag>{r['src']} 원문</span> <span lang=mn>{e(r['old'][0])}</span> <span class=wk>{e(r['old'][1])}</span></div>"
     if r['gem']:
         x += f"<div class=why><span class=tag>Gemini {e(r['gem'][0])}</span> {e(r['gem'][1])}</div>"
     return (f"<li class='ln {'me' if r['sp'] == 'A' else ''}' data-k='{k}'><div class=hd><span class=no>{r['n']}</span><span class=sp>{e(r['who'])}</span>"
             + ("<span class='bd tw'>반전</span>" if r['tw'] else '') + ("<span class='bd fx'>Claude 고침</span>" if r['old'] else '')
             + f"<button type=button class=fl aria-pressed=false>고칠 것</button></div><div class=mn lang=mn>{e(r['tl'])}</div><div class=rd>{e(r['rd'])}</div><div class=ko>{e(r['ko'])}</div>{x}"
             + "<input class=memo type=text placeholder='어떻게 고칠지(비워도 됨)' hidden></li>")
-body = ''.join(f"<section class=ep id={ep['id'].replace('_', '-')}><h2><span class=em>{ep['emoji']}</span> {int(ep['id'][-2:])}. {e(ep['title'])}</h2>"
+sec = lambda lv: ''.join(f"<section class=ep id={ep['id'].replace('_', '-')}><h2><span class=em>{ep['emoji']}</span> {ep['lv']} {int(ep['id'][-2:])}. {e(ep['title'])}</h2>"
                f"<p class=sc>{e(ep['scene'])} · {e(ep['reg'])}</p><p class=wd>넣을 낱말: <span lang=mn>{e(' · '.join(ep['words']))}</span></p><ol class=lines>{''.join(row(ep, r) for r in ep['rows'])}</ol>"
-               f"<label class=epm>이 편 전체 의견<input type=text class=epmemo data-k='{ep['id']}' placeholder='예: 통째로 다시 쓰기, 장면 바꾸기'></label></section>" for ep in eps)
-toc = ''.join(f"<a href='#{ep['id'].replace('_', '-')}'>{int(ep['id'][-2:])}</a>" for ep in eps)
-page = f"""<!DOCTYPE html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>몽골어 L1 회화 리뷰</title>
+               f"<label class=epm>이 편 전체 의견<input type=text class=epmemo data-k='{ep['id']}' placeholder='예: 통째로 다시 쓰기, 장면 바꾸기'></label></section>" for ep in eps if ep['lv'] == lv)
+toc = lambda lv: ''.join(f"<a href='#{ep['id'].replace('_', '-')}'>{int(ep['id'][-2:])}</a>" for ep in eps if ep['lv'] == lv)
+page = f"""<!DOCTYPE html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>몽골어 회화 리뷰</title>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{{--bg:#f6f8f7;--card:#fff;--fg:#17211e;--mut:#5d6b66;--line:#dbe3df;--warn:#d9363e;--fix:#b58a00;--ok:#1f8a6b;--me:#eef5f2;--kr:"Noto Sans KR",system-ui,sans-serif;--mn:"Noto Sans","Noto Sans KR",system-ui,sans-serif}}
@@ -48,7 +59,7 @@ page = f"""<!DOCTYPE html><html lang=ko><head><meta charset=utf-8><meta name=vie
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:15px;line-height:1.6;padding:24px 16px 120px}}
 main{{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}}
 h1{{font-size:26px;font-weight:900;margin:0}}h2{{font-size:18px;margin:0 0 4px}}p{{margin:0}}.mut,.sc,.wd{{color:var(--mut);font-size:13px}}
-.toc{{display:flex;flex-wrap:wrap;gap:6px}}.toc a{{min-width:34px;text-align:center;padding:5px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);text-decoration:none;font-size:13px;font-variant-numeric:tabular-nums}}
+.lv h2{{font-size:20px}}.lv .toc{{margin-top:10px}}.toc{{display:flex;flex-wrap:wrap;gap:6px}}.toc a{{min-width:34px;text-align:center;padding:5px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);text-decoration:none;font-size:13px;font-variant-numeric:tabular-nums}}
 .toc a.has{{border-color:var(--warn);color:var(--warn);font-weight:700}}
 .ep{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;scroll-margin-top:12px}}
 .lines{{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}}
@@ -66,11 +77,12 @@ input[type=text]{{width:100%;margin-top:7px;font:inherit;font-size:14px;padding:
 .bar button{{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:0;background:var(--ok);color:#fff;cursor:pointer}}#cnt{{font-size:13px;color:var(--mut)}}
 textarea{{width:100%;min-height:120px;font:inherit;font-size:13px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}}
 </style></head><body><main>
-<header><h1>몽골어 L1 회화 리뷰</h1>
-<p class=mut style="margin-top:6px">새 L1 채팅 회화 {len(eps)}편(8줄씩, {len(eps) * 8}줄)입니다. Grok이 쓰고 Gemini가 검수했고, 지적된 줄은 Claude가 고쳤습니다({nfix}줄 — 「Claude 고침」 표시, 아래에 Grok 원문과 Gemini 지적). 원어민 확인은 받지 않았습니다.</p>
-<p class=mut style="margin-top:6px">고칠 줄은 「고칠 것」을 누르고 필요하면 메모를 적으세요. 다 보면 맨 아래 「검토 결과 복사」를 눌러 대화창에 붙여 주시면 됩니다. 표시는 이 브라우저에만 저장됩니다.</p></header>
-<nav class=toc aria-label="편 목록">{toc}</nav>
-{body}
+<header><h1>몽골어 회화 리뷰</h1>
+<p class=mut style="margin-top:6px">고칠 줄은 「고칠 것」을 누르고 필요하면 메모를 적으세요. 다 보면 맨 아래 「검토 결과 복사」를 눌러 대화창에 붙여 주시면 됩니다. 표시는 이 브라우저에만 저장됩니다. 원어민 확인은 받지 않았습니다.</p></header>
+<section class=lv><h2>L1 채팅 — {sum(1 for x in eps if x['lv'] == 'L1')}편, 8줄씩</h2><p class=mut>Grok이 쓰고 Gemini가 검수했고, 지적된 줄은 Claude가 고쳤습니다({nfix}줄). 이미 앱에 들어가 있습니다(빌드 33).</p><nav class=toc aria-label="L1 편 목록">{toc('L1')}</nav></section>
+{sec('L1')}
+<section class=lv><h2>L2 — {sum(1 for x in eps if x['lv'] == 'L2')}편, 12줄씩</h2><p class=mut>Gemini가 쓰고 Claude가 검수했습니다. 뜻이 안 통하거나 낱말을 억지로 끼운 줄, 9낱말을 넘는 줄을 고쳤습니다({nfix2}줄). 고치면서 넣기로 한 낱말이 많이 빠졌습니다. 앱에는 아직 넣지 않았습니다.</p><nav class=toc aria-label="L2 편 목록">{toc('L2')}</nav></section>
+{sec('L2')}
 <section class=ep><h2>검토 결과</h2><p class=mut>「검토 결과 복사」가 안 되면 아래 글을 직접 골라 복사하세요.</p><textarea id=out readonly aria-label="검토 결과"></textarea></section>
 </main>
 <div class=bar><div><button type=button id=copy>검토 결과 복사</button><span id=cnt></span></div></div>
@@ -80,7 +92,7 @@ const save=()=>{{try{{localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){{}}}
 function text(){{const o=[];document.querySelectorAll('.ep[id]').forEach(ep=>{{const id=ep.id.replace(/-/g,'_');const ls=[];
  ep.querySelectorAll('.ln').forEach(li=>{{const s=S[li.dataset.k];if(s&&s.on)ls.push('  '+li.dataset.k.split(':')[1]+'줄 「'+li.querySelector('.mn').textContent+'」'+(s.memo?' → '+s.memo:''))}});
  const em=(S[id]||{{}}).memo;if(ls.length||em){{o.push(id+(em?' — '+em:''));o.push(...ls)}}}});
- return o.length?'[몽골어 L1 회화 리뷰]\\n'+o.join('\\n'):'[몽골어 L1 회화 리뷰] 고칠 것 없음'}}
+ return o.length?'[몽골어 회화 리뷰]\\n'+o.join('\\n'):'[몽골어 회화 리뷰] 고칠 것 없음'}}
 function paint(){{let n=0;document.querySelectorAll('.ln').forEach(li=>{{const s=S[li.dataset.k]||{{}};li.classList.toggle('on',!!s.on);li.querySelector('.fl').setAttribute('aria-pressed',s.on?'true':'false');
  const m=li.querySelector('.memo');m.hidden=!s.on;if(m.value!==(s.memo||''))m.value=s.memo||'';n+=s.on?1:0}});
  document.querySelectorAll('.epmemo').forEach(i=>{{const v=(S[i.dataset.k]||{{}}).memo||'';if(i.value!==v)i.value=v}});
@@ -94,4 +106,4 @@ document.getElementById('copy').addEventListener('click',async ev=>{{const o=doc
 paint();
 </script></body></html>"""
 (R / 'data/newtalk/review_page/index.html').write_text(page, encoding='utf-8')
-print(len(page), '고친 줄', nfix, 'Gemini 지적 연결', sum(1 for ep in eps for r in ep['rows'] if r['gem']))
+print(len(page), '고친 줄', nfix, nfix2, 'Gemini 지적 연결', sum(1 for ep in eps for r in ep['rows'] if r['gem']))
