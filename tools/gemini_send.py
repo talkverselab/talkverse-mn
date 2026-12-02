@@ -8,7 +8,7 @@
 import json, os, sys, time, urllib.request
 sys.path.insert(0, '/Users/talkverse/Hanja/tools'); import grok_cdp as g
 import websocket
-PORT = os.environ.get('GEMINI_CDP_PORT', '9226'); g.PORT = PORT; g.BASE = 'http://127.0.0.1:' + PORT
+PORT = os.environ['GEMINI_CDP_PORT']  # 기본 포트 없음 — M4 9226 은 베트남어 전용 크롬이라 쓰지 않는다(uk 12-02); g.PORT = PORT; g.BASE = 'http://127.0.0.1:' + PORT
 src, dst = sys.argv[1], sys.argv[2]
 ANS = "[...document.querySelectorAll('model-response')].map(e=>e.innerText)"
 BOX = "document.querySelector('rich-textarea .ql-editor, div[contenteditable=true]')"

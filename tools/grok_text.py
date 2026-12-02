@@ -23,7 +23,9 @@ def close_tab(t):
 
 
 # 답 = 마지막 말풍선 안의 코드 블록(없으면 말풍선 글). 처음엔 「Grok」 같은 짧은 자리표시만 있으니 길이로 거른다.
-REPLY = "(()=>{const m=[...document.querySelectorAll('.message-bubble')];if(!m.length)return '';const b=m[m.length-1];const p=b.querySelectorAll('pre, code');return (p.length?p[p.length-1]:b).innerText})()"
+# 2026-12-02: Grok 화면이 바뀌어 .message-bubble 이 없어짐(답은 [data-testid=assistant-message]) — 둘 다 본다.
+REPLY = "(()=>{let m=[...document.querySelectorAll('[data-testid=assistant-message]')];if(!m.length)m=[...document.querySelectorAll('.message-bubble')];if(!m.length)return '';const b=m[m.length-1];const p=b.querySelectorAll('pre code, pre');return (p.length?p[p.length-1]:b).innerText})()"
+COUNT = "document.querySelectorAll('[data-testid=assistant-message], [data-testid=user-message], .message-bubble, [class*=message-bubble]').length"
 
 
 def main():
@@ -80,7 +82,7 @@ def main():
         if text is None:
             r = c.ev(REPLY) or ''
             open(out, 'w', encoding='utf-8').write(r + '\n'); print('저장', out, len(r), '자'); return
-        n0 = c.ev("document.querySelectorAll('.message-bubble, [class*=message-bubble]').length") or 0
+        n0 = c.ev(COUNT) or 0
         prev = c.ev(REPLY) or ''  # 2026-11-22: 긴 방은 말풍선을 일부만 그려 개수가 안 늘어남 → 「마지막 답이 보내기 전과 달라졌나」로 판단
         lim0 = c.ev("(document.body.innerText.match(/한도에 도달|limit reached/g)||[]).length")
         c.ev("(()=>{const e=%s;e.focus();return 1})()" % G.FIND)
@@ -98,7 +100,7 @@ def main():
             time.sleep(8)
             if (c.ev("(document.body.innerText.match(/한도에 도달|limit reached/g)||[]).length") or 0) > lim0:
                 print('LIMIT'); sys.exit(3)
-            n = c.ev("document.querySelectorAll('.message-bubble, [class*=message-bubble]').length") or 0
+            n = c.ev(COUNT) or 0
             cur = c.ev(REPLY) or ''
             busy = c.ev("/생각 중|Thinking|Generating|생성 중/.test(document.body.innerText.slice(-300))")
             if (n >= n0 + 2 or (cur != prev and n >= 2)) and len(cur) > 60 and cur == last and not busy:

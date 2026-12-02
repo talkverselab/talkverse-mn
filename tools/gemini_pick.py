@@ -4,7 +4,7 @@
 import json, os, sys, time, urllib.request
 sys.path.insert(0, '/Users/talkverse/Hanja/tools'); import grok_cdp as g
 import websocket
-P = os.environ.get('GEMINI_CDP_PORT', '9226'); g.PORT = P; g.BASE = 'http://127.0.0.1:' + P
+P = os.environ['GEMINI_CDP_PORT']  # 기본 포트 없음 — M4 9226 은 베트남어 전용 크롬이라 쓰지 않는다(uk 12-02); g.PORT = P; g.BASE = 'http://127.0.0.1:' + P
 v = json.load(urllib.request.urlopen(g.BASE + '/json/version'))['webSocketDebuggerUrl']
 ws = websocket.create_connection(v.replace('localhost', '127.0.0.1'), timeout=30, suppress_origin=True)
 ws.send(json.dumps({'id': 1, 'method': 'Target.createTarget', 'params': {'url': 'https://gemini.google.com/app', 'background': True}}))
