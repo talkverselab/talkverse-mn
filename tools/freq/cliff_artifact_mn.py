@@ -27,26 +27,31 @@ data['l0'] = {'days': L0['days'], 'sentences': [[x['day'], x['tl'], x['rd'], x['
 import glob, random, statistics
 tk = lambda text: {x for w in re.findall(r'[А-Яа-яЁёӨөҮү]+', re.sub(r'\{[a-z_]+\}', ' ', text)) for x in C.tokens(w.lower().replace('ё', 'е'))}
 l0set = set().union(*[tk(x['tl']) for x in L0['sentences']])
-old = collections.defaultdict(list)
+old = collections.defaultdict(list); turns = collections.defaultdict(list)
 for p in sorted(glob.glob(str(R / 'app/assets/data/dialogues/R[0-4]/*/*.json'))):
-    d = json.load(open(p, encoding='utf-8')); old[d['region']].append(set().union(*[tk(t['tl']) for t in d['turns']]))
+    d = json.load(open(p, encoding='utf-8')); ts = [tk(t['tl']) for t in d['turns']]
+    old[d['region']].append(set().union(*ts)); turns[d['region']] += ts
 B = [set(order[E[1]:E[2]]), set(order[E[2]:E[3]]), set(order[E[3]:E[4]])]
 random.seed(1)
-def natural(n1, n2, band):
-    v = []
-    for _ in range(300):
+def natural(n1, t1, n2, t2, band):
+    """L0 문장 + L1 n1편(t1턴) + L2 n2편(t2턴)에 자연히 섞여 나오는 구간 낱말 수 — 지금 회화의 턴을 무작위로 뽑아 평균."""
+    v = []; pool = turns['R2'] + turns['R3']
+    for _ in range(200):
         s = set(l0set)
-        for e in random.sample(old['R1'], min(n1, len(old['R1']))): s |= e
-        pool2 = old['R2'] + old['R3']
-        for e in random.sample(pool2, min(n2, len(pool2))): s |= e
+        for e in random.sample(turns['R1'], min(n1 * t1, len(turns['R1']))): s |= e
+        for e in (random.sample(pool, n2 * t2) if n2 * t2 <= len(pool) else random.choices(pool, k=n2 * t2)): s |= e
         v.append(len(s & band))
     return statistics.mean(v)
-def est(n1, n2):
-    a = min(len(B[0]), round(natural(n1, 0, B[0]) + 5 * n1)); b = min(len(B[1]), round(natural(n1, n2, B[1]) + 9 * n2))
-    return {'n1': n1, 'n2': n2, 'l1': a, 'l2': b}
+TARGET = {8: 6, 12: 9, 16: 12}  # 편마다 일부러 넣는 새 낱말(턴당 0.75개 — vi 경험의 한도)
+def est(n1, n2, t2):
+    a = min(len(B[0]), round(natural(n1, 8, 0, 0, B[0]) + TARGET[8] * n1)); b = min(len(B[1]), round(natural(n1, 8, n2, t2, B[1]) + TARGET[t2] * n2))
+    return {'n1': n1, 'n2': n2, 't2': t2, 'l1': a, 'l2': b}
+need = {}
+for t2 in (12, 16):
+    need[t2] = next(n for n in range(20, 81) if est(30, n, t2)['l2'] >= 0.95 * len(B[1]))
 allold = set().union(*[e for v in old.values() for e in v])
-data['forecast'] = {'bands': [len(x) for x in B], 'l0has': [len(l0set & B[0]), len(l0set & B[1])], 'plan': est(30, 20),
-                    'alts': [est(30, n) for n in (20, 30, 40, 50)] + [est(20, 30)], 'oldEps': sum(len(v) for v in old.values()), 'oldL3': len(allold & B[2]), 'oldL2': len(allold & B[1])}
+data['forecast'] = {'bands': [len(x) for x in B], 'l0has': [len(l0set & B[0]), len(l0set & B[1])], 'plans': [est(30, 20, 12), est(30, 20, 16)], 'need': need, 'target': TARGET,
+                    'alts': [est(30, n, t) for t in (12, 16) for n in (20, 30, 40, 50)], 'oldEps': sum(len(v) for v in old.values()), 'oldL3': len(allold & B[2])}
 html = (R / 'tools/freq/cliff_artifact_mn.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False))
 (out / 'index.html').write_text(html, encoding='utf-8')
 print(len(html), (out / 'words.json').stat().st_size)

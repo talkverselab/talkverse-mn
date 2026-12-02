@@ -62,7 +62,7 @@ ul{margin:0;padding-left:1.2em}li{max-width:65ch}
 <p id="fcsum"></p>
 <div class="scroll"><table id="fc"></table></div>
 <div class="scroll"><table id="fcalt"></table></div>
-<p class="sub">추정 방법: 자연히 섞여 나오는 낱말(지금 회화에서 무작위로 뽑은 편들의 평균)에, 편마다 일부러 넣는 새 낱말을 더했습니다. 일부러 넣는 수는 L1 편당 5개, L2 편당 9개로 잡았습니다. 이보다 많이 넣으면 대화가 앞뒤가 안 맞게 된다는 것이 다른 언어의 경험입니다. 옛 회화 중 L1·L2에 남길 편은 세지 않았습니다.</p>
+<p class="sub">추정 방법: 자연히 섞여 나오는 낱말(지금 회화에서 무작위로 뽑은 편들의 평균)에, 편마다 일부러 넣는 새 낱말을 더했습니다. 일부러 넣는 수는 턴당 0.75개(8턴 6개 · 12턴 9개 · 16턴 12개)로 잡았습니다. 이보다 많이 넣으면 대화가 앞뒤가 안 맞게 된다는 것이 다른 언어의 경험입니다. 옛 회화 중 L1·L2에 남길 편은 세지 않았습니다.</p>
 </section>
 
 <section>
@@ -167,15 +167,17 @@ $('#l0mix').innerHTML='<tr><th>문장 속 낱말의 구간</th>'+['L0','L1','L2'
 $('#l0cov').textContent=`${Z.covered}/${Z.target}`;
 $('#l0uses').innerHTML='<tr><th>순위</th><th>낱말</th><th style="text-align:right">나온 횟수</th></tr>'+Z.uses.map((u,i)=>`<tr><td>${i+1}</td><td class="mn">${esc0(u[0])}</td><td>${u[1]}</td></tr>`).join('');
 $('#l0days').innerHTML=Z.days.map((t,i)=>`<details${i?'':' open'}><summary>${i+1}일차 · ${esc0(t)}<span>${i*20+1}~${i*20+20}</span></summary><div class="words"><table><tr><th>번호</th><th>몽골어</th><th>독음</th><th>뜻</th></tr>`+Z.sentences.map((x,n)=>[n+1,x]).filter(([n,x])=>x[0]===i+1).map(([n,x])=>`<tr><td>${n}</td><td class="mn">${esc0(x[1])}</td><td>${esc0(x[2])}</td><td style="text-align:left;font-family:var(--sans)">${esc0(x[3])}</td></tr>`).join('')+'</table></div></details>').join('');
-const F=D.forecast,pc=(a,b)=>(a/b*100).toFixed(0)+'%';
-$('#fcsum').textContent=`50편(L1 30 + L2 20)으로 L1 낱말은 다 만나지만, L2 낱말은 절반쯤만 만납니다. L2를 95%까지 채우려면 L2 회화가 50편쯤 필요합니다.`;
+const F=D.forecast,pc=(a,b)=>(a/b*100).toFixed(0)+'%',P12=F.plans[0],P16=F.plans[1];
+$('#fcsum').textContent=`L1은 8턴 30편으로 다 만납니다. L2 20편은 12턴이면 ${pc(P12.l2,F.bands[1])}, 16턴이면 ${pc(P16.l2,F.bands[1])}입니다. L2를 95%까지 채우려면 12턴으로 ${F.need[12]}편, 16턴으로 ${F.need[16]}편쯤 필요합니다.`;
 $('#fc').innerHTML='<tr><th>레벨</th><th>형식</th><th>예정</th><th>학습 낱말</th><th>만나는 낱말</th><th>커버율</th><th>근거</th></tr>'+[
  ['L0','자주 쓰는 문장',D.l0.sentences.length+'문장',D.l0.target,D.l0.covered,pc(D.l0.covered,D.l0.target),'초안에서 잰 값'],
- ['L1','새로 쓰는 회화',F.plan.n1+'편',F.bands[0],F.plan.l1,pc(F.plan.l1,F.bands[0]),`추정 · L0 문장에서 이미 ${F.l0has[0]}개`],
- ['L2','새로 쓰는 회화',F.plan.n2+'편',F.bands[1],F.plan.l2,pc(F.plan.l2,F.bands[1]),`추정 · L0 문장에서 이미 ${F.l0has[1]}개`],
+ ['L1','새로 쓰는 회화 · 8턴',P12.n1+'편',F.bands[0],P12.l1,pc(P12.l1,F.bands[0]),`추정 · L0 문장에서 이미 ${F.l0has[0]}개`],
+ ['L2','새로 쓰는 회화 · 12턴',P12.n2+'편',F.bands[1],P12.l2,pc(P12.l2,F.bands[1]),`추정 · L0 문장에서 이미 ${F.l0has[1]}개`],
+ ['L2','새로 쓰는 회화 · 16턴',P16.n2+'편',F.bands[1],P16.l2,pc(P16.l2,F.bands[1]),'추정 · 12턴 대신 16턴으로 쓸 때'],
  ['L3','옛 회화',F.oldEps+'편(거의 전부)',F.bands[2],F.oldL3,pc(F.oldL3,F.bands[2]),'지금 회화에서 잰 값']
 ].map(r=>`<tr><td>${r[0]}</td><td style="text-align:left">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${f(r[3])}</td><td class="num">${f(r[4])}</td><td class="num">${r[5]}</td><td style="text-align:left;white-space:normal">${r[6]}</td></tr>`).join('');
-$('#fcalt').innerHTML='<tr><th>편 수를 바꾸면</th><th>합계</th><th>L1 커버율</th><th>L2 커버율</th></tr>'+F.alts.map(a=>`<tr><td>L1 ${a.n1}편 + L2 ${a.n2}편</td><td class="num">${a.n1+a.n2}편</td><td class="num">${pc(a.l1,F.bands[0])}</td><td class="num">${pc(a.l2,F.bands[1])}</td></tr>`).join('');
+const ns=[...new Set(F.alts.map(a=>a.n2))];
+$('#fcalt').innerHTML='<tr><th>L2 편 수 (L1은 8턴 30편)</th>'+ns.map(n=>`<th>${n}편</th>`).join('')+'<th>95%에 필요한 편 수</th></tr>'+[12,16].map(t=>`<tr><td>L2 ${t}턴 · 편당 새 낱말 ${F.target[t]}개</td>`+ns.map(n=>{const a=F.alts.find(x=>x.t2===t&&x.n2===n);return `<td class="num">${pc(a.l2,F.bands[1])}</td>`}).join('')+`<td class="num">${F.need[t]}편</td></tr>`).join('');
 const E=D.ends;
 chart('#c1',D.curves.all,1,Math.ceil(E[2]*1.6/100)*100,[[E[0],'L0A'],[E[1],'L0B'],[E[2],'L1']],'전체 누적');
 chart('#c2',D.curves.noL0,E[1]+1,Math.ceil(E[3]*1.4/100)*100,[[E[2],'L1']],'L0 제외 누적');
