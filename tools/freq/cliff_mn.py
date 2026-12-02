@@ -78,32 +78,41 @@ def ends(f, start, targets):
     return out
 
 
-def main(save=True):
+def load_freq():
     cnt = json.load(open(ROOT / 'data/freq/mn_wordforms.json', encoding='utf-8'))
-    T = collections.Counter()
-    dropped = sum(c for w, c in cnt.items() if not tokens(w)); raw = sum(cnt.values())
+    T = collections.Counter(); dropped = 0
     for w, c in cnt.items():
-        for t in tokens(w):
+        tk = tokens(w)
+        if not tk:
+            dropped += c
+        for t in tk:
             T[t] += c
-    r = T.most_common()
-    if save:
-        with open(ROOT / 'data/freq/mn_freq.csv', 'w', newline='', encoding='utf-8') as fh:
-            csv.writer(fh).writerows([['word', 'freq']] + [list(x) for x in r])
-    if not save:
-        a, b = ends(f := [c for _, c in r], 0, [55, 60]); (l1,) = ends(f, b, [55]); return [a, b, l1, *ends(f, l1, [60, 70, 80])], len(r), sum(f)
-    f = [c for _, c in r]; tot = sum(f); rank = {k: i + 1 for i, (k, _) in enumerate(r)}
-    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3, l4 = ends(f, l1, [60, 70, 80])
-    names = ['L0A', 'L0B', 'L1', 'L2', 'L3', 'L4']; E = [a, b, l1, l2, l3, l4]
-    lev_of = lambda rk: next((i for i, e in enumerate(E) if rk <= e), 6)
+    return T.most_common(), dropped, sum(cnt.values())
 
-    # 앱 단어장(1,500)에서 독음·뜻을 빌린다
+
+def cut(f):
+    """확정(사용자 2026-12-02 mn 창 「2,130에서 끊어서」·「소수언어는 L3까지」) = 한국어 확정안 방식.
+    상위 5,000개의 합을 100%로: L0A·L0B 55·60% → L1 = 나머지의 55% → L2 = 그 나머지의 60% → L3 = 그 나머지의 60%. L3 뒤는 구간 밖."""
+    f = f[:5000]
+    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); (l2,) = ends(f, l1, [60]); (l3,) = ends(f, l2, [60])
+    return [a, b, l1, l2, l3]
+
+
+def main():
+    global WORD_ONLY
+    WORD_ONLY = True; rw, _, _ = load_freq(); wo = {'ends': cut([c for _, c in rw]), 'types': len(rw), 'tokens': sum(c for _, c in rw)}; WORD_ONLY = False
+    r, dropped, raw = load_freq()
+    with open(ROOT / 'data/freq/mn_freq.csv', 'w', newline='', encoding='utf-8') as fh:
+        csv.writer(fh).writerows([['word', 'freq']] + [list(x) for x in r])
+    full = [c for _, c in r]; f = full[:5000]; tot = sum(full) + dropped; rank = {k: i + 1 for i, (k, _) in enumerate(r)}
+    names = ['L0A', 'L0B', 'L1', 'L2', 'L3']; E = cut(full)
+    lev_of = lambda rk: next((i for i, e in enumerate(E) if rk <= e), 5)
+
     gloss = {}
     for row in csv.DictReader(open(ROOT / 'app/assets/data/freq/mn_words.csv', encoding='utf-8')):
-        w = row['word'].lower().replace('ё', 'е'); cands = [w, split(w)[0]]
+        w = row['word'].lower().replace('ё', 'е'); cands = [w] + (LEMMA.get(w) or [])[:1]
         if w.endswith('х'):
             cands += [w[:-1] + '-', w[:-2] + '-']
-        if w.endswith('х'):
-            cands += [vstem(w[:-1]) + '-', w[:-1] + '-'] + [vstem(w[:-2]) + '-', w[:-2] + '-']
         for c in cands:
             if c in rank and c not in gloss:
                 gloss[c] = (row['word'], row['reading'], row['ko']); break
@@ -115,37 +124,43 @@ def main(save=True):
             return gloss[k]
         return k, transliterate(k.rstrip('-')), ''
 
-    # 회화
-    lines = []; seen = collections.Counter()
+    lines, seen, epi = [], set(), collections.defaultdict(list)
     for p in sorted(glob.glob(str(ROOT / 'app/assets/data/dialogues/R[0-4]/*/*.json'))):
-        d = json.load(open(p, encoding='utf-8'))
+        d = json.load(open(p, encoding='utf-8')); ep = set(); nw = 0
         for t in d['turns']:
-            ws = re.findall(r'[А-Яа-яЁёӨөҮү]+', re.sub(r'\{[a-z_]+\}', ' ', t['tl']))
+            ws = re.findall(r'[А-Яа-яЁёӨөҮү]+', re.sub(r'\{[a-z_]+\}', ' ', t['tl'])); nw += len(ws)
             tk = [x for w in ws for x in (tokens(w.lower().replace('ё', 'е')) or ['?'])]
             if tk:
-                lv = [lev_of(rank[x]) if x in rank else 6 for x in tk]
-                lines.append((d['region'], lv))
-                for x in set(tk):
-                    seen[x] += 1
+                lines.append((d['region'], [lev_of(rank[x]) if x in rank else 5 for x in tk])); ep |= set(tk)
+        seen |= ep; epi[d['region']].append((nw, {x for x in ep if rank.get(x, 10 ** 9) <= E[3]}))
     ntok = sum(len(l) for _, l in lines)
-    out_levels, prev = [], 0
+    levels, prev = [], 0
     for i, (n, e) in enumerate(zip(names, E)):
-        share = sum(f[prev:e]) / tot * 100
-        items = [k for k, _ in r[prev:e]]
-        out_levels.append({
-            'level': n, 'from': prev + 1, 'to': e, 'words': e - prev, 'share': round(share, 2), 'cum': round(sum(f[:e]) / tot * 100, 2),
-            'per100': round(share / (e - prev) * 100, 2),
-            'talkKnown': round(sum(x <= i for _, l in lines for x in l) / ntok * 100, 1),
-            'talkLines': round(sum(all(x <= i for x in l) for _, l in lines) / len(lines) * 100, 1),
-            'talkHas': round(sum(k in seen for k in items) / len(items) * 100, 1),
-            'list': [[prev + j + 1, *show(k), r[prev + j][1]] for j, k in enumerate(items)],
-        })
+        share = sum(f[prev:e]) / tot * 100; items = [k for k, _ in r[prev:e]]
+        levels.append({'level': n, 'from': prev + 1, 'to': e, 'words': e - prev, 'share': round(share, 2), 'cum': round(sum(f[:e]) / tot * 100, 1),
+                       'cum5k': round(sum(f[:e]) / sum(f) * 100, 1), 'per100': round(share / (e - prev) * 100, 2),
+                       'talkKnown': round(sum(x <= i for _, l in lines for x in l) / ntok * 100, 1),
+                       'talkLines': round(sum(all(x <= i for x in l) for _, l in lines) / len(lines) * 100, 1),
+                       'talkHas': round(sum(k in seen for k in items) / len(items) * 100, 1),
+                       'list': [[prev + j + 1, *show(k), r[prev + j][1]] for j, k in enumerate(items)]})
         prev = e
     by_region = {}
     for reg in sorted({g for g, _ in lines}):
         ls = [l for g, l in lines if g == reg]; nt = sum(len(l) for l in ls)
-        by_region[reg] = {'lines': len(ls), 'known': [round(sum(x <= i for l in ls for x in l) / nt * 100, 1) for i in range(6)],
-                          'full': [round(sum(all(x <= i for x in l) for l in ls) / len(ls) * 100, 1) for i in range(6)]}
+        by_region[reg] = {'lines': len(ls), 'known': [round(sum(x <= i for l in ls for x in l) / nt * 100, 1) for i in range(5)],
+                          'full': [round(sum(all(x <= i for x in l) for l in ls) / len(ls) * 100, 1) for i in range(5)]}
+
+    # 「L1 30편 + L2 20편이면 L2 끝까지의 낱말을 덮나」 — 지금 회화에서 가장 잘 덮는 편을 골라 잰 값
+    def greedy(pool, n, have):
+        pool = list(pool)
+        for _ in range(min(n, len(pool))):
+            best = max(pool, key=lambda x: len(x[1] - have)); pool.remove(best); have = have | best[1]
+        return have
+    h1 = greedy(epi['R1'], 30, set()); h2 = greedy(epi['R2'] + epi['R3'], 20, h1); allh = set().union(*[x[1] for v in epi.values() for x in v])
+    band = lambda h: sum(rank[x] > E[2] for x in h)
+    plan = {'target': E[3], 'band': E[3] - E[2], 'l1only': len(h1), 'best50': len(h2), 'best50band': band(h2), 'all150': len(allh), 'all150band': band(allh),
+            'perEp': {k: [round(sum(x[0] for x in v) / len(v)), round(sum(band(x[1]) for x in v) / len(v), 1)] for k, v in sorted(epi.items())}}
+
     def curve(start):
         base = sum(f[start:]); s = 0; pts = []
         for i in range(start, len(f)):
@@ -153,18 +168,15 @@ def main(save=True):
             if (i - start) < 60 or (i - start) % max(1, (len(f) - start) // 400) == 0 or i + 1 in E or i == len(f) - 1:
                 pts.append([i + 1, round(s / base * 100, 2)])
         return pts
-    global WORD_ONLY
-    WORD_ONLY = True; wo = main(save=False); WORD_ONLY = False
-    top100 = sum(k.startswith('-') and k[1:] in AFF_KO for k, _ in r[:100])
-    affshare = round(sum(c for k, c in r if k.startswith('-') and k[1:] in AFF_KO) / tot * 100, 1)
-    out = {'tokens': tot, 'types': len(r), 'ends': E, 'old': [49, 71, 185, 522], 'prev': [48, 70, 643, 2420, 3233, 4550], 'rawTokens': raw, 'dropped': round(dropped / raw * 100, 1),
-           'wordOnly': {'ends': wo[0], 'types': wo[1], 'tokens': wo[2]}, 'affTop100': top100, 'affShare': affshare, 'levels': out_levels, 'talk': {'episodes': 150, 'lines': len(lines), 'tokens': ntok, 'byRegion': by_region},
-           'curves': {'all': curve(0), 'noL0': curve(b), 'noL0L1': curve(l1)}, 'glossed': len(gloss)}
+    out = {'tokens': sum(full), 'types': len(r), 'top': len(f), 'rawTokens': raw, 'dropped': round(dropped / raw * 100, 1), 'ends': E, 'old': [49, 71, 185, 522],
+           'prev': [48, 70, 643, 2420, 3233, 4550], 'prev2': [31, 43, 289, 1122, 1507, 2126], 'wordOnly': wo, 'plan': plan,
+           'affTop': sum(k.startswith('-') for k, _ in r[:E[1]]), 'affShare': round(sum(c for k, c in r if k.startswith('-') and k[1:] in AFF_KO) / sum(full) * 100, 1),
+           'levels': levels, 'talk': {'episodes': sum(len(v) for v in epi.values()), 'lines': len(lines), 'tokens': ntok, 'byRegion': by_region},
+           'curves': {'all': curve(0), 'noL0': curve(E[1]), 'noL0L1': curve(E[2]), 'noL0L1L2': curve(E[3])}, 'glossed': len(gloss)}
     (ROOT / 'data/freq/cliff_analysis_mn.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
-    for l in out_levels:
-        print(l['level'], f"{l['from']}~{l['to']}", l['words'], l['share'], l['cum'], l['per100'], '회화', l['talkKnown'], l['talkLines'], l['talkHas'])
-    print('word-only', wo, 'aff top100', top100, 'aff share', affshare, 'dropped', out['dropped'])
-    print(by_region, 'gloss', len(gloss), 'freq≤2 from rank', next(i + 1 for i, c in enumerate(f) if c <= 2), 'freq1 from', next(i + 1 for i, c in enumerate(f) if c <= 1))
+    for l in levels:
+        print(l['level'], f"{l['from']}~{l['to']}", l['words'], l['cum5k'], l['cum'], l['per100'], '회화', l['talkKnown'], l['talkLines'], l['talkHas'])
+    print('word-only', wo, 'plan', plan, 'aff in L0', out['affTop'])
 
 
 if __name__ == '__main__':

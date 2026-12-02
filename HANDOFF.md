@@ -9,7 +9,8 @@
 - §2 언어감각 S1~S10(`senseLabel`, id 는 L 그대로). §3 무료 S5: `curriculum_mn.json` rev 4(서버 3)·freeSenseLevels 5, 결제 화면 문구는 그 값에서.
 - §4 열람 기록: `lib/usage_log.dart`(공용 v2 복사)·`services/usage.dart`, 화면 ID = 편 id · sense/<회 id> · grammar/lesson<번호>, 「내 정보」 열람률, 결제 화면 한 줄. 목록 `app/tool/usage_catalog.json`(174 = free 104·pro 70, `python3 tools/usage_catalog.py`) — 올리기는 uk.
 - §5 새로 할 것 없음(녹음 2984줄 일치는 11-23 확인, 없는 줄은 앱 음성). §6 해당 없음(맞춤 회화 메뉴 숨김).
-- **절벽구간 분석(12-01 방식, 분석만 — 앱은 안 바꿈)**: 기본형으로 묶어 다시 계산(사용자 지적 「레마기준이 아니네」) → 끝 순위 **L0A 31 · L0B 43 · L1 289 · L2 1,122 · L3 1,507 · L4 2,126**(기본형 + 접사 토큰, 종류 6,981·사전에 없는 꼴 5.7% 뺌). 기본형만 세면 75·108·588·1,704·2,156·2,846. 처음 값 48·70·643·2,420·3,233·4,550 은 어형이 안 묶인 것이라 버림. 아티팩트 https://claude.ai/artifact/DcsW7NKrtsM8UczBSvXURu . 다시 만들기 `python3 tools/freq/cliff_mn.py && python3 tools/freq/cliff_artifact_mn.py`(대응표 `data/freq/mn_lemma_map.json` — 다시 만들려면 hunspell 형식 몽골어 사전과 spylls 가 든 venv 로 `tools/freq/lemma_map_mn.py <사전 경로>`, 사전은 저장소에 없음). 말뭉치가 작아 L3·L4 경계는 믿기 어려움.
+- **절벽구간 확정(사용자 12-02, mn 창 「2,130에서 끊어서 그래프로」·「소수언어는 L3까지」)**: 끝 순위 **L0A 30 · L0B 42 · L1 272 · L2 1,016 · L3 2,130**, L3 뒤는 구간 밖(L4 없음). 한국어 확정안 방식(상위 5,000의 합 = 100%, 55·60% → 나머지의 55% → 60% → 60%), 단위 = 기본형 + 접사 토큰, 사전에 없는 꼴 5.7% 뺌. 앞 값(48·70·643…, 31·43·289…)은 버림. **분석만 — 앱 구간·키는 아직 안 바꿈.** 아티팩트 https://claude.ai/artifact/DcsW7NKrtsM8UczBSvXURu , 다시 만들기 `python3 tools/freq/cliff_mn.py && python3 tools/freq/cliff_artifact_mn.py`(대응표 `data/freq/mn_lemma_map.json` 은 hunspell 형식 몽골어 사전 + spylls venv 로 `tools/freq/lemma_map_mn.py <사전 경로>`, 사전은 저장소에 없음).
+- **「L1 30편 + L2 20편이면 L2 끝(1,016위)까지 덮나」(사용자 12-02 질문) = 지금 방식으론 절반**: 가장 잘 덮는 50편이 480/1,016(L2 구간 256/744), 150편 전부도 558(L2 구간 327). 편당 L2 구간 낱말 5~13개. 회화 수·방식은 사용자 결정 대기(12-02 공지: 소수언어는 따로 정함).
 - 남은 것: 홈에 옛 템플릿 글자(「¡Hola!」「Minjun & Lucía」) 남아 있음 — 고치지 않음.
 
 ## 2026-11-23 — 세션 종료(허브 「심사 완료 검토까지 간 세션 종료」) · 지금 상태
