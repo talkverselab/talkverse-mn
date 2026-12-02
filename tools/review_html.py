@@ -71,7 +71,7 @@ for e in eps:
     tag = f"<span class=ok>통과 {e_(e['approved'])}</span>" if e.get('approved') else "<span class=dr>리뷰 대기</span>"
     sp = ' · '.join(f'{k}={v}' for k, v in e['speakers'].items())
     k = e['id'] + ':all'
-    play_all = (f"<div class=au style='margin:4px 0 6px'><button class=pl onclick=\"pa(this,'m')\">▶ 전체 듣기 · 남자 학습자(Алекс)</button><button class=pl onclick=\"pa(this,'f')\">▶ 여자 학습자(Эмма)</button></div>") if e['id'] in AUD else ''
+    play_all = (f"<div class=au style='margin:4px 0 6px'><button class=pl onclick=\"pa(this,'m')\">▶ 전체 듣기 · 남자 학습자(Алекс)</button><button class=pl onclick=\"pa(this,'f')\">▶ 여자 학습자(Стелла)</button></div>") if e['id'] in AUD else ''
     tail = (f"<div class='rv ep'><textarea data-k='{k}' placeholder='이 편 전체 리뷰 — 통과 / 다시 / 턴이 너무 짧다 등…'></textarea><button onclick=\"sv(this)\">저장</button></div><div class=rs data-s='{k}'></div>"
             + (f"<div class='rv ep'><textarea data-k='{e['id']}:audio' placeholder='음성 리뷰 — 목소리·감정·억양·속도…'></textarea><button onclick=\"sv(this)\">저장</button></div><div class=rs data-s='{e['id']}:audio'></div>" if e['id'] in AUD else ''))
     parts.append(f"<section class=epx data-id='{e['id']}'><h2>{e_(e.get('emoji', ''))} {e_(e['title'])} <small style='font-size:11px;color:#6b7c93'>{e['id']}</small> {tag}</h2>"

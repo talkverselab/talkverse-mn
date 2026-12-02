@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """회화 음성(몽골어) — Azure mn-MN(여 YesuiNeural·남 BataaNeural)으로 턴별 남성판·여성판 mp4 → R2 `audio/mn/<편>/<턴>_<m|f>.mp4` + D1 `audio_lines`.
 MOSS·VoxCPM 이 몽골어를 못 읽어 클라우드 TTS 를 쓴다(GPU 를 안 쓰므로 새벽 규칙 대상 아님). 목소리가 둘뿐이라 인물마다 높낮이·빠르기로 구분한다.
-학습자(A) 이름 자리는 남성판 「Алекс」, 여성판 「Эмма」. A 가 아닌 턴은 두 판의 소리가 같다(구조를 단순하게 두 파일·두 줄).
+학습자(A) 이름 자리는 남성판 「Алекс」, 여성판 「Стелла」(사용자 2026-12-02 「여성화자면 스텔라로 해」, 그 전 Эмма). A 가 아닌 턴은 두 판의 소리가 같다(구조를 단순하게 두 파일·두 줄).
   doppler run -p keys -c prd -- python3 tools/tts/azure_pack.py <편id…|all> [--upload]
 목록 = data/tts/audio_mn.json(리뷰 페이지용)."""
 import datetime, glob, hashlib, html, json, os, subprocess, sys, tempfile, time, urllib.request
@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EP = {os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/app/assets/data/dialogues/R*/*/*.json')}
 EP.update({os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/data/l0/ep/*.json')})  # L0 「자주 쓰는 문장」 — 하루치를 편처럼(l0_day<N>, 턴 = 그날 몇 번째), 학습자 목소리 남·여
-NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Эмма', '엠마', '에마')}
+NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Стелла', '스텔라', '스텔라')}
 FIX = {'Сараа': ('F', '+6%', '+8%'), 'Номин': ('F', '-3%', '0%'), 'Бат': ('M', '-6%', '-4%'), 'Тэмүүлэн': ('M', '+3%', '0%'), 'Анужин': ('F', '+1%', '+2%')}
 OLD_F = ('할머니', '아주머니', '이모', '어머니'); OLD_M = ('아저씨', '사냥꾼', '삼촌', '아버지')
 YOUNG_F = ('점원', '식당 주인', '접수원', '약사')

@@ -1,6 +1,6 @@
 {
 "files": {
-"dialogues/R1/chat/l1_chat_01.json": "5600ae7f90d7",
+"dialogues/R1/chat/l1_chat_01.json": "a2928b97ea83",
 "dialogues/R1/chat/l1_chat_02.json": "6dacd211c380",
 "dialogues/R1/chat/l1_chat_03.json": "9078e9d5209c",
 "dialogues/R1/chat/l1_chat_04.json": "eb336d020088",
@@ -10,7 +10,7 @@
 "dialogues/R1/chat/l1_chat_08.json": "c97c70e37076",
 "dialogues/R1/chat/l1_chat_09.json": "854d357c0105",
 "dialogues/R1/chat/l1_chat_10.json": "d2e6d7248b43",
-"dialogues/R1/chat/l1_chat_11.json": "6b2eacc41d1a",
+"dialogues/R1/chat/l1_chat_11.json": "b3108f41906c",
 "dialogues/R1/chat/l1_chat_12.json": "bbb6634b313c",
 "dialogues/R1/chat/l1_chat_13.json": "463ffab58503",
 "dialogues/R1/chat/l1_chat_14.json": "8d5fd98fc2f0",
@@ -175,5 +175,5 @@
 "grammar/sense_course.json": "be0b812b583b",
 "sentences/mn_l0.json": "b49c71184010"
 },
-"rev": 8
+"rev": 9
 }
