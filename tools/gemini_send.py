@@ -36,6 +36,14 @@ def run(c):
         return 'BLOCKED' if 'google.com/sorry' in (c.ev('location.href') or '') else 'NOINPUT'
     # 2026-11-23: 「자동 모드」가 한도가 아니라 구글 로그아웃 화면이었다(uk 확인) — 「로그인」 단추가 보이면 LOGGEDOUT(재시도하지 않음)
     if c.ev("[...document.querySelectorAll('a,button')].filter(e=>/^(로그인|Sign in)$/.test((e.innerText||'').trim())).length>0&&!document.querySelector('[aria-label*=\"Google 계정\"],[aria-label*=\"Google Account\"]')"): return 'LOGGEDOUT'
+    if not any(x in model for x in ('Argon', 'Pro', 'Neon', '심층 분석')):
+        # 2026-12-02: 새 탭은 늘 「자동」으로 열린다 — 이 탭에서 「심층 분석」을 고른다(한도면 메뉴에 「한도」 문구 → 그대로 BADMODEL)
+        c.ev("(()=>{const b=[...document.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||'').includes('모드 선택'));if(b)b.click()})()"); time.sleep(2)
+        st = c.ev("(()=>{const e=[...document.querySelectorAll('[role=menuitem],[role=menuitemradio],.mat-mdc-menu-item')].find(e=>e.innerText.includes('심층 분석'));if(!e)return 'none';const t=e.innerText.replace(/\\s+/g,' ');if(/한도/.test(t))return 'LIMIT';e.click();return 'ok'})()")
+        time.sleep(2); model = (c.ev(MODEL) or '').strip()
+        if c.ev("/업그레이드/.test([...document.querySelectorAll('[role=dialog],mat-dialog-container,.cdk-overlay-pane')].map(e=>e.innerText).join(' '))"):
+            return 'BADMODEL 업그레이드 안내 — 이 계정으로는 「심층 분석」을 고를 수 없음(요금제·한도, 사람이 확인)'
+        if st != 'ok': return 'BADMODEL ' + model + ' ' + str(st)
     if 'Lite' in model or not any(x in model for x in ('Argon', 'Pro', 'Neon', '심층 분석')): return 'BADMODEL ' + model  # 2026-11-22 Argon 이 목록에서 빠지고 「4 Neon」만 남음 — 최상위라 받음  # 2026-11-11 한도 뒤 Flash 로 떨어져 빈 답(오류 0) — Argon·Pro 만 받음
     c.ev(BOX + ".focus()")
     c.call('Input.insertText', text=open(src, encoding='utf-8').read().strip()); time.sleep(1)
@@ -62,7 +70,7 @@ def run(c):
         last = cur
     if not last:
         return 'TIMEOUT %s q %s r %s' % (c.ev('location.pathname'), c.ev("document.querySelectorAll('user-query').length"), c.ev("document.querySelectorAll('model-response').length"))
-    if sum(m in last for m in '①②③④⑤') < 5:  # 검수 항목이 없는 답은 저장하지 않는다
+    if not os.environ.get('GEMINI_ANY') and sum(m in last for m in '①②③④⑤') < 5:  # GEMINI_ANY=1 — 회화 검수 꼴이 아닌 답(L0 문장 검수 등)도 받는다  # 검수 항목이 없는 답은 저장하지 않는다
         return 'REFUSED ' + last.strip()[:60].replace('\n', ' ')
     open(dst, 'w', encoding='utf-8').write(f'<!-- Gemini 모델: {model} -->\n' + last.strip() + '\n')
     return 'OK ' + dst
