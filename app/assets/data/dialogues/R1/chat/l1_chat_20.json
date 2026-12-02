@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_20",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "가방을 안 내놨어요",
+ "emoji": "🚐",
+ "scene": "여행 가는 날 아침 문자. 바트 기사와 출발 시간을 맞춘다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Бат"
+ },
+ "register": "polite",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "expressions": [],
+ "goal": "явуулах · гаргах · үлдэх · эхлэх · барих · он",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "Өглөөний мэнд. Явах цаг хэд вэ?",
+   "rd": "으그르니 멩드 야바흐 착 헤드 베",
+   "ko": "좋은 아침입니다. 출발 시간 몇 시인가요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "polite"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Найман цагт хөдлөх үү?",
+   "rd": "네망 차그트 흐드르흐 우",
+   "ko": "8시에 출발할까요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "polite"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "tl": "За. Тэр үед очно оо.",
+   "rd": "자 테르 우예드 어치너 어",
+   "ko": "네. 그때 갈게요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "polite"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Намайг битгий үлдээгээрэй.",
+   "rd": "나멕 비트기 울데게레",
+   "ko": "저 두고 가지 마세요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "tl": "Мэдээж. Аялал цагтаа эхэлнэ.",
+   "rd": "메데즈 아야랄 차그타 에헬네",
+   "ko": "물론이죠. 여행은 제시간에 시작합니다.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Өө! Би цүнхээ гаргаагүй байна!",
+   "rd": "으 비 충헤 가르가구이 벵",
+   "ko": "아! 가방을 아직 안 내놨어요!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Яараарай. Би хүлээж байя.",
+   "rd": "야아라레 비 후레즈 베야",
+   "ko": "서두르세요. 기다리고 있을게요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Уучлаарай. Одоо очлоо.",
+   "rd": "오치라레 어더 어치러",
+   "ko": "죄송해요. 지금 가요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried"
+  }
+ ]
+}

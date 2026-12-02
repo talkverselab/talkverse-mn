@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_16",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "네가 여기 있었으면",
+ "emoji": "🌇",
+ "scene": "SNS 메시지. 사라가 초원에서 해 지는 영상을 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Сараа"
+ },
+ "register": "chat",
+ "twist": 7,
+ "twist_type": "emotion",
+ "flags": [],
+ "expressions": [],
+ "goal": "тал · нар · сонсох · ухаан · хонгор · өө",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "Тал дээр нар жаргаж байна. Хар.",
+   "rd": "탈 데르 나르 자르가즈 벵 하르",
+   "ko": "초원에서 해가 지고 있어. 봐.",
+   "note": "тал = 초원/쪽 · нар = 해",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Үнэхээр сайхан!",
+   "rd": "우네헤르 세항",
+   "ko": "정말 아름다워!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "tl": "Салхи сонсогдож байна уу?",
+   "rd": "살히 성서그더즈 벵 오",
+   "ko": "바람 들려?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Тийм. Гайхалтай.",
+   "rd": "팀 게할테",
+   "ko": "응. 대단해.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "tl": "Ухаан алдмаар сайхан байна.",
+   "rd": "오항 알드마르 세항 벵",
+   "ko": "정신을 잃을 만큼 예뻐.",
+   "note": "ухаан = 정신/지혜",
+   "tags": [],
+   "new": [],
+   "emotion": "gentle"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Маш гоё.",
+   "rd": "마시 거요",
+   "ko": "매우 예뻐.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Өө, хонгор минь. Чи энд байсан бол...",
+   "rd": "으 헝거르 밍 치 엥드 베상 벌",
+   "ko": "아, 자기야. 네가 여기 있었으면...",
+   "note": "өө = 아/오",
+   "tags": [],
+   "new": [],
+   "emotion": "shy"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Би ч тэнд очмоор байна.",
+   "rd": "비 치 텡드 어치머르 벵",
+   "ko": "나도 거기 가고 싶어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "gentle"
+  }
+ ]
+}

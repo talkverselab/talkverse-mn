@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_15",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "같이 세계를",
+ "emoji": "🌍",
+ "scene": "언어교류 앱. 서로 하고 싶은 일·꿈을 이야기한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Сараа"
+ },
+ "register": "chat",
+ "twist": 7,
+ "twist_type": "emotion",
+ "flags": [],
+ "expressions": [],
+ "goal": "хүсэх · дэлхий · илүү · том · хүч · эргэх",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Чи юу хүсэж байна?",
+   "rd": "치 유오 후세즈 벵",
+   "ko": "너 뭐 하고 싶어?",
+   "note": "хүсэх = 원하다",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "tl": "Дэлхийгээр аялахыг хүсэж байна.",
+   "rd": "델히게르 아야라힉 후세즈 벵",
+   "ko": "세계를 여행하고 싶어.",
+   "note": "хүсэх = 원하다 · дэлхий = 지구/세상",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Том мөрөөдөл.",
+   "rd": "텀 므르들",
+   "ko": "큰 꿈이야.",
+   "note": "том = 큰",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "tl": "Чи юу хүсэж байна?",
+   "rd": "치 유오 후세즈 벵",
+   "ko": "너는 뭐 하고 싶어?",
+   "note": "хүсэх = 원하다",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Илүү хүчтэй болохыг хүсэж байна.",
+   "rd": "이루 후치테 버러힉 후세즈 벵",
+   "ko": "더 강해지고 싶어.",
+   "note": "хүсэх = 원하다 · илүү = 더 · хүч = 힘",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "tl": "Сайхан.",
+   "rd": "세항",
+   "ko": "좋아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Чамтай хамт дэлхийг эргэмээр байна...",
+   "rd": "참테 함트 델힉 에르게메르 벵",
+   "ko": "너랑 같이 세계를 돌고 싶어...",
+   "note": "дэлхий = 지구/세상",
+   "tags": [],
+   "new": [],
+   "emotion": "shy"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "tl": "Тэгье... хамт явъя.",
+   "rd": "테계 함트 야뱌",
+   "ko": "그러자... 같이 가자.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "gentle"
+  }
+ ]
+}

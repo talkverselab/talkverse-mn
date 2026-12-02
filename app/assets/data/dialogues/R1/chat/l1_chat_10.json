@@ -1,0 +1,117 @@
+{
+ "id": "l1_chat_10",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "둘 다 고를게",
+ "emoji": "🗳️",
+ "scene": "단체 채팅방. 주말에 어디 갈지 다 같이 정한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Номин",
+  "C": "Тэмүүлэн"
+ },
+ "register": "chat",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "expressions": [],
+ "goal": "бүгд · бүх · хүмүүс · зарим · сонгох · аль",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "Амралтын өдөр бүгд хаашаа явах вэ?",
+   "rd": "암랄팅 으드르 부그드 하사 야바흐 베",
+   "ko": "주말에 다들 어디 갈까?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 2,
+   "speaker": "C",
+   "tl": "Газар сонгоё.",
+   "rd": "가자르 성거요",
+   "ko": "장소 고르자.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Аль газар?",
+   "rd": "알 가자르",
+   "ko": "어느 장소?",
+   "note": "аль = 어느",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "tl": "Зарим хүмүүс цэцэрлэг, зарим нь кафе гэнэ.",
+   "rd": "자림 후무스 체체르렉 자림 느 카페 겡",
+   "ko": "어떤 사람들은 공원, 어떤 사람들은 카페래.",
+   "note": "хүмүүс = 사람들 · зарим = 어떤/일부",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "C",
+   "tl": "Бүх хүмүүс нэг газар явъя.",
+   "rd": "부흐 후무스 넥 가자르 야뱌",
+   "ko": "다 같이 한 곳으로 가자.",
+   "note": "бүх = 모든 · хүмүүс = 사람들",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Би хоёуланг нь сонгоно!",
+   "rd": "비 허요오랑그 느 성겅",
+   "ko": "나 둘 다 고를게!",
+   "note": "сонгох = 고르다",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Нэг л сонго.",
+   "rd": "넥 르 성거",
+   "ko": "하나만 골라.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused"
+  },
+  {
+   "num": 8,
+   "speaker": "C",
+   "tl": "За. Бүгд санал өгье.",
+   "rd": "자 부그드 사날 으계",
+   "ko": "응. 다들 투표하자.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_18",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "딴소리하지 마",
+ "emoji": "🏃",
+ "scene": "친구 문자. 같이 운동 가자고 조르는 친구",
+ "speakers": {
+  "A": "{name}",
+  "B": "Тэмүүлэн"
+ },
+ "register": "chat",
+ "twist": 6,
+ "twist_type": "ignore",
+ "flags": [],
+ "expressions": [],
+ "goal": "хөөе · алив · даа · ийм · их · тэд",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "Хөөе! Дасгал хийх үү?",
+   "rd": "흐예 다스갈 히흐 우",
+   "ko": "야! 운동할래?",
+   "note": "хөөе = 이봐",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Өнөөдөр больё.",
+   "rd": "으느드르 버료",
+   "ko": "오늘은 그만둘래.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "tl": "Алив даа. Явъя.",
+   "rd": "아립 다 야뱌",
+   "ko": "어서. 가자.",
+   "note": "даа = ~지/~요(어조)",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Би их ядарсан.",
+   "rd": "비 이흐 야다르상",
+   "ko": "나 많이 피곤해.",
+   "note": "их = 많이/매우",
+   "tags": [],
+   "new": [],
+   "emotion": "annoyed"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "tl": "Ийм байж болохгүй. Тэд хүлээж байна.",
+   "rd": "임 베즈 버러흐구이 테드 후레즈 벵",
+   "ko": "이러면 안 되지. 걔네 기다리고 있어.",
+   "note": "ийм = 이런 · тэд = 그들",
+   "tags": [],
+   "new": [],
+   "emotion": "teasing"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Өнөөдөр цаг агаар ямар вэ?",
+   "rd": "으느드르 착 아가르 야마르 베",
+   "ko": "오늘 날씨 어때?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Битгий өөр юм ярь!",
+   "rd": "비트기 으르 윰 야르",
+   "ko": "딴소리하지 마!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "annoyed"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "За. Дараа явъя.",
+   "rd": "자 다라 야뱌",
+   "ko": "그래. 나중에 가자.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused"
+  }
+ ]
+}

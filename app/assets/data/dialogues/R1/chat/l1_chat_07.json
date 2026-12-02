@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_07",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "아내 아니고",
+ "emoji": "👨‍👩‍👧‍👦",
+ "scene": "언어교류 앱. 가족사진을 보여 주며 누가 누구인지 말한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Сараа"
+ },
+ "register": "chat",
+ "twist": 6,
+ "twist_type": "slip",
+ "flags": [],
+ "expressions": [],
+ "goal": "аав · ах · охин · хүү · залуу · эхнэр",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Энэ миний гэр бүлийн зураг.",
+   "rd": "엥 미니 게르 부링 조락",
+   "ko": "이건 우리 가족 사진이야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "tl": "Сайхан. Хэн хэн бэ?",
+   "rd": "세항 헹 헹 베",
+   "ko": "좋아. 누가 누구야?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Энэ аав. Энэ ах.",
+   "rd": "엥 압 엥 아흐",
+   "ko": "이분은 아빠. 이쪽은 손위 형제.",
+   "note": "аав = 아빠 · ах = 형/오빠",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "tl": "Ах чинь их залуу юм аа.",
+   "rd": "아흐 칭 이흐 자로 윰 아",
+   "ko": "되게 젊다.",
+   "note": "ах = 형/오빠 · залуу = 젊은",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Тийм. Энэ охин. Энэ хүү.",
+   "rd": "팀 엥 어힝 엥 후",
+   "ko": "응. 이 사람 딸. 이 사람 아들.",
+   "note": "охин = 딸/소녀 · хүү = 아들/소년",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "tl": "Энэ эхнэр үү?",
+   "rd": "엥 에흐네르 우",
+   "ko": "이 사람 아내야?",
+   "note": "эхнэр = 아내",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Үгүй. Энэ эгч.",
+   "rd": "우구이 엥 에그치",
+   "ko": "아니. 이쪽은 손위 자매야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "tl": "Уучлаарай. Сайхан гэр бүл.",
+   "rd": "오치라레 세항 게르 불",
+   "ko": "미안. 좋은 가족이야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "teasing"
+  }
+ ]
+}

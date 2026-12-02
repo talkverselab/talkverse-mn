@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_09",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "침대 밑에 있었어",
+ "emoji": "👛",
+ "scene": "친구 문자. 학습자가 지갑을 잃어버려 같이 찾는다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Номин"
+ },
+ "register": "chat",
+ "twist": 7,
+ "twist_type": "reveal",
+ "flags": [],
+ "expressions": [],
+ "goal": "хайх · олох · мөнгө · алга · дотор · ор",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Түрийвчээ гээчихлээ. Мөнгө алга.",
+   "rd": "투립체 게치흐레 믕그 알가",
+   "ko": "지갑 잃어버렸어. 돈이 없어.",
+   "note": "мөнгө = 돈 · алга = 손바닥/없다",
+   "tags": [],
+   "new": [],
+   "emotion": "worried"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "tl": "Хаана гээсэн бэ?",
+   "rd": "항 게셍 베",
+   "ko": "어디서 잃어버렸어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Хаа сайгүй хайж байна.",
+   "rd": "하 세구이 헤즈 벵",
+   "ko": "여기저기 찾고 있어.",
+   "note": "хайх = 찾다(검색)",
+   "tags": [],
+   "new": [],
+   "emotion": "worried"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "tl": "Цүнхний дотор хар.",
+   "rd": "충흐니 더터르 하르",
+   "ko": "가방 안을 봐.",
+   "note": "дотор = 안에",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Дотор нь байхгүй.",
+   "rd": "더터르 느 베흐구이",
+   "ko": "안에 없어.",
+   "note": "дотор = 안에",
+   "tags": [],
+   "new": [],
+   "emotion": "sad"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "tl": "Дахин хай.",
+   "rd": "다힝 헤",
+   "ko": "다시 찾아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Оллоо! Орны доор байсан!",
+   "rd": "얼러 어르니 더르 베상",
+   "ko": "찾았어! 침대 밑에 있었어!",
+   "note": "олох = 찾다/얻다 · ор = 침대",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "tl": "За. Мөнгө нь байна уу?",
+   "rd": "자 믕그 느 벵 오",
+   "ko": "그래. 돈은 그대로 있어?",
+   "note": "мөнгө = 돈",
+   "tags": [],
+   "new": [],
+   "emotion": "amused"
+  }
+ ]
+}

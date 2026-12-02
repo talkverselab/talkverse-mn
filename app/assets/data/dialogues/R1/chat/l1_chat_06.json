@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_06",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "벌써 죽었어",
+ "emoji": "🎮",
+ "scene": "밤에 친구와 온라인 게임을 하자는 채팅",
+ "speakers": {
+  "A": "{name}",
+  "B": "Тэмүүлэн"
+ },
+ "register": "chat",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "expressions": [],
+ "goal": "тоглох · баг · дуусах · алдах · мэдээж · шөнө",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "Шөнө тоглох уу?",
+   "rd": "승 터그러흐 오",
+   "ko": "밤에 게임할래?",
+   "note": "тоглох = 놀다 · шөнө = 밤",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Мэдээж. Тоглоё.",
+   "rd": "메데즈 터그러요",
+   "ko": "물론. 하자.",
+   "note": "тоглох = 놀다 · мэдээж = 물론",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "tl": "Манай багт тоглоё.",
+   "rd": "마네 바그트 터그러요",
+   "ko": "우리 팀에서 하자.",
+   "note": "тоглох = 놀다",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "За. Хэзээ эхлэх вэ?",
+   "rd": "자 헤제 에흐레흐 베",
+   "ko": "응. 언제 시작할까?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "tl": "Одоо эхэлье.",
+   "rd": "어더 에헤례",
+   "ko": "지금 시작하자.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Тоглоом дуусчихлаа! Би амиа алдчихлаа!",
+   "rd": "터그럼 도스치흐라 비 아미아 알드치흐라",
+   "ko": "게임 끝났어! 나 죽어 버렸어!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Юу? Дахин ор.",
+   "rd": "유오 다힝 어르",
+   "ko": "뭐? 다시 들어와.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "За. Шөнө дахин тоглоё.",
+   "rd": "자 승 다힝 터그러요",
+   "ko": "응. 밤에 다시 하자.",
+   "note": "тоглох = 놀다 · шөнө = 밤",
+   "tags": [],
+   "new": [],
+   "emotion": "amused"
+  }
+ ]
+}

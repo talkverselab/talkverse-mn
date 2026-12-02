@@ -133,8 +133,9 @@ class DialogueService {
   DialogueService._();
   static final DialogueService instance = DialogueService._();
 
-  static const islands = ['survival', 'friends', 'love', 'life', 'travel', 'culture', 'work', 'study'];
+  static const islands = ['chat', 'survival', 'friends', 'love', 'life', 'travel', 'culture', 'work', 'study'];
   static const islandKo = {
+    'chat': '채팅',
     'survival': '서바이벌',
     'friends': '친구',
     'love': '사랑',
@@ -145,6 +146,7 @@ class DialogueService {
     'study': '학업',
   };
   static const islandEmoji = {
+    'chat': '💬',
     'survival': '🆘',
     'friends': '🤝',
     'love': '💘',

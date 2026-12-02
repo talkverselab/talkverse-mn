@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_19",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "벌써 사 놨어",
+ "emoji": "🎁",
+ "scene": "친구 문자. 노민의 생일 선물로 뭘 살지 사라와 의논한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Сараа"
+ },
+ "register": "chat",
+ "twist": 7,
+ "twist_type": "reveal",
+ "flags": [],
+ "expressions": [],
+ "goal": "зүйл · өмнө · бэлэн · хувьд · бий · орох",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Номины төрсөн өдөрт юу авах вэ?",
+   "rd": "너미니 트르승 으드르트 유오 아바흐 베",
+   "ko": "노민 생일에 뭘 살까?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "tl": "Номин ямар зүйлд дуртай вэ?",
+   "rd": "너밍 야마르 주일드 도르테 베",
+   "ko": "노민은 뭘 좋아해?",
+   "note": "зүйл = 것/물건",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Өмнө нь цүнх гэж байсан.",
+   "rd": "음느 느 충흐 게즈 베상",
+   "ko": "전에 가방이라고 했어.",
+   "note": "өмнө = 앞에/전에",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "tl": "Бэлэн мөнгө бий юу?",
+   "rd": "베렝 믕그 비 유오",
+   "ko": "현금 있어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Бий. Үнийн хувьд зүгээр.",
+   "rd": "비 우닝 홉드 주게르",
+   "ko": "있어. 가격은 괜찮아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "tl": "Тэгвэл дэлгүүр оръё.",
+   "rd": "테그벨 델구르 어료",
+   "ko": "그럼 가게 들어가자.",
+   "note": "орох = 들어가다",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Үнэндээ би аль хэдийн авчихсан!",
+   "rd": "우넹데 비 알 헤딩 압치흐상",
+   "ko": "실은 나 벌써 사 놨어!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "tl": "Үнэхээр үү? Сайн!",
+   "rd": "우네헤르 우 셍",
+   "ko": "정말? 좋아!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised"
+  }
+ ]
+}

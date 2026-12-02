@@ -1,0 +1,116 @@
+{
+ "id": "l1_chat_14",
+ "region": "R1",
+ "island": "chat",
+ "kind": "chat",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "chat"
+ ],
+ "title": "백만이라고?",
+ "emoji": "💸",
+ "scene": "친구 문자. 테뮬렌이 돈을 조금 빌려 달라고 부탁한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Тэмүүлэн"
+ },
+ "register": "chat",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "expressions": [],
+ "goal": "гуйх · зөвхөн · сая · буцах · хэрвээ · боломжтой",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "Мөнгө зээлээч. Гуйя. Зөвхөн жаахан.",
+   "rd": "믕그 제레치 고이야 즙흥 자항",
+   "ko": "돈 좀 빌려줘. 부탁이야. 조금만.",
+   "note": "гуйх = 부탁하다 · зөвхөн = 오직",
+   "tags": [],
+   "new": [],
+   "emotion": "worried"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Хэр их?",
+   "rd": "헤르 이흐",
+   "ko": "얼마나?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "tl": "Сая төгрөг.",
+   "rd": "사야 트그륵",
+   "ko": "백만 투그릭.",
+   "note": "сая = 백만",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Хэзээ буцааж өгөх вэ?",
+   "rd": "헤제 보차즈 으그흐 베",
+   "ko": "언제 갚을 거야?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "tl": "Маргааш. Боломжтой юу?",
+   "rd": "마르가시 버럼즈터이 유오",
+   "ko": "내일. 가능해?",
+   "note": "боломжтой = 가능한",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Сая уу? Би ч өөрөө гуймаар байна!",
+   "rd": "사야 오 비 치 으르 고이마르 벵",
+   "ko": "백만? 나도 빌리고 싶은 판이야!",
+   "note": "сая = 백만",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Юу гэсэн үг вэ?",
+   "rd": "유오 게셍 욱 베",
+   "ko": "무슨 말이야?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Зүгээр ээ. Жаахныг өгье.",
+   "rd": "주게르 에 자흐닉 으계",
+   "ko": "됐어. 조금은 줄게.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused"
+  }
+ ]
+}
