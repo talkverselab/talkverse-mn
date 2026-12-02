@@ -48,7 +48,7 @@ def row(ep, r):
             + "<input class=memo type=text placeholder='어떻게 고칠지(비워도 됨)' hidden></li>")
 sec = lambda lv: ''.join(f"<section class=ep id={ep['id'].replace('_', '-')}><h2><span class=em>{ep['emoji']}</span> {ep['lv']} {int(ep['id'][-2:])}. {e(ep['title'])}</h2>"
                f"<p class=sc>{e(ep['scene'])} · {e(ep['reg'])}</p><p class=wd>넣을 낱말: <span lang=mn>{e(' · '.join(ep['words']))}</span></p><ol class=lines>{''.join(row(ep, r) for r in ep['rows'])}</ol>"
-               f"<label class=epm>이 편 전체 의견<input type=text class=epmemo data-k='{ep['id']}' placeholder='예: 통째로 다시 쓰기, 장면 바꾸기'></label></section>" for ep in eps if ep['lv'] == lv)
+               f"<div class=vd role=group aria-label='이 편 판정'><span>판정</span><button type=button class=vb data-v=ok aria-pressed=false>통과</button><button type=button class=vb data-v=fix aria-pressed=false>고칠 것 있음</button><button type=button class=vb data-v=redo aria-pressed=false>다시 쓰기</button></div><label class=epm>이 편 전체 의견<input type=text class=epmemo data-k='{ep['id']}' placeholder='예: 통째로 다시 쓰기, 장면 바꾸기'></label></section>" for ep in eps if ep['lv'] == lv)
 toc = lambda lv: ''.join(f"<a href='#{ep['id'].replace('_', '-')}'>{int(ep['id'][-2:])}</a>" for ep in eps if ep['lv'] == lv)
 L1SEC = f"""<section class=lv><h2>L1 채팅 — {sum(1 for x in eps if x['lv'] == 'L1')}편, 8줄씩</h2><p class=mut>Grok이 쓰고 Gemini가 검수했고, 지적된 줄은 Claude가 고쳤습니다. 이미 앱에 들어가 있습니다.</p><nav class=toc aria-label="L1 편 목록">{toc('L1')}</nav></section>
 {sec('L1')}"""
@@ -75,13 +75,14 @@ h1{{font-size:26px;font-weight:900;margin:0}}h2{{font-size:18px;margin:0 0 4px}}
 .was,.why{{font-size:12px;color:var(--mut);margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);overflow-wrap:anywhere}}.was [lang=mn]{{font-family:var(--mn);text-decoration:line-through;text-decoration-thickness:1px}}
 .tag{{font-weight:700}}.wk{{opacity:.8}}
 input[type=text]{{width:100%;margin-top:7px;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}}
+.vd{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mut)}}.vb{{font:inherit;font-size:13px;padding:5px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}}.vb[aria-pressed=true]{{background:var(--ok);border-color:var(--ok);color:#fff}}.vb[data-v=fix][aria-pressed=true],.vb[data-v=redo][aria-pressed=true]{{background:var(--warn);border-color:var(--warn)}}.toc a.done{{border-color:var(--ok);color:var(--ok);font-weight:700}}
 .epm{{display:block;margin-top:12px;font-size:12px;color:var(--mut)}}
 .bar{{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}}.bar div{{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}}
 .bar button{{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:0;background:var(--ok);color:#fff;cursor:pointer}}#cnt{{font-size:13px;color:var(--mut)}}
 textarea{{width:100%;min-height:120px;font:inherit;font-size:13px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}}
 </style></head><body><main>
 <header><h1>몽골어 회화 리뷰</h1>
-<p class=mut style="margin-top:6px">고칠 줄은 「고칠 것」을 누르고 필요하면 메모를 적으세요. 다 보면 맨 아래 「검토 결과 복사」를 눌러 대화창에 붙여 주시면 됩니다. 표시는 이 브라우저에만 저장됩니다. 원어민 확인은 받지 않았습니다. 전체 진행률은 <a href="https://claude.ai/artifact/53rdcKrk5oezJ8PgR1racK">몽골어 절벽구간과 진행률</a>에 있습니다.</p></header>
+<p class=mut style="margin-top:6px">편마다 아래 「판정」(통과 · 고칠 것 있음 · 다시 쓰기)을 누르고, 고칠 줄은 「고칠 것」을 눌러 메모를 적으세요. 다 보면 맨 아래 「검토 결과 복사」를 눌러 대화창에 붙여 주시면 됩니다. 표시는 이 브라우저에만 저장됩니다. 원어민 확인은 받지 않았습니다. 전체 진행률은 <a href="https://claude.ai/artifact/53rdcKrk5oezJ8PgR1racK">몽골어 절벽구간과 진행률</a>에 있습니다.</p></header>
 {'' if 'L1' in DONE else L1SEC}
 <section class=lv><h2>L2 — {sum(1 for x in eps if x['lv'] == 'L2')}편, 12줄씩</h2><p class=mut>Gemini가 쓰고 Claude가 검수했습니다. 뜻이 안 통하거나 낱말을 억지로 끼운 줄, 9낱말을 넘는 줄을 고쳤습니다({nfix2}줄). 고치면서 넣기로 한 낱말이 많이 빠졌습니다. 앱에는 아직 넣지 않았습니다.</p><nav class=toc aria-label="L2 편 목록">{toc('L2')}</nav></section>
 {sec('L2')}
@@ -93,15 +94,16 @@ const KEY='mn-l1-review-v1';let S={{}};try{{S=JSON.parse(localStorage.getItem(KE
 const save=()=>{{try{{localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){{}}}};
 function text(){{const o=[];document.querySelectorAll('.ep[id]').forEach(ep=>{{const id=ep.id.replace(/-/g,'_');const ls=[];
  ep.querySelectorAll('.ln').forEach(li=>{{const s=S[li.dataset.k];if(s&&s.on)ls.push('  '+li.dataset.k.split(':')[1]+'줄 「'+li.querySelector('.mn').textContent+'」'+(s.memo?' → '+s.memo:''))}});
- const em=(S[id]||{{}}).memo;if(ls.length||em){{o.push(id+(em?' — '+em:''));o.push(...ls)}}}});
- return o.length?'[몽골어 회화 리뷰]\\n'+o.join('\\n'):'[몽골어 회화 리뷰] 고칠 것 없음'}}
+ const em=(S[id]||{{}}).memo,v=(S[id]||{{}}).v,VN={{ok:'통과',fix:'고칠 것 있음',redo:'다시 쓰기'}};if(ls.length||em||v){{o.push(id+(v?' ['+VN[v]+']':'')+(em?' — '+em:''));o.push(...ls)}}}});
+ return o.length?'[몽골어 회화 리뷰]\\n'+o.join('\\n'):'[몽골어 회화 리뷰] 표시 없음'}}
 function paint(){{let n=0;document.querySelectorAll('.ln').forEach(li=>{{const s=S[li.dataset.k]||{{}};li.classList.toggle('on',!!s.on);li.querySelector('.fl').setAttribute('aria-pressed',s.on?'true':'false');
  const m=li.querySelector('.memo');m.hidden=!s.on;if(m.value!==(s.memo||''))m.value=s.memo||'';n+=s.on?1:0}});
  document.querySelectorAll('.epmemo').forEach(i=>{{const v=(S[i.dataset.k]||{{}}).memo||'';if(i.value!==v)i.value=v}});
- document.querySelectorAll('.toc a').forEach(a=>{{const ep=document.querySelector(a.getAttribute('href'));a.classList.toggle('has',!!ep.querySelector('.ln.on')||!!ep.querySelector('.epmemo').value)}});
- document.getElementById('cnt').textContent='고칠 것 '+n+'줄';document.getElementById('out').value=text()}}
-document.addEventListener('click',ev=>{{const b=ev.target.closest('.fl');if(!b)return;const k=b.closest('.ln').dataset.k;S[k]=S[k]||{{}};S[k].on=!S[k].on;save();paint();if(S[k].on)b.closest('.ln').querySelector('.memo').focus()}});
-document.addEventListener('input',ev=>{{const t=ev.target;if(t.classList.contains('memo')){{const k=t.closest('.ln').dataset.k;S[k]=S[k]||{{on:true}};S[k].memo=t.value}}else if(t.classList.contains('epmemo')){{S[t.dataset.k]={{memo:t.value}}}}else return;save();
+ let dn=0;document.querySelectorAll('.ep[id]').forEach(ep=>{{const v=(S[ep.id.replace(/-/g,'_')]||{{}}).v;dn+=v?1:0;ep.querySelectorAll('.vb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'))}});
+ document.querySelectorAll('.toc a').forEach(a=>{{const ep=document.querySelector(a.getAttribute('href'));a.classList.toggle('has',!!ep.querySelector('.ln.on')||!!ep.querySelector('.epmemo').value);a.classList.toggle('done',(S[ep.id.replace(/-/g,'_')]||{{}}).v==='ok')}});
+ document.getElementById('cnt').textContent='판정 '+dn+' / '+document.querySelectorAll('.ep[id]').length+'편 · 고칠 것 '+n+'줄';document.getElementById('out').value=text()}}
+document.addEventListener('click',ev=>{{const vb=ev.target.closest('.vb');if(vb){{const id=vb.closest('.ep').id.replace(/-/g,'_');S[id]=S[id]||{{}};S[id].v=S[id].v===vb.dataset.v?'':vb.dataset.v;save();paint();return}}const b=ev.target.closest('.fl');if(!b)return;const k=b.closest('.ln').dataset.k;S[k]=S[k]||{{}};S[k].on=!S[k].on;save();paint();if(S[k].on)b.closest('.ln').querySelector('.memo').focus()}});
+document.addEventListener('input',ev=>{{const t=ev.target;if(t.classList.contains('memo')){{const k=t.closest('.ln').dataset.k;S[k]=S[k]||{{on:true}};S[k].memo=t.value}}else if(t.classList.contains('epmemo')){{S[t.dataset.k]=Object.assign(S[t.dataset.k]||{{}},{{memo:t.value}})}}else return;save();
  document.getElementById('out').value=text()}});
 document.getElementById('copy').addEventListener('click',async ev=>{{const o=document.getElementById('out');o.value=text();try{{await navigator.clipboard.writeText(o.value);ev.target.textContent='복사됨'}}catch(e){{o.scrollIntoView({{block:'center'}});o.focus();o.select();ev.target.textContent='아래 글을 복사하세요'}}
  setTimeout(()=>ev.target.textContent='검토 결과 복사',2500)}});

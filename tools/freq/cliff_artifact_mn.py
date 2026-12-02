@@ -176,16 +176,16 @@ now = datetime.datetime.now().strftime('%Y년 %-m월 %-d일 %H:%M')
 REVIEW_URL = 'https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw'
 PROG_AT = '2026-12-02 15:50'
 PROG = [  # 레벨, 묶음, 쓴 편/예정, 쓴 곳, 검수, 사용자 리뷰(끝난 편, 대상 편 — 대상 0 이면 리뷰 없음), 리뷰 메모, 앱
-    ('L0', '자주 쓰는 문장 200', '200 / 200문장', 'Claude', 'Gemini — 틀린 곳 0', (0, 0), '리뷰 대상 아님', '들어감 · 음성 400개'),
-    ('L1', '채팅 20편 · 8줄', '20 / 20편', 'Grok', 'Gemini 지적 → Claude 82줄 고침', (20, 20), '65줄 반영 — 3편 통째, 19편 장면 바뀜', '들어감(빌드 33) · 고친 줄 음성 다시 만드는 중'),
-    ('L2', '30편 · 12줄', '30 / 30편', 'Gemini', 'Claude 205줄 고침', (0, 30), '리뷰 기다리는 중', '아직 — 리뷰 뒤에 넣음'),
-    ('L3', '영역별 · 줄 수 제한 없음', '0편 (편 수 미정)', 'Gemini 예정(반전 지시 없이)', '—', (0, 0), '리뷰 없이 출시하기로 함', '아직'),
+    ('L0', '자주 쓰는 문장 200', '200 / 200문장', 'Claude', 'Gemini — 틀린 곳 0', (0, 0), '리뷰 대상 아님', '200문장 들어감 · 음성 400개'),
+    ('L1', '채팅 20편 · 8줄', '20 / 20편', 'Grok', 'Gemini 지적 → Claude 82줄 고침', (20, 20), '65줄 반영 — 3편 통째, 19편 장면 바뀜', '20편 들어감(빌드 33)'),
+    ('L2', '30편 · 12줄', '30 / 30편', 'Gemini', 'Claude 205줄 고침', (0, 30), '리뷰 기다리는 중', '0편 — 리뷰 뒤에 넣음'),
+    ('L3', '영역별 · 줄 수 제한 없음', '0편 (편 수 미정)', 'Gemini 예정(반전 지시 없이)', '—', (0, 0), '리뷰 없이 출시하기로 함', '0편'),
 ]
 def _bar(d, n):
     if not n: return '<span class="mut">—</span>'
     return f'<span style="display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line,#ddd);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:{d * 100 // n}%;background:var(--c3,#1f8a6b)"></span></span> <b>{d} / {n}편</b>'
 _rd = sum(x[5][0] for x in PROG); _rn = sum(x[5][1] for x in PROG)
-prog = (f'<section><h2>새 회화 쓰기와 리뷰 진행률</h2><p>사용자 리뷰는 대상 {_rn}편 가운데 {_rd}편이 끝났습니다({PROG_AT} 기준). 리뷰는 <a href="{REVIEW_URL}">몽골어 회화 리뷰 페이지</a>에서 합니다. 지금 그 페이지에는 L2 30편이 올라가 있습니다.</p>'
+prog = (f'<section><h2>새 회화 리뷰 진행</h2><p>사용자 리뷰는 대상 {_rn}편 가운데 {_rd}편이 끝났습니다({PROG_AT} 기준). 리뷰는 <a href="{REVIEW_URL}">몽골어 회화 리뷰 페이지</a>에서 합니다. 지금 그 페이지에는 L2 30편이 올라가 있습니다.</p>'
         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>레벨</th><th style="text-align:left">묶음</th><th>쓴 것</th><th style="text-align:left">쓴 곳</th><th style="text-align:left">검수</th><th style="text-align:left">사용자 리뷰</th><th style="text-align:left">리뷰 메모</th><th style="text-align:left">앱</th></tr></thead><tbody>'
         + ''.join(f'<tr><td><b>{a}</b></td><td style="text-align:left">{e(b)}</td><td>{e(c)}</td><td style="text-align:left">{e(d)}</td><td style="text-align:left">{e(g)}</td><td style="text-align:left;white-space:nowrap">{_bar(*r)}</td><td style="text-align:left">{e(m)}</td><td style="text-align:left">{e(ap)}</td></tr>' for a, b, c, d, g, r, m, ap in PROG)
         + '</tbody></table></div><p class="mut" style="margin-top:10px">검수에서 고친 몽골어는 원어민 확인을 받지 않았습니다. 회화는 레벨 낱말 목표보다 자연스러움을 먼저 둡니다.</p></section>')
