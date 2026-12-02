@@ -17,11 +17,12 @@ for p in plan:
     d = json.load(open(R / f"app/assets/data/dialogues/R1/chat/{p['id']}.json", encoding='utf-8'))
     raw = {int(a): (d_, k) for a, b, c, d_, k in LINE.findall((R / f"data/newtalk/l1/out/{p['id']}.md").read_text(encoding='utf-8'))}
     rows = []
+    nm = lambda x: x.replace('{name}', 'Алекс') if any('А' <= c <= 'я' for c in x) else x.replace('{name}', '알렉스')  # 리뷰에서는 이름 자리를 정한 이름으로 보인다(사용자 12-02 「이름 그냥 정해서 진행해」) — 음성 남자판과 같은 이름
     for t in d['turns']:
         o = raw.get(t['num'], ('', '')); ch = o[0].strip() != t['tl'] or o[1].strip() != t['ko']; nfix += ch
         g = gem.get((p['id'], t['num']))
-        rows.append(dict(n=t['num'], sp=t['speaker'], who='나' if t['speaker'] == 'A' else d['speakers'][t['speaker']], tl=t['tl'], rd=t['rd'], ko=t['ko'],
-                         old=o if ch else None, gem=g, tw=t['num'] == d['twist']))
+        rows.append(dict(n=t['num'], sp=t['speaker'], who='알렉스(나)' if t['speaker'] == 'A' else d['speakers'][t['speaker']], tl=nm(t['tl']), rd=t['rd'].replace('{name}', '알렉스'), ko=t['ko'].replace('{name}', '알렉스'),
+                         old=(nm(o[0]), o[1].replace('{name}', '알렉스')) if ch else None, gem=g, tw=t['num'] == d['twist']))
     eps.append(dict(id=p['id'], title=d['title'], emoji=d['emoji'], scene=p['scene'], reg=p['register'], words=p['words'], rows=rows))
 def row(ep, r):
     k = f"{ep['id']}:{r['n']}"
