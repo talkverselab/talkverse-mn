@@ -8,6 +8,7 @@ import '../widgets/spanish_decor.dart';
 import 'about_screen.dart';
 import 'alphabet_screen.dart';
 import 'keyboard_screen.dart';
+import 'l0_course_screen.dart';
 import 'chunk_search_screen.dart';
 import 'conversation_screen.dart';
 import 'curriculum_screen.dart';
@@ -417,6 +418,9 @@ class _MenuGrid extends StatelessWidget {
             builder: (_) => const SenseCourseScreen()),
       ]),
       (tr('회화'), [
+        // L0 「자주 쓰는 문장」(사용자 12-02) — 회화 앞 단계, 무료
+        _MenuItem(label: tr('자주 쓰는 문장'), sub: tr('L0 · 하루 20문장'), badge: 'L0', color: AppColors.mongol,
+          builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('회화'), sub: 'Яриа', badge: 'Ch', color: AppColors.rojo,
           builder: (_) => const DialogueHomeScreen()),
         _MenuItem(label: tr('문장 카드'), sub: 'Өгүүлбэр', badge: 'S', color: AppColors.tinta,

@@ -1,0 +1,168 @@
+{
+ "id": "l0_day1",
+ "speakers": {
+  "A": "{name}"
+ },
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Сайн байна уу?",
+   "rd": "센베노",
+   "ko": "안녕하세요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Сайн, та сайн байна уу?",
+   "rd": "셍 타 센베노",
+   "ko": "네, 잘 지내세요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Юу байна?",
+   "rd": "유오 벵",
+   "ko": "별일 없어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Юмгүй дээ, тайван сайхан.",
+   "rd": "윰구이 데 테방 세항",
+   "ko": "별일 없어, 잘 지내.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Сонин сайхан юу байна?",
+   "rd": "서닝 세항 유오 벵",
+   "ko": "새로운 소식 있어요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Баярлалаа.",
+   "rd": "바야르라라",
+   "ko": "고마워요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Зүгээр ээ.",
+   "rd": "주게르 에",
+   "ko": "괜찮아요. / 천만에요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Уучлаарай.",
+   "rd": "오치라레",
+   "ko": "죄송해요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "tl": "Тийм ээ.",
+   "rd": "팀 에",
+   "ko": "네, 그래요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "Үгүй ээ.",
+   "rd": "우구이 에",
+   "ko": "아니에요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "tl": "За, тэгье.",
+   "rd": "자 테계",
+   "ko": "좋아, 그러자.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "За, ойлголоо.",
+   "rd": "자 어일거러",
+   "ko": "네, 알겠어요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 13,
+   "speaker": "A",
+   "tl": "Мэдэхгүй.",
+   "rd": "메데흐구이",
+   "ko": "몰라요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 14,
+   "speaker": "A",
+   "tl": "Би мэднэ.",
+   "rd": "비 메드네",
+   "ko": "나 알아.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 15,
+   "speaker": "A",
+   "tl": "Тийм үү?",
+   "rd": "팀 우",
+   "ko": "그래요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 16,
+   "speaker": "A",
+   "tl": "Үнэн үү?",
+   "rd": "우넹 우",
+   "ko": "정말?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 17,
+   "speaker": "A",
+   "tl": "Баяртай.",
+   "rd": "바야르테",
+   "ko": "잘 가요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 18,
+   "speaker": "A",
+   "tl": "Дараа уулзъя.",
+   "rd": "다라 올쟈",
+   "ko": "나중에 봐요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 19,
+   "speaker": "A",
+   "tl": "Сайхан амраарай.",
+   "rd": "세항 암라레",
+   "ko": "편히 쉬세요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 20,
+   "speaker": "A",
+   "tl": "Сайн уу?",
+   "rd": "셍 오",
+   "ko": "안녕?",
+   "emotion": "neutral"
+  }
+ ]
+}

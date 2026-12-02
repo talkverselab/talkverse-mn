@@ -8,6 +8,7 @@ import datetime, glob, hashlib, html, json, os, subprocess, sys, tempfile, time,
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EP = {os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/app/assets/data/dialogues/R*/*/*.json')}
+EP.update({os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/data/l0/ep/*.json')})  # L0 「자주 쓰는 문장」 — 하루치를 편처럼(l0_day<N>, 턴 = 그날 몇 번째), 학습자 목소리 남·여
 NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Эмма', '엠마', '에마')}
 FIX = {'Сараа': ('F', '+6%', '+8%'), 'Номин': ('F', '-3%', '0%'), 'Бат': ('M', '-6%', '-4%'), 'Тэмүүлэн': ('M', '+3%', '0%')}
 OLD_F = ('할머니', '아주머니', '이모', '어머니'); OLD_M = ('아저씨', '사냥꾼', '삼촌', '아버지')

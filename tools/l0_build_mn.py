@@ -78,6 +78,8 @@ def main():
             n += 1; out.append({'id': f'l0_{n:03d}', 'day': d, 'tl': mn, 'rd': transliterate(mn), 'ko': ko})
     data = {'status': 'draft', 'note': 'Claude 초안 — 외부 검수·음성·앱 반영 전', 'days': [t for t, _ in DAYS], 'sentences': out}
     (ROOT / 'data/l0/mn_l0_draft.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    app = ROOT / 'app/assets/data/sentences/mn_l0.json'; app.parent.mkdir(parents=True, exist_ok=True)
+    app.write_text(json.dumps({'days': data['days'], 'sentences': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')  # 앱 묶음(서버 원고 대상)
     print('문장', n, '일차', len(DAYS))
 
 

@@ -869,6 +869,56 @@
    "page": "grammar/lesson2",
    "tier": "free",
    "title": "여행 회화 문법 포인트"
+  },
+  {
+   "page": "l0/day1",
+   "tier": "free",
+   "title": "자주 쓰는 문장 1일차 인사와 대답"
+  },
+  {
+   "page": "l0/day2",
+   "tier": "free",
+   "title": "자주 쓰는 문장 2일차 나와 너"
+  },
+  {
+   "page": "l0/day3",
+   "tier": "free",
+   "title": "자주 쓰는 문장 3일차 묻기"
+  },
+  {
+   "page": "l0/day4",
+   "tier": "free",
+   "title": "자주 쓰는 문장 4일차 알다·말하다·생각하다"
+  },
+  {
+   "page": "l0/day5",
+   "tier": "free",
+   "title": "자주 쓰는 문장 5일차 하다·되다"
+  },
+  {
+   "page": "l0/day6",
+   "tier": "free",
+   "title": "자주 쓰는 문장 6일차 가다·오다"
+  },
+  {
+   "page": "l0/day7",
+   "tier": "free",
+   "title": "자주 쓰는 문장 7일차 먹다·사다·좋아하다"
+  },
+  {
+   "page": "l0/day8",
+   "tier": "free",
+   "title": "자주 쓰는 문장 8일차 기분과 상태"
+  },
+  {
+   "page": "l0/day9",
+   "tier": "free",
+   "title": "자주 쓰는 문장 9일차 부탁·제안·약속"
+  },
+  {
+   "page": "l0/day10",
+   "tier": "free",
+   "title": "자주 쓰는 문장 10일차 이어서 말하기"
   }
  ]
 }

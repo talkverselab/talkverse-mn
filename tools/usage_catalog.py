@@ -3,6 +3,7 @@
   python3 tools/usage_catalog.py [빌드 번호]
 화면 ID = app/lib/services/usage.dart, tier = app/lib/data/entitlement.dart 의 잠금과 같은 기준.
   회화: 편 id(옛 이야기 = L1_<id>). 무료 = R0·R1·옛 이야기 + 커리큘럼 무료 단계의 편.
+  자주 쓰는 문장: l0/day<일차>(20문장씩). 무료.
   언어감각: sense/<회 id>, 앞 freeSenseLevels 급 무료 · 문법: grammar/lesson<번호>, 앞 freeSteps 스텝 무료.
 내용이 늘거나 잠금이 바뀌면 다시 내보내고 uk 세션에 알린다(올리기는 uk)."""
 import glob, json, pathlib, re, sys
@@ -27,6 +28,9 @@ steps = sorted(glob.glob(str(A / 'grammar/lesson*.json')), key=lambda p: int(re.
 for i, p in enumerate(steps):
     d = json.load(open(p, encoding='utf-8'))
     add(f"grammar/lesson{d.get('lesson', i + 1)}", 'free' if i < cur.get('freeSteps', 2) else 'pro', d.get('title', ''))
+l0 = J('sentences/mn_l0.json')
+for d, t in enumerate(l0['days'], 1):
+    add(f'l0/day{d}', 'free', f'자주 쓰는 문장 {d}일차 {t}')
 bad = [p['page'] for p in pages if not re.fullmatch(r'[\w./:#-]{1,120}', p['page'], re.A)]
 assert not bad, bad
 assert len({p['page'] for p in pages}) == len(pages), '겹치는 화면 ID'

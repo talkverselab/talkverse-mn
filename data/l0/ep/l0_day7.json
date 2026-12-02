@@ -1,0 +1,168 @@
+{
+ "id": "l0_day7",
+ "speakers": {
+  "A": "{name}"
+ },
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Би өлсөж байна.",
+   "rd": "비 을스즈 벵",
+   "ko": "배고파.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Юу идэх вэ?",
+   "rd": "유오 이데흐 베",
+   "ko": "뭐 먹을까?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Хоол идсэн үү?",
+   "rd": "헐 이드셍 우",
+   "ko": "밥 먹었어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Идсэн. Чи идсэн үү?",
+   "rd": "이드셍 치 이드셍 우",
+   "ko": "먹었어. 넌 먹었어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Цай уух уу?",
+   "rd": "체 오흐 오",
+   "ko": "차 마실래?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Би кофе уумаар байна.",
+   "rd": "비 코페 오마르 벵",
+   "ko": "커피 마시고 싶어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Надад ус өгөөч.",
+   "rd": "나다드 오스 으그치",
+   "ko": "물 좀 줘.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Энийг авъя.",
+   "rd": "에닉 아뱌",
+   "ko": "이걸로 할게요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "tl": "Би энийг авмаар байна.",
+   "rd": "비 에닉 압마르 벵",
+   "ko": "이거 사고 싶어요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "Арай хямд нь байна уу?",
+   "rd": "아레 햠드 느 벵 오",
+   "ko": "좀 더 싼 거 있어요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "tl": "Картаар төлж болох уу?",
+   "rd": "카르타르 틀즈 버러흐 오",
+   "ko": "카드로 계산해도 돼요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "Надад таалагдаж байна.",
+   "rd": "나다드 타라그다즈 벵",
+   "ko": "마음에 들어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 13,
+   "speaker": "A",
+   "tl": "Надад хэрэггүй.",
+   "rd": "나다드 헤레그구이",
+   "ko": "난 필요 없어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 14,
+   "speaker": "A",
+   "tl": "Би дуртай.",
+   "rd": "비 도르테",
+   "ko": "나 좋아해.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 15,
+   "speaker": "A",
+   "tl": "Сайхан хооллоорой.",
+   "rd": "세항 헐러러이",
+   "ko": "맛있게 드세요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 16,
+   "speaker": "A",
+   "tl": "Амттай байна.",
+   "rd": "암트테 벵",
+   "ko": "맛있어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 17,
+   "speaker": "A",
+   "tl": "Би цадчихлаа.",
+   "rd": "비 차드치흐라",
+   "ko": "배불러.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 18,
+   "speaker": "A",
+   "tl": "Дахиад нэгийг өгөөч.",
+   "rd": "다히아드 네긱 으그치",
+   "ko": "하나 더 주세요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 19,
+   "speaker": "A",
+   "tl": "Тооцоогоо хийе.",
+   "rd": "터처거 히예",
+   "ko": "계산할게요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 20,
+   "speaker": "A",
+   "tl": "Би төлье.",
+   "rd": "비 트례",
+   "ko": "내가 낼게.",
+   "emotion": "neutral"
+  }
+ ]
+}

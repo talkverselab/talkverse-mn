@@ -1,0 +1,168 @@
+{
+ "id": "l0_day8",
+ "speakers": {
+  "A": "{name}"
+ },
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Би ядарч байна.",
+   "rd": "비 야다르치 벵",
+   "ko": "피곤해.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Би завгүй байна.",
+   "rd": "비 잡구이 벵",
+   "ko": "나 바빠.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Чи завтай юу?",
+   "rd": "치 잡테 유오",
+   "ko": "너 시간 있어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Одоо завгүй, дараа ярья.",
+   "rd": "어더 잡구이 다라 야랴",
+   "ko": "지금 바빠, 나중에 얘기하자.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Би зүгээр.",
+   "rd": "비 주게르",
+   "ko": "난 괜찮아.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Чи зүгээр үү?",
+   "rd": "치 주게르 우",
+   "ko": "너 괜찮아?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Миний толгой өвдөж байна.",
+   "rd": "미니 털거이 읍드즈 벵",
+   "ko": "머리가 아파.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Би баяртай байна.",
+   "rd": "비 바야르테 벵",
+   "ko": "기뻐.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "tl": "Би чамд хайртай.",
+   "rd": "비 참드 헤르테",
+   "ko": "사랑해.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "Би чамайг санаж байна.",
+   "rd": "비 차멕 사나즈 벵",
+   "ko": "네가 보고 싶어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "tl": "Сайхан байна.",
+   "rd": "세항 벵",
+   "ko": "좋다.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "Гоё юм аа.",
+   "rd": "거요 윰 아",
+   "ko": "멋지다.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 13,
+   "speaker": "A",
+   "tl": "Хэцүү байна.",
+   "rd": "헤추 벵",
+   "ko": "힘들어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 14,
+   "speaker": "A",
+   "tl": "Амархан.",
+   "rd": "아마르항",
+   "ko": "쉬워.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 15,
+   "speaker": "A",
+   "tl": "Хүйтэн байна.",
+   "rd": "후이텡 벵",
+   "ko": "추워.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 16,
+   "speaker": "A",
+   "tl": "Халуун байна.",
+   "rd": "하롱 벵",
+   "ko": "더워.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 17,
+   "speaker": "A",
+   "tl": "Би айж байна.",
+   "rd": "비 에즈 벵",
+   "ko": "무서워.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 18,
+   "speaker": "A",
+   "tl": "Миний уур хүрч байна.",
+   "rd": "미니 오르 후르치 벵",
+   "ko": "나 화났어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 19,
+   "speaker": "A",
+   "tl": "Инээдтэй юм.",
+   "rd": "이네드테 윰",
+   "ko": "웃기네.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 20,
+   "speaker": "A",
+   "tl": "Харамсалтай байна.",
+   "rd": "하람살테 벵",
+   "ko": "안타깝네요.",
+   "emotion": "neutral"
+  }
+ ]
+}

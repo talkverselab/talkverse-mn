@@ -1,0 +1,168 @@
+{
+ "id": "l0_day5",
+ "speakers": {
+  "A": "{name}"
+ },
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Юу хийх вэ?",
+   "rd": "유오 히흐 베",
+   "ko": "뭐 할까?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Би хийнэ.",
+   "rd": "비 힝",
+   "ko": "내가 할게.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Би хийж чадна.",
+   "rd": "비 히즈 차드나",
+   "ko": "나 할 수 있어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Би хийж чадахгүй.",
+   "rd": "비 히즈 차다흐구이",
+   "ko": "난 못 해.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Хамт хийе.",
+   "rd": "함트 히예",
+   "ko": "같이 하자.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Чи юу хийсэн бэ?",
+   "rd": "치 유오 히셍 베",
+   "ko": "너 뭐 했어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Би юу ч хийгээгүй.",
+   "rd": "비 유오 치 히게구이",
+   "ko": "난 아무것도 안 했어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Болно.",
+   "rd": "벌너",
+   "ko": "돼요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "tl": "Болохгүй.",
+   "rd": "버러흐구이",
+   "ko": "안 돼요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "Ингэж болох уу?",
+   "rd": "잉게즈 버러흐 오",
+   "ko": "이렇게 해도 돼요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "tl": "Одоо боллоо.",
+   "rd": "어더 벌러",
+   "ko": "이제 됐어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "Болсон уу?",
+   "rd": "벌성 오",
+   "ko": "다 됐어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 13,
+   "speaker": "A",
+   "tl": "Бараг болж байна.",
+   "rd": "바락 벌즈 벵",
+   "ko": "거의 다 돼 가.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 14,
+   "speaker": "A",
+   "tl": "Яах вэ?",
+   "rd": "야아흐 베",
+   "ko": "어떡하지?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 15,
+   "speaker": "A",
+   "tl": "Яаж хийх вэ?",
+   "rd": "야아즈 히흐 베",
+   "ko": "어떻게 해?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 16,
+   "speaker": "A",
+   "tl": "Ингэж хий.",
+   "rd": "잉게즈 히",
+   "ko": "이렇게 해.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 17,
+   "speaker": "A",
+   "tl": "Битгий тэг.",
+   "rd": "비트기 텍",
+   "ko": "그러지 마.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 18,
+   "speaker": "A",
+   "tl": "Тэгээд яасан бэ?",
+   "rd": "테게드 야아상 베",
+   "ko": "그래서 어떻게 됐어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 19,
+   "speaker": "A",
+   "tl": "Зүгээр байх аа.",
+   "rd": "주게르 베흐 아",
+   "ko": "괜찮을 거야.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 20,
+   "speaker": "A",
+   "tl": "Санаа зоволтгүй.",
+   "rd": "사나 저벌트구이",
+   "ko": "걱정 안 해도 돼.",
+   "emotion": "neutral"
+  }
+ ]
+}

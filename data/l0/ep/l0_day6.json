@@ -1,0 +1,168 @@
+{
+ "id": "l0_day6",
+ "speakers": {
+  "A": "{name}"
+ },
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Би явлаа.",
+   "rd": "비 얍라",
+   "ko": "나 간다.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Явъя.",
+   "rd": "야뱌",
+   "ko": "가자.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Хаашаа явж байна?",
+   "rd": "하사 얍즈 벵",
+   "ko": "어디 가?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Би ажилдаа явж байна.",
+   "rd": "비 아질다 얍즈 벵",
+   "ko": "회사 가는 중이야.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Би гэртээ харьж байна.",
+   "rd": "비 게르테 하르즈 벵",
+   "ko": "집에 가는 중이야.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Одоо очлоо.",
+   "rd": "어더 어치러",
+   "ko": "금방 도착해.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Би ирлээ.",
+   "rd": "비 이르레",
+   "ko": "나 왔어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Наашаа ир.",
+   "rd": "나사 이르",
+   "ko": "이리 와.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "tl": "Түр хүлээгээрэй.",
+   "rd": "투르 후레게레",
+   "ko": "잠깐만 기다려 주세요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "Би хүлээж байна.",
+   "rd": "비 후레즈 벵",
+   "ko": "기다리고 있어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "tl": "Хамт явах уу?",
+   "rd": "함트 야바흐 오",
+   "ko": "같이 갈래?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "Тэгвэл хамт явъя.",
+   "rd": "테그벨 함트 야뱌",
+   "ko": "그럼 같이 가자.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 13,
+   "speaker": "A",
+   "tl": "Би хоцорлоо.",
+   "rd": "비 허처르러",
+   "ko": "나 늦었어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 14,
+   "speaker": "A",
+   "tl": "Уучлаарай, хоцорчихлоо.",
+   "rd": "오치라레 허처르치흐러",
+   "ko": "미안, 늦어 버렸어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 15,
+   "speaker": "A",
+   "tl": "Хурдан ирээрэй.",
+   "rd": "호르당 이레레",
+   "ko": "빨리 와요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 16,
+   "speaker": "A",
+   "tl": "Ариун цэврийн өрөө хаана байдаг вэ?",
+   "rd": "아리옹 쳅링 으르 항 베닥 베",
+   "ko": "화장실이 어디예요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 17,
+   "speaker": "A",
+   "tl": "Таксигаар явъя.",
+   "rd": "타크시가르 야뱌",
+   "ko": "택시로 가자.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 18,
+   "speaker": "A",
+   "tl": "Автобусаар ирсэн.",
+   "rd": "압터보사르 이르셍",
+   "ko": "버스로 왔어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 19,
+   "speaker": "A",
+   "tl": "Эндээс хол уу?",
+   "rd": "엥데스 헐 오",
+   "ko": "여기서 멀어요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 20,
+   "speaker": "A",
+   "tl": "Ойрхон байгаа.",
+   "rd": "어이르헝 베가",
+   "ko": "가까워.",
+   "emotion": "neutral"
+  }
+ ]
+}

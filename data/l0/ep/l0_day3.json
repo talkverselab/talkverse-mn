@@ -1,0 +1,168 @@
+{
+ "id": "l0_day3",
+ "speakers": {
+  "A": "{name}"
+ },
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "tl": "Энэ юу вэ?",
+   "rd": "엥 유오 베",
+   "ko": "이게 뭐예요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Тэр хэн бэ?",
+   "rd": "테르 헹 베",
+   "ko": "저 사람 누구야?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "tl": "Чи юу хийж байна?",
+   "rd": "치 유오 히즈 벵",
+   "ko": "너 뭐 하고 있어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Юу болсон бэ?",
+   "rd": "유오 벌성 베",
+   "ko": "무슨 일이야?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "tl": "Юу ч болоогүй.",
+   "rd": "유오 치 버러구이",
+   "ko": "아무 일도 없어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Яагаад?",
+   "rd": "야아가드",
+   "ko": "왜?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "tl": "Яасан бэ?",
+   "rd": "야아상 베",
+   "ko": "왜 그래?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Чи хаана байна?",
+   "rd": "치 항 벵",
+   "ko": "너 어디야?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "tl": "Би гэртээ байна.",
+   "rd": "비 게르테 벵",
+   "ko": "나 집에 있어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "Хэзээ ирэх вэ?",
+   "rd": "헤제 이레흐 베",
+   "ko": "언제 와?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "tl": "Одоо хэдэн цаг болж байна?",
+   "rd": "어더 헤뎅 착 벌즈 벵",
+   "ko": "지금 몇 시예요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "Энэ хэд вэ?",
+   "rd": "엥 헤드 베",
+   "ko": "이거 얼마예요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 13,
+   "speaker": "A",
+   "tl": "Байгаа юу?",
+   "rd": "베가 유오",
+   "ko": "있어요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 14,
+   "speaker": "A",
+   "tl": "Байхгүй.",
+   "rd": "베흐구이",
+   "ko": "없어요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 15,
+   "speaker": "A",
+   "tl": "Чи юу гэсэн бэ?",
+   "rd": "치 유오 게셍 베",
+   "ko": "너 뭐라고 했어?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 16,
+   "speaker": "A",
+   "tl": "Энэ нь юу гэсэн үг вэ?",
+   "rd": "엥 느 유오 게셍 욱 베",
+   "ko": "이게 무슨 뜻이에요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 17,
+   "speaker": "A",
+   "tl": "Үүнийг монголоор юу гэдэг вэ?",
+   "rd": "우닉 멍거러르 유오 게덱 베",
+   "ko": "이걸 몽골어로 뭐라고 해요?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 18,
+   "speaker": "A",
+   "tl": "Дахиад нэг хэлээд өгөөч.",
+   "rd": "다히아드 넥 헤레드 으그치",
+   "ko": "한 번만 더 말해 줘.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 19,
+   "speaker": "A",
+   "tl": "Арай удаан ярьж өгөөч.",
+   "rd": "아레 오당 야르즈 으그치",
+   "ko": "좀 천천히 말해 주세요.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 20,
+   "speaker": "A",
+   "tl": "Чи мэдэх үү?",
+   "rd": "치 메데흐 우",
+   "ko": "너 알아?",
+   "emotion": "neutral"
+  }
+ ]
+}
