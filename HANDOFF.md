@@ -185,3 +185,12 @@
 - mn 의 화면 문구 20개 언어와 영어 뜻풀이는 그 전 지시대로 Haiku 로 번역한 것. Fable 로 다시 할지는 사용자 답을 기다림(uk·vi 에 물음).
 - 앱: 고른 언어의 뜻풀이 묶음이 없으면 영어 묶음을 쓰고, 번역 언어에서는 번역 없는 한글만의 글(독음)을 그리지 않음(`UiLang.show`, vi 새 판과 같음).
 - 진행률 페이지의 「지금 상태」 표와 「사용자가 정할 것」은 `tools/freq/cliff_artifact_mn.py` 의 STATE·TODO 를 손으로 고친다.
+
+## 12-03 밤 — 새 L2 앱 반영 · 메뉴 다시 옮기기 · 글쓴이 표시
+- **새 L2 11~30편(20편) 앱에 넣음**(사용자 「넘어가라고 해」): `python3 tools/newtalk_import_l2_mn.py` → `app/assets/data/dialogues/R2/chat/l2_talk_<n>.json`(island chat · kind talk · 반전 없음 — 검사기는 kind talk 의 반전 검사를 건너뜀) → `check_dialogues.py --fix-rd` → 음성 → `script_publish.py --publish` → `usage_catalog.py`(224 = 무료 94). 무료는 앞 다섯 편. 리뷰에서 고친 줄이 생기면 final 을 고치고 같은 순서를 다시 돈다. **1~10편은 검수 전이라 안 넣음.**
+- **메뉴(화면 문구) 전부 다시 옮기기 — Fable 한도로 멈춤(12-08 09:00 풀림)**: 사용자 「메뉴전부다시」. 끝난 것 = en · ja. 남은 18개 = zh-Hant es th id ms fil my km lo hi uz kk vi pt de fr it nl. 순서: Fable 하위 에이전트(한 번에 2개)에게 `data/i18n/RETRANSLATE_BRIEF.md` 를 읽히고 `data/i18n/work/<코드>.json`(827개) → `python3 tools/i18n/assemble.py <코드>` 통과 → 다 끝나면 `pack_ui.py` → `script_publish.py --publish`. 뜻 메모 표 `data/i18n/work/src_notes.tsv`(★ = 빈 값이어야 하는 63줄). 끊긴 두 에이전트(번체·스페인어)는 결과 없음 — 새로 시작.
+  - 남은 18개 언어에 지금 들어 있는 것은 옛 번역 + Fable 훑어보기 고침(11개 언어 1,114개; uz kk pt de fr it nl 은 훑어보기도 못 함). 훑어보기 도구 `tools/i18n/apply_fix.py`·`data/i18n/REVIEW_BRIEF.md` 는 이제 안 씀.
+  - 문구를 새로 만들 때 한 글자가 여러 뜻이면 「문맥@글」 키로(요일@월 · 성별@남 · 단위@어 · 독음@한, `UiLang.tr` 가 한국어 화면에서는 @ 뒤만 그림).
+  - 알려진 어긋남: 글자 화면의 「🇰🇷 한국어와 비교」 칸은 제목은 한국어 비교인데 번역 언어에서는 한글 글자가 숨겨짐 → 영어·일본어는 그 언어 소리 기준으로 옮김. 칸 제목을 어떻게 할지 미정.
+- **뜻풀이(회화 뜻·낱말 뜻·문법 설명)**: 영어만 있음. 나머지는 Sonnet 으로 나중에(사용자). 앱은 고른 언어 묶음이 없으면 영어를 씀.
+- **글쓴이 표시(written_by)**: 편 파일·L0·언어감각·문법 강의 맨 위 칸. c = Claude 만 · cg = Claude 밑글 + 바꿔쓰기 모델 · x = 다른 모델 · ? = 기록 없음. 목록 `~/talkverse/train/written_by/mn.tsv`(공개 저장소라 커밋 안 함). 새 편을 넣을 때 가져오기 도구가 칸을 넣는다(L2 는 넣음, L1 가져오기 도구는 안 넣음 — 다시 돌리면 x 를 손으로).
