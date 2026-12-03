@@ -28,7 +28,7 @@ class _KeyboardScreenState extends State<KeyboardScreen> {
   int _score = 0;
   bool? _correct;
 
-  List<WordRow> get _words => _all.where((w) => regionOf(w.rank) == _region).toList();
+  List<WordRow> get _words => _all.where((w) => cliffGroup(regionOf(w.rank)) == _region).toList();
   WordRow? get _cur => _words.isEmpty ? null : _words[_i % _words.length];
 
   @override
@@ -119,7 +119,7 @@ class _KeyboardScreenState extends State<KeyboardScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Column(children: [
                   Wrap(spacing: 6, children: [
-                    for (final r in ['R1', 'R2', 'R3', 'R4', 'R5'])
+                    for (final r in kCliffGroups)
                       ChoiceChip(label: Text(cliffLabel(r)), selected: _region == r, showCheckmark: false, onSelected: (_) => _pick(r)),
                   ]),
                   const SizedBox(height: 14),

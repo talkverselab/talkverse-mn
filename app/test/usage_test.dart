@@ -14,8 +14,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
 
-  test('화면 이름: 절벽 L0A~L3 · 회화 L1~L4 · 언어감각 S', () {
-    expect(['R1', 'R2', 'R3', 'R4', 'R5', 'C'].map(cliffLabel), ['L0A', 'L0B', 'L1', 'L2', 'L3', 'C']);
+  test('화면 이름: 절벽 L0~L3 · 회화 L1~L4 · 언어감각 S', () {
+    expect(['R1', 'R2', 'R3', 'R4', 'R5', 'C'].map(cliffLabel), ['L0', 'L0', 'L1', 'L2', 'L3', 'C']);
     expect(['R1', 'R3', 'L1'].map(talkLabel), ['L1', 'L3', '']);
     expect(senseLabel('L10'), 'S10');
   });

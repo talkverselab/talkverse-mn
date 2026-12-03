@@ -6,9 +6,11 @@ const int kWordCap = 1500;
 const double kWordCapPct = 89.2;
 const int kUnit = 20;
 
-/// 화면 이름: 절벽 구간 R1~R5 → L0A·L0B·L1·L2·L3(사용자 12-01, 기준 vi 579c4b4 — L0 문장 과정이 앞 두 구간을 함께 덮음).
-/// 내부 키(R1~R5·편 id·경로·열람 기록 page id)는 그대로, 글자만.
-const List<String> kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+/// 화면 이름: 절벽 구간 R1~R5 → L0·L0·L1·L2·L3 — 앞 두 구간을 L0 하나로 보여 준다(사용자 12-03, uk 공지).
+/// 내부 키(R1~R5·편 id·경로·열람 기록 page id·학습 기록)는 그대로, 글자와 묶음만. 화면에서 구간을 고를 때는 [cliffGroup] 으로 R2 를 R1 에 묶는다.
+const List<String> kCliffNames = ['L0', 'L0', 'L1', 'L2', 'L3'];
+const List<String> kCliffGroups = ['R1', 'R3', 'R4', 'R5'];
+String cliffGroup(String region) => region == 'R2' ? 'R1' : region;
 String cliffLabel(String region) {
   final n = region.startsWith('R') ? int.tryParse(region.substring(1)) : null;
   return n != null && n >= 1 && n <= kCliffNames.length ? kCliffNames[n - 1] : region;

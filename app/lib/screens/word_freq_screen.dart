@@ -41,7 +41,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
 
   static const _colors = {
     'R1': AppColors.beni,
-    'R2': AppColors.beniLight,
+    'R2': AppColors.beni,
     'R3': AppColors.kinDeep,
     'R4': AppColors.matcha,
     'R5': AppColors.muted,
@@ -51,8 +51,9 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
   Map<String, String> get _labels {
     final out = {'ALL': tr('전체')};
     var from = 1;
-    for (var i = 0; i < kCliffs.length; i++) {
-      out['R${i + 1}'] = '${kCliffNames[i]} · $from-${kCliffs[i]}';
+    for (var i = 1; i < kCliffs.length; i++) {
+      // 앞 두 구간(R1·R2)은 L0 하나로 — 고르는 키는 R1
+      out[i == 1 ? 'R1' : 'R${i + 1}'] = '${kCliffNames[i]} · $from-${kCliffs[i]}';
       from = kCliffs[i] + 1;
     }
     out['R5'] = '${kCliffNames[4]} · $from-$kWordCap';
@@ -96,7 +97,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
   Widget build(BuildContext context) {
     final q = _query.trim().toLowerCase();
     final filtered = [..._words, if (_withConv) ..._conv]
-        .where((w) => (_filter == 'ALL' || w.region == _filter) && (q.isEmpty || w.word.toLowerCase().contains(q) || w.ko.contains(q)))
+        .where((w) => (_filter == 'ALL' || cliffGroup(w.region) == _filter) && (q.isEmpty || w.word.toLowerCase().contains(q) || w.ko.contains(q)))
         .toList();
     final units = <List<_Entry>>[
       for (var i = 0; i < filtered.length; i += kUnit) filtered.sublist(i, (i + kUnit).clamp(0, filtered.length)),
