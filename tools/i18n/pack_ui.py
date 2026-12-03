@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / 'app'
-HAN = re.compile('[가-힣]')
+HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]')
 PH = re.compile(r'\{\d+\}')
 
 

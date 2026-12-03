@@ -1,0 +1,827 @@
+0	s	"(소리 없음)"	쓰이는 곳: mn_letters
+1	s	"(없음)"	쓰이는 곳: speaking_practice_screen
+2	s	"(의문 어미)"	쓰이는 곳: mn_letters | 몽골어 вэ 의 뜻
+3	s	"(이 느낌)"	부호 ь 의 소리 설명 = 「이(i)」 소리의 느낌이 살짝. this feeling 아님 / 쓰이는 곳: mn_letters
+4	s	"-ㄴ다 / -요"	쓰이는 곳: mn_affixes
+5	s	"-고 싶은"	쓰이는 곳: mn_affixes
+6	s	"-들"	쓰이는 곳: mn_affixes
+7	s	"-로 / -쪽으로"	쓰이는 곳: mn_affixes
+8	s	"-에 / -에서(있는 곳)"	쓰이는 곳: mn_affixes
+9	s	"-에서 / -로부터"	쓰이는 곳: mn_affixes
+10	s	"-와 함께 / -가 있는"	쓰이는 곳: mn_affixes
+11	s	"-으로"	쓰이는 곳: mn_affixes
+12	s	"-을 / -를"	쓰이는 곳: mn_affixes
+13	s	"-의"	쓰이는 곳: mn_affixes
+14	s	"-지 않는 / -없는"	쓰이는 곳: mn_affixes
+15	s	"-하고(서)"	쓰이는 곳: mn_affixes
+16	s	"-하곤 해요"	쓰이는 곳: mn_affixes
+17	s	"-하기 / -할"	쓰이는 곳: mn_affixes
+18	s	"-하면"	쓰이는 곳: mn_affixes
+19	s	"-하세요"	쓰이는 곳: mn_affixes
+20	s	"-한 / -했어요"	쓰이는 곳: mn_affixes
+21	s	"-했다"	쓰이는 곳: mn_affixes
+22	s	"1. 단어 기준"	쓰이는 곳: about_screen
+23	s	"1개월"	쓰이는 곳: paywall_screen,account_section
+24	s	"1개월 · 3개월 · 1년 · 평생"	쓰이는 곳: account_section
+25	s	"1년"	쓰이는 곳: paywall_screen,art_service,account_section
+26	s	"2. 산출 방식"	쓰이는 곳: about_screen
+27	s	"3. 앱에서 쓰는 곳"	쓰이는 곳: about_screen
+28	s	"35자 · 글자를 누르면 발음"	쓰이는 곳: alphabet_screen
+29	s	"35자 · 발음"	쓰이는 곳: main_screen
+30	s	"3개월"	쓰이는 곳: paywall_screen,account_section
+31	s	"5일을 채웠어요. 달성률이 50% 이상 올라갈 거예요."	쓰이는 곳: l0_course_screen
+32	s	"Apple로 로그인"	쓰이는 곳: login_screen
+33	s	"Gboard 설정 → 언어 → 키보드 추가"	쓰이는 곳: mn_keyboard_guide
+34	s	"GitHub 최신 빌드 확인 · 내려받아 설치"	쓰이는 곳: update_screen
+35	s	"Google로 로그인"	쓰이는 곳: login_screen
+36	s	"L0 · 하루 20문장"	쓰이는 곳: main_screen
+37	s	"L0 자주 쓰는 문장"	쓰이는 곳: l0_course_screen,entitlement
+38	s	"L1~L3 회화 전체(무료는 L1 절반·L2·L3 다섯 편씩)"	쓰이는 곳: paywall_screen
+39	s	"Minjun & Lucía 스토리 {0}"	쓰이는 곳: main_screen
+40	s	"Play 스토어에서 Gboard 설치(이미 있으면 건너뛰기)"	쓰이는 곳: mn_keyboard_guide
+41	s	"Talkverse 계정"	쓰이는 곳: paywall_screen,login_screen,account
+42	s	"Talkverse 계정 하나로 모든 앱에서 (선택)"	쓰이는 곳: account_section
+43	s	"Talkverse 계정과 이름·이메일·로그인 정보가 지워지고 모든 기기에서 로그아웃됩니다. 이 기기의 학습 기록은 그대로 남습니다. 되돌릴 수 없습니다."	쓰이는 곳: account_section
+44	s	"Talkverse 의 다른 언어로 이동"	쓰이는 곳: profile_screen
+45	s	"[가-힣]"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: ui_lang,chunk_index_service
+46	s	"\\((?:원형)?[^)]*\\)"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: tts_service
+47	s	"^[가-힣]{1,4}@(?=[가-힣])"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: ui_lang
+48	s	"^[가-힣ㄱ-ㅎㅏ-ㅣ\\s\\d.,!?~…\"'“”‘’()\\-·/:]+$"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: ui_lang
+49	s	"{0}\n내 답: {1}"	쓰이는 곳: 
+50	s	"{0}\n인식: {1}"	쓰이는 곳: 
+51	s	"{0} MB 받는 중…"	쓰이는 곳: update_screen
+52	s	"{0} · {1} · 기간이 끝나면 같은 가격으로 자동 갱신됩니다. 갱신 24시간 전까지 해지하면 다음 결제가 되지 않습니다."	쓰이는 곳: paywall_screen
+53	s	"{0} · {1} · 한 번 결제, 자동 갱신 없음"	쓰이는 곳: paywall_screen
+54	s	"{0} · {1} 첫 완주"	쓰이는 곳: achievement_desk
+55	s	"{0} · {1}단계"	쓰이는 곳: speaking_practice_screen
+56	s	"{0} · {1}문장 · 3단계 통과 {2}"	쓰이는 곳: speaking_practice_screen
+57	s	"{0} · 빌드 {1}"	쓰이는 곳: update_screen,update_service
+58	s	"{0} · 테스트"	쓰이는 곳: grammar_test_screen
+59	s	"{0} — 회화 속 「나」로 나와요"	쓰이는 곳: learner_section
+60	s	"{0} 로그인은 준비 중입니다. 지금은 Apple 로그인이나 이메일 로그인을 써 주세요."	쓰이는 곳: login_screen
+61	s	"{0} 편을 모두 통과했어요 → {1} 로"	쓰이는 곳: curriculum_screen
+62	s	"{0}/{1}편으로 코스 시작"	쓰이는 곳: curriculum_screen
+63	s	"{0}/{1}회 마침"	쓰이는 곳: sense_course_screen
+64	s	"{0}개월"	쓰이는 곳: paywall_screen
+65	s	"{0}단계"	쓰이는 곳: l10n,speaking_practice_screen
+66	s	"{0}단원"	쓰이는 곳: word_freq_screen
+67	s	"{0}마다 자동 갱신 · 언제든 해지"	쓰이는 곳: paywall_screen
+68	s	"{0}문장 · 말할 수 있는 문장 {1}"	쓰이는 곳: l0_course_screen
+69	s	"{0}문장 중 {1}문장을 말할 수 있어요"	쓰이는 곳: l0_course_screen
+70	s	"{0}문장 중 {1}문장을 알아요"	쓰이는 곳: l0_course_screen
+71	s	"{0}문제 중 {1}개 맞힘 · {2}점"	쓰이는 곳: curriculum_screen
+72	s	"{0}일차"	쓰이는 곳: l0_course_screen
+73	s	"{0}점 — {1}점을 넘었어요. 다음 코스를 골라요."	쓰이는 곳: curriculum_screen
+74	s	"{0}점 — {1}점이 넘어야 통과예요. 틀린 편만 다시 연습하고 시험을 봐요."	쓰이는 곳: curriculum_screen
+75	s	"{0}줄"	쓰이는 곳: curriculum_screen
+76	s	"{0}초"	쓰이는 곳: speaking_practice_screen
+77	s	"{0}턴"	쓰이는 곳: dialogue_screen,custom_script_screen
+78	s	"{0}편"	쓰이는 곳: ui_lang,dialogue_screen,topic_vocab_screen
+79	s	"{0}편 · {1}항목"	쓰이는 곳: topic_vocab_screen
+80	s	"{0}편 · 통과 {1}"	쓰이는 곳: curriculum_screen
+81	s	"{0}항목 · 외움 {1}"	쓰이는 곳: topic_vocab_screen
+82	s	"{0}회"	쓰이는 곳: sense_course_screen
+83	s	"~하면. 모음 뒤 в, 자음 뒤 б(бал/бол/бэл/бөл)."	쓰이는 곳: mn_affixes
+84	s	"~하지 않는·~이 없는. 늘 гүй."	쓰이는 곳: mn_affixes
+85	s	"Д(힘 뺀 ㄷ)와 숨의 세기로 구별한다."	쓰이는 곳: mn_letters
+86	s	"Ж 자리에서 숨을 세게 내며."	쓰이는 곳: mn_letters
+87	s	"З 자리에서 숨을 세게 내며."	쓰이는 곳: mn_letters
+88	s	"Ш 다음에 Ч 를 바로 잇는다."	쓰이는 곳: mn_letters
+89	s	"ай·эй 는 「에」처럼 들린다(сайн 셍)."	쓰이는 곳: mn_letters
+90	s	"амьдрал(삶)처럼 앞 자음 뒤에 짧은 「이」가 스친다."	쓰이는 곳: mn_letters
+91	s	"⌨️ 키보드 연습"	쓰이는 곳: keyboard_screen
+92	s	"① 전체 듣기 ② 줄을 눌러 따라 말하기 ③ 확인 문제"	쓰이는 곳: curriculum_screen
+93	s	"❌ 다시 해 보세요"	쓰이는 곳: keyboard_screen
+94	s	"「몽골어」 검색 → 몽골어(Монгол) 다운로드"	쓰이는 곳: mn_keyboard_guide
+95	s	"「몽골어」 선택 → 완료"	쓰이는 곳: mn_keyboard_guide
+96	s	"「쉬」에 가까운 ㅅ. 영어 sh."	쓰이는 곳: mn_letters
+97	s	"「이」를 길게. 남성 모음 단어의 끝(-ын 등)에 나온다."	쓰이는 곳: mn_letters
+98	s	"「이」에서 а 로 넘어간다."	쓰이는 곳: mn_letters
+99	s	"「이」에서 о(어)로 넘어간다."	쓰이는 곳: mn_letters
+100	s	"「이」에서 у·ү 로 넘어간다."	쓰이는 곳: mn_letters
+101	s	"「이」에서 바로 다음 모음으로 넘어간다."	쓰이는 곳: mn_letters
+102	s	"「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 이 앱을 켠 뒤 아래 「설치」를 다시 누르면 됩니다."	쓰이는 곳: update_screen
+103	s	"ㄴ / ㅇ받침"	쓰이는 곳: mn_letters
+104	s	"ㄹ(굴림)"	쓰이는 곳: mn_letters
+105	s	"ㅈ보다 혀가 앞이라 「ㅉ/츠」 중간처럼 들린다. 영어 z가 아니다."	쓰이는 곳: mn_letters
+106	s	"ㅊ보다 혀가 앞이라 「츠」처럼 들린다."	쓰이는 곳: mn_letters
+107	s	"ㅎ보다 목 안쪽에서 긁는 소리. 단어 끝은 「흐」."	쓰이는 곳: mn_letters
+108	s	"가는 방향. 남성 руу, 여성 рүү(р 뒤에는 луу/лүү)."	쓰이는 곳: mn_affixes
+109	s	"가볍게"	쓰이는 곳: curriculum_screen,mn_letters,curriculum_service
+110	s	"갔"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: embed_env,mn_affixes
+111	s	"같다."	글자 설명 — 소리가 (견주는 글자와) 같다 / 쓰이는 곳: embed_env,mn_letters
+112	s	"같다. Ж(ㅈ)와 숨의 세기로 구별한다."	쓰이는 곳: mn_letters
+113	s	"같다. 남성·여성 모음 단어 어디에나 들어간다(중성)."	쓰이는 곳: mn_letters
+114	s	"같다. 단어 끝은 「스」."	쓰이는 곳: mn_letters
+115	s	"같다. 여성 모음."	쓰이는 곳: mn_letters
+116	s	"같이 볼 영화 고르기"	쓰이는 곳: custom_script_service
+117	s	"개인정보처리방침"	쓰이는 곳: paywall_screen,profile_screen,login_screen
+118	s	"거래처 첫 전화"	쓰이는 곳: custom_script_service
+119	s	"거의 같다. 길게 쓰면(аа) 길게 끈다."	쓰이는 곳: mn_letters
+120	s	"거의 쓰지 않는다."	쓰이는 곳: mn_letters
+121	s	"거의 외래어에만 쓴다."	쓰이는 곳: mn_letters
+122	s	"건너뛰기"	쓰이는 곳: keyboard_screen,mn_keyboard_guide
+123	s	"게르 캠프 체크인"	쓰이는 곳: custom_script_service
+124	s	"게르에서 손님 대접받기"	쓰이는 곳: custom_script_service
+125	s	"격어미"	쓰이는 곳: affix_screens,mn_affixes
+126	s	"격접사·어미도 각각 한 단어로 세고, 용언은 기본형으로 셉니다. L3 는 1,500위에서 끊습니다(누적 89.2%)."	쓰이는 곳: about_screen
+127	s	"결과 · {0} / {1}"	쓰이는 곳: speaking_practice_screen
+128	s	"결과 보기"	쓰이는 곳: grammar_test_screen,curriculum_screen
+129	s	"결제는 App Store 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다."	쓰이는 곳: paywall_screen
+130	s	"결제는 Google Play 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다."	쓰이는 곳: paywall_screen
+131	s	"결제를 마치지 못했습니다. 다시 시도해 주세요."	쓰이는 곳: paywall_screen
+132	s	"계속"	쓰이는 곳: speaking_practice_screen,curriculum_screen,sync_screen
+133	s	"계속하기"	쓰이는 곳: curriculum_screen
+134	s	"계정"	쓰이는 곳: paywall_screen,profile_screen,login_screen
+135	s	"계정 삭제"	쓰이는 곳: account_section
+136	s	"계정을 삭제할까요?"	쓰이는 곳: account_section
+137	s	"고"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+138	s	"고급"	쓰이는 곳: dialogue_service
+139	s	"고기"	쓰이는 곳: mn_letters | 몽골어 мах 의 뜻
+140	s	"고백할까 말까 상담"	쓰이는 곳: custom_script_service
+141	s	"곤"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: mn_affixes
+142	s	"곧 녹음합니다…"	쓰이는 곳: speaking_practice_screen
+143	s	"공동격"	쓰이는 곳: mn_affixes
+144	s	"공부중"	쓰이는 곳: sentence_flashcard_screen
+145	s	"과"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+146	s	"과거(방금)"	쓰이는 곳: mn_affixes
+147	s	"과거(완료)"	쓰이는 곳: mn_affixes
+148	s	"교수님께 과제 연장 부탁"	쓰이는 곳: custom_script_service
+149	s	"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 세 비율은 Talkverse 언어 앱 공통 기준입니다."	쓰이는 곳: about_screen
+150	s	"구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → Talkverse → 해지"	쓰이는 곳: paywall_screen
+151	s	"구독 해지: 아이폰 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소"	쓰이는 곳: paywall_screen
+152	s	"구매"	쓰이는 곳: embed,paywall_screen,purchase
+153	s	"구매 복원"	쓰이는 곳: paywall_screen,purchase,account_section
+154	s	"규칙형"	쓰이는 곳: verb_map_screen,mn_affixes
+155	s	"그림 {0}장 · 약 {1}MB"	쓰이는 곳: sync_screen
+156	s	"그림 준비 중"	쓰이는 곳: sync_screen
+157	s	"그림 카드 {0}/{1} 기억"	쓰이는 곳: achievement_desk
+158	s	"그림 카드(글자 없이)"	쓰이는 곳: dialogue_screen
+159	s	"그림 카드로"	쓰이는 곳: achievement_desk
+160	s	"그림 카드로 표현을 확인해 보세요"	쓰이는 곳: achievement_desk
+161	s	"기"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+162	s	"기념일을 깜빡함"	쓰이는 곳: custom_script_service
+163	s	"기록"	쓰이는 곳: usage_log,embed,cliff
+164	s	"기본 키보드에 몽골어 추가"	쓰이는 곳: mn_keyboard_guide
+165	s	"기초"	쓰이는 곳: main_screen
+166	s	"길게 누르면 목록에서 바로 고를 수 있음"	쓰이는 곳: mn_keyboard_guide
+167	s	"길을 잃어서 정류장을 물어봄"	쓰이는 곳: custom_script_service
+168	s	"끝! 맞음 {0} / {1}"	쓰이는 곳: dialogue_card_screen,affix_screens
+169	s	"나"	몽골어 би 의 뜻 = 나(I). 회화에서 학습자 자리 이름으로도 씀 / 쓰이는 곳: usage_log,embed,ui_lang
+170	s	"나담 축제에서 씨름 구경"	쓰이는 곳: custom_script_service
+171	s	"나만의 회화 만들기"	쓰이는 곳: custom_script_screen
+172	s	"나중에"	쓰이는 곳: embed,sync_screen,dialogue_service
+173	s	"나중에 — 앱 먼저 열기(뒤에서 계속 받음)"	쓰이는 곳: sync_screen
+174	s	"날"	몽골어 өдөр 의 뜻 = 날(day) / 쓰이는 곳: l0_course_screen,grammar_lesson_screen,mn_letters
+175	s	"남성 — 탭하면 여성"	쓰이는 곳: learner_section
+176	s	"남성 단어에서는 「요」에 가깝다."	쓰이는 곳: mn_letters
+177	s	"남성 모음"	쓰이는 곳: alphabet_screen,mn_letters,word_order_panel
+178	s	"내 맞춤 회화"	쓰이는 곳: custom_script_screen
+179	s	"내 이름(선택) — 회화 속 「나」로 나와요"	쓰이는 곳: custom_script_screen
+180	s	"내러티브"	쓰이는 곳: episode_screen
+181	s	"내려받기 실패 ({0})"	쓰이는 곳: update_service
+182	s	"내려받아 설치"	쓰이는 곳: update_screen
+183	s	"내려받은 파일을 찾지 못했습니다. 다시 받아 주세요."	쓰이는 곳: update_screen
+184	s	"너"	몽골어 чи 의 뜻 = 너(you) / 쓰이는 곳: word_freq_screen,keyboard_screen,mn_letters
+185	s	"네덜란드어"	쓰이는 곳: ui_lang
+186	s	"네이버"	쓰이는 곳: login_screen
+187	s	"네이버 로그인"	쓰이는 곳: login_screen
+188	s	"네트워크에 연결하지 못했습니다. 와이파이·데이터를 확인해 주세요."	쓰이는 곳: update_screen
+189	s	"노래방에서 선곡"	쓰이는 곳: custom_script_service
+190	s	"녹음을 시작하지 못했습니다."	쓰이는 곳: speaking_practice_screen
+191	s	"놀랍지 않나요? 하루 10~20분이면 2주 만에 200문장을 80% 이상 말할 수 있어요."	쓰이는 곳: l0_course_screen
+192	s	"누적 {0}"	쓰이는 곳: about_screen
+193	s	"누적 복습"	쓰이는 곳: l0_course_screen
+194	s	"누적 복습 끝"	쓰이는 곳: l0_course_screen
+195	s	"누적 복습 시작"	쓰이는 곳: l0_course_screen
+196	s	"누적 복습 한 번 더"	쓰이는 곳: l0_course_screen
+197	s	"늘 하는 일. даг/дог/дэг/дөг."	쓰이는 곳: mn_affixes
+198	s	"늦게 온 친구 놀리기"	쓰이는 곳: custom_script_service
+199	s	"다"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+200	s	"다른 언어 배우기"	쓰이는 곳: embed,profile_screen
+201	s	"다시 듣기"	쓰이는 곳: topic_vocab_screen,letter_sound_sheet
+202	s	"다시 들었어요 — 핵심 표현이 더 또렷해져요"	쓰이는 곳: achievement_desk
+203	s	"다시 볼래요"	쓰이는 곳: word_flashcard_screen
+204	s	"다시 섞어서 시작"	쓰이는 곳: word_flashcard_screen
+205	s	"다시 시도"	쓰이는 곳: paywall_screen,login_screen,custom_script_screen
+206	s	"다시 풀기"	쓰이는 곳: grammar_test_screen
+207	s	"다시 확인"	쓰이는 곳: grammar_test_screen,update_screen
+208	s	"다음"	쓰이는 곳: usage_log,ui_lang,paywall_screen
+209	s	"다음 단어 →"	쓰이는 곳: keyboard_screen
+210	s	"다이얼로그 고르기"	쓰이는 곳: curriculum_screen
+211	s	"단계"	쓰이는 곳: l10n,cliff,theme
+212	s	"단어"	쓰이는 곳: embed,cliff,paywall_screen
+213	s	"단어 / 뜻 검색"	쓰이는 곳: word_freq_screen
+214	s	"단어 끝 н 는 「ㅇ」 받침으로 들린다(хүн 훙)."	쓰이는 곳: mn_letters
+215	s	"단어 뜻"	쓰이는 곳: episode_play_pane
+216	s	"단어 목록 — 앱의 1,500어는 이 경계에 맞춰 따로 정리한 학습용 목록이라, 순위가 말뭉치 순위와 꼭 같지는 않습니다."	쓰이는 곳: about_screen
+217	s	"단어 카드"	쓰이는 곳: word_flashcard_screen,main_screen
+218	s	"단어·구 또는 한국어 뜻으로 검색"	쓰이는 곳: chunk_search_screen
+219	s	"단어장에 없는 말"	쓰이는 곳: lemma_chips
+220	s	"단위@어"	숫자 바로 뒤에 붙는 낱말 수 단위(예: 300어 = 300 words). 띄어쓰기가 필요한 언어는 앞에 빈칸을 넣는다 / 쓰이는 곳: about_screen
+221	s	"닫기"	쓰이는 곳: paywall_screen,sense_course_screen,custom_script_screen
+222	s	"달성률 {0}%"	쓰이는 곳: l0_course_screen
+223	s	"달성률이 10%가 나와도 괜찮아요. 믿고 5일만 누적 복습해 보세요."	쓰이는 곳: l0_course_screen
+224	s	"답 보기"	쓰이는 곳: l0_course_screen,curriculum_service
+225	s	"대격"	쓰이는 곳: mn_affixes
+226	s	"대기 중"	쓰이는 곳: custom_script_screen
+227	s	"대문자·소문자는 가리지 않아요. 글자만 맞으면 정답입니다."	쓰이는 곳: mn_keyboard_guide
+228	s	"대사에서 자주 나오는 말은 아주 적습니다. 처음 49개 단어가 대사의 55%를 차지하고, 522개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0~L3)을 나눕니다."	쓰이는 곳: about_screen
+229	s	"대사의 〇〇 자리에 들어갑니다. 「나」 탭에서 언제든 바꿀 수 있어요."	쓰이는 곳: learner_setup_dialog
+230	s	"대상어"	배우는 언어(target language) = 몽골어 / 쓰이는 곳: sentence_flashcard_screen,chunk_search_screen,word_flashcard_screen
+231	s	"대화 스크립트"	쓰이는 곳: dialogue_screen,episode_play_pane
+232	s	"도시"	쓰이는 곳: mn_letters | 몽골어 хот 의 뜻
+233	s	"독음"	쓰이는 곳: ui_lang,chunk_search_screen,profile_screen
+234	s	"독음@한"	한글 독음 켜고 끄는 작은 단추 글자 — 모든 언어 "KO" / 쓰이는 곳: ko_reading
+235	s	"독일어"	쓰이는 곳: ui_lang
+236	s	"동사"	쓰이는 곳: theme,profile_screen,verb_map_screen
+237	s	"동사 어미"	쓰이는 곳: affix_screens,mn_affixes
+238	s	"동사 형태 맵"	쓰이는 곳: verb_map_screen,mn_affixes
+239	s	"동사 활용 · Хувирал"	쓰이는 곳: verb_screen
+240	s	"동아리 신입 환영회"	쓰이는 곳: custom_script_service
+241	s	"두 입술을 가볍게 가까이 대고 내는 소리."	쓰이는 곳: mn_letters
+242	s	"두 입술을 닫고 코로 소리를 낸다."	쓰이는 곳: mn_letters
+243	s	"두 입술을 붙였다 뗀다. 숨을 세게 내지 않는다."	쓰이는 곳: mn_letters
+244	s	"두 입술을 붙였다가 숨을 세게 내며 뗀다."	쓰이는 곳: mn_letters
+245	s	"둘"	쓰이는 곳: verb_map_screen,custom_script_screen,mn_letters | 몽골어 хоёр 의 뜻
+246	s	"듣기"	쓰이는 곳: dialogue_screen,sense_course_screen,l0_course_screen
+247	s	"들"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: embed_env,paywall_screen,sentence_flashcard_screen
+248	s	"땅의"	쓰이는 곳: mn_letters | 몽골어 газрын 의 뜻
+249	s	"뜻 보기"	쓰이는 곳: curriculum_screen
+250	s	"뜻 숨기기"	쓰이는 곳: curriculum_screen
+251	s	"뜻가림"	쓰이는 곳: topic_vocab_screen
+252	s	"뜻으로 맞는 것을 고르세요."	쓰이는 곳: curriculum_screen
+253	s	"라오어"	쓰이는 곳: ui_lang
+254	s	"랑"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: ui_lang,theme,mn_affixes
+255	s	"러시아어에서 온 낱말에만 나온다."	쓰이는 곳: mn_letters
+256	s	"레벨"	쓰이는 곳: dialogue_screen,sense_course_screen,curriculum_screen
+257	s	"레벨에서 다이얼로그를 골라 연습 · 80% 넘으면 다음 코스"	쓰이는 곳: curriculum_screen
+258	s	"로"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+259	s	"로그아웃"	쓰이는 곳: usage_log,account,account_section
+260	s	"로그인"	쓰이는 곳: usage_log,embed,ui_lang
+261	s	"로그인됨 — 구매는 Talkverse 계정에 기록되어 다른 기기에서도 열립니다."	쓰이는 곳: paywall_screen
+262	s	"로그인은 선택입니다. 계정 하나로 Talkverse 언어 앱들과 talkverse.uk 를 함께 씁니다."	쓰이는 곳: login_screen
+263	s	"로그인하면 다른 기기에서도 이용권이 열립니다 (선택)"	쓰이는 곳: paywall_screen
+264	s	"로그인하면 아이폰·아이패드 어디서나"	쓰이는 곳: paywall_screen
+265	s	"로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다."	쓰이는 곳: login_screen
+266	s	"로그인하면 휴대폰·태블릿 어디서나"	쓰이는 곳: paywall_screen
+267	s	"로그인하지 못했습니다. 잠시 후 다시 시도해 주세요."	쓰이는 곳: login_screen
+268	s	"로마자 끄기"	쓰이는 곳: alphabet_screen
+269	s	"로마자 켜기"	쓰이는 곳: alphabet_screen
+270	s	"를"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+271	s	"릴리스를 읽지 못했습니다 — {0}"	쓰이는 곳: update_screen
+272	s	"마침"	과정의 한 회를 끝냄(finish) 단추 / 쓰이는 곳: sense_course_screen,curriculum_screen,curriculum_service
+273	s	"마침 · 다음 회"	쓰이는 곳: sense_course_screen
+274	s	"많이"	쓰이는 곳: l0_course_screen,mn_affixes,mn_letters | 몽골어 их 의 뜻
+275	s	"말레이어"	쓰이는 곳: ui_lang
+276	s	"말뭉치 — 공개 자막 34편, 약 27만 토큰. 몽골에서 만든 영화·드라마 대사 자료가 없어 대부분 번역 자막이고, 형태소는 규칙으로 근사해 나눴습니다. 신뢰도가 낮은 값이라 더 큰 말뭉치가 생기면 다시 산출합니다."	쓰이는 곳: about_screen
+277	s	"말할 수 있는 문장에 표시해 두면 달성률에 들어가요."	쓰이는 곳: l0_course_screen
+278	s	"말해 보세요 · {0}초"	쓰이는 곳: speaking_practice_screen
+279	s	"맞았어요"	쓰이는 곳: dialogue_card_screen
+280	s	"맞춤 회화 만들기"	쓰이는 곳: paywall_screen,main_screen,custom_script_screen
+281	s	"맞춤 회화는 하루 1편까지예요. 내일(한국 시간) 다시 만들어 주세요"	쓰이는 곳: custom_script_screen
+282	s	"맞힌 수 {0}"	쓰이는 곳: grammar_test_screen
+283	s	"먼저 누적 복습 · {0}문장"	쓰이는 곳: l0_course_screen
+284	s	"멈추기"	쓰이는 곳: curriculum_screen
+285	s	"메인 메뉴"	쓰이는 곳: main_screen
+286	s	"면"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+287	s	"모든 문장 듣기"	쓰이는 곳: dialogue_screen,achievement_service,episode_play_pane
+288	s	"모든 편을 연습하면 시험이 열려요"	쓰이는 곳: curriculum_screen
+289	s	"모양은 어간의 모음에 맞춰 골라요"	쓰이는 곳: verb_map_screen,affix_screens
+290	s	"모음 위치 그림 보기"	쓰이는 곳: letter_sound_sheet
+291	s	"모음조화 — 한 단어 안에는 남성 모음(а о у)끼리, 또는 여성 모음(э ө ү)끼리 모입니다. и 는 양쪽에 다 들어갑니다. 접사 모양도 이 짝에 맞춰 바뀝니다."	쓰이는 곳: alphabet_screen
+292	s	"모음조화로 형태 고르기"	쓰이는 곳: affix_sheet
+293	s	"목록에서 몽골어 켜기"	쓰이는 곳: mn_keyboard_guide
+294	s	"목적어 표시. 남성 ыг, 여성 ийг(모음 뒤 г)."	쓰이는 곳: mn_affixes
+295	s	"몰라요"	쓰이는 곳: sentence_flashcard_screen
+296	s	"몽골 사람들이 가장 많이 쓰는 문장이에요. 하루 20문장씩, 2일차부터는 전날까지 배운 문장을 먼저 복습해요."	쓰이는 곳: l0_course_screen
+297	s	"몽골어"	쓰이는 곳: main,embed,embed_env
+298	s	"몽골어 키보드가 없으면? 설정 방법 보기"	쓰이는 곳: keyboard_screen
+299	s	"몽골어가림"	쓰이는 곳: topic_vocab_screen
+300	s	"몽골어는 낱말 끝에 접사를 붙여 뜻을 바꿉니다. 한국어 조사·어미와 거의 1:1 — 모양은 어간의 모음에 맞춰 골라요(모음조화)."	쓰이는 곳: affix_screens
+301	s	"몽골어로 말해 본 뒤 답을 열어요"	쓰이는 곳: l0_course_screen
+302	s	"몽골어로 쳐 보기"	쓰이는 곳: main_screen
+303	s	"몽골어유니버스"	쓰이는 곳: main,embed,embed_env
+304	s	"몽골어유니버스 · 2026"	쓰이는 곳: profile_screen,main_screen
+305	s	"무료 1편 · 이용권이 있으면 한 달 5편(하루 1편) · 완성되면 「내 맞춤 회화」에"	쓰이는 곳: custom_script_screen
+306	s	"무료: L0 문장 전부, 글자·발음·단어, 문법 1~{0}스텝, 언어감각 S1~S{1}"	쓰이는 곳: paywall_screen
+307	s	"무엇"	쓰이는 곳: paywall_screen,dialogue_card_screen,mn_affixes
+308	s	"문법"	쓰이는 곳: paywall_screen,sense_course_screen,grammar_test_screen
+309	s	"문법 {0}"	쓰이는 곳: paywall_screen,grammar_lesson_screen
+310	s	"문법 {0}스텝부터 · 언어감각 익히기 S{1}부터"	쓰이는 곳: paywall_screen
+311	s	"문법 · {0}"	쓰이는 곳: chunk_index_service
+312	s	"문법 레슨"	쓰이는 곳: main_screen
+313	s	"문장 {0}개"	쓰이는 곳: chunk_search_screen,l0_course_screen
+314	s	"문장 {0}개에서 찾습니다"	쓰이는 곳: chunk_search_screen
+315	s	"문장 말하기"	쓰이는 곳: speaking_practice_screen,main_screen
+316	s	"문장 카드"	쓰이는 곳: sentence_flashcard_screen,episode_screen,main_screen
+317	s	"문장 카드로 연습"	쓰이는 곳: episode_screen
+318	s	"문화"	쓰이는 곳: dialogue_service
+319	s	"물"	쓰이는 곳: dialogue_screen,curriculum_screen,entitlement
+320	s	"물고기"	쓰이는 곳: mn_letters | 몽골어 загас 의 뜻
+321	s	"미얀마어"	쓰이는 곳: ui_lang
+322	s	"미표시(기본) — 힘들어도 보지 않고 익혀보세요"	쓰이는 곳: profile_screen
+323	s	"바람"	접사 이름 = 소망·바람(desiderative). 부는 바람 아님 / 쓰이는 곳: verb_map_screen,mn_affixes,mn_letters
+324	s	"발음 듣기"	쓰이는 곳: keyboard_screen
+325	s	"밤"	쓰이는 곳: mn_letters,custom_script_service | 몽골어 шөнө 의 뜻
+326	s	"방금·확실한 과거. лаа/лоо/лээ/лөө."	쓰이는 곳: mn_affixes
+327	s	"방법 1 — 삼성 키보드에 몽골어 추가"	쓰이는 곳: mn_keyboard_guide
+328	s	"방법 2 — Gboard(구글 키보드)"	쓰이는 곳: mn_keyboard_guide
+329	s	"방향격"	쓰이는 곳: mn_affixes
+330	s	"버스를 잘못 탐"	쓰이는 곳: custom_script_service
+331	s	"버전 {0}"	쓰이는 곳: update_screen
+332	s	"버전 {0} · 빌드 {1}"	쓰이는 곳: update_screen
+333	s	"베트남어"	쓰이는 곳: ui_lang,l0_course_screen,usage
+334	s	"병원 예약 전화"	쓰이는 곳: custom_script_service
+335	s	"보내는 중…"	쓰이는 곳: custom_script_screen
+336	s	"보통"	하루 학습량 가운데 중간(standard) / 쓰이는 곳: pane,curriculum_screen,curriculum_service
+337	s	"복수"	쓰이는 곳: affix_screens,mn_affixes
+338	s	"복습 {0}줄 시작"	쓰이는 곳: curriculum_screen
+339	s	"복원할 구매가 없습니다"	쓰이는 곳: paywall_screen,account_section
+340	s	"복원할 구매가 없습니다."	쓰이는 곳: paywall_screen
+341	s	"복원했습니다"	쓰이는 곳: account_section
+342	s	"부정"	접사 이름 = 부정(negation) / 쓰이는 곳: verb_map_screen,mn_affixes
+343	s	"부정사·미래 분사"	쓰이는 곳: mn_affixes
+344	s	"부탁·권유. аарай/оорой/ээрэй/өөрэй."	쓰이는 곳: mn_affixes
+345	s	"부터"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: embed,ui_lang,paywall_screen
+346	s	"부호"	쓰이는 곳: alphabet_screen,speak_match
+347	s	"불규칙"	쓰이는 곳: theme,verb_screen
+348	s	"비 오는 날 우산 하나"	쓰이는 곳: custom_script_service
+349	s	"비밀번호"	쓰이는 곳: login_screen,account
+350	s	"비슷한 소리: {0}\n\n{1}"	쓰이는 곳: 
+351	s	"빈도 {0}위"	쓰이는 곳: word_freq_screen,lemma_chips
+352	s	"빈도 {0}위 · {1}어 단원 · 탭하면 발음"	쓰이는 곳: word_freq_screen
+353	s	"빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음."	쓰이는 곳: about_screen
+354	s	"빈도 단어 (DB)"	쓰이는 곳: progress_screen
+355	s	"빈칸에 들어갈 말은?"	쓰이는 곳: curriculum_screen
+356	s	"빵"	쓰이는 곳: mn_letters
+357	s	"사랑"	쓰이는 곳: dialogue_service
+358	s	"사전 형태·할 일. 연결 모음 + х."	쓰이는 곳: mn_affixes
+359	s	"삭제"	쓰이는 곳: profile_screen,account_section
+360	s	"삭제하지 못했습니다. 네트워크를 확인하고 다시 시도해 주세요."	쓰이는 곳: account_section
+361	s	"살아"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: mn_affixes
+362	s	"삶"	쓰이는 곳: mn_letters
+363	s	"상사에게 휴가 신청"	쓰이는 곳: custom_script_service
+364	s	"상황을 한 줄 적어 주세요"	쓰이는 곳: custom_script_screen
+365	s	"새 빌드가 있습니다"	쓰이는 곳: update_screen
+366	s	"새 카드"	쓰이는 곳: sentence_flashcard_screen
+367	s	"새 코스"	쓰이는 곳: curriculum_screen
+368	s	"새로 고르기"	쓰이는 곳: curriculum_screen
+369	s	"새로고침"	쓰이는 곳: custom_script_screen,custom_script_service
+370	s	"새로운 키보드 추가"	쓰이는 곳: mn_keyboard_guide
+371	s	"생활"	쓰이는 곳: dialogue_service
+372	s	"서"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+373	s	"서바이벌"	쓰이는 곳: dialogue_service
+374	s	"서버 응답 {0}"	쓰이는 곳: update_service
+375	s	"설정"	쓰이는 곳: embed,embed_env,ui_lang
+376	s	"설정 앱 열기"	쓰이는 곳: mn_keyboard_guide
+377	s	"설치"	앱 새 판 설치(install) / 쓰이는 곳: speaking_practice_screen,update_screen,update_service
+378	s	"성별"	쓰이는 곳: embed,ui_lang,episode_screen
+379	s	"성별 = 「나」의 목소리와 그림"	쓰이는 곳: learner_setup_dialog
+380	s	"성별@남"	성별 고르기 단추 — 남성 / 쓰이는 곳: ui_lang,learner_setup_dialog
+381	s	"성별@여"	성별 고르기 단추 — 여성 / 쓰이는 곳: learner_setup_dialog
+382	s	"세게 내지 않는 ㄱ. а·о·у 옆에서는 목 깊은 곳에서 나는 소리가 된다."	쓰이는 곳: mn_letters
+383	s	"세요"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: paywall_screen,ui_lang_select_screen,sense_course_screen
+384	s	"세탁기가 고장 남"	쓰이는 곳: custom_script_service
+385	s	"센다: 편 완주 · 그림 카드 맞음  /  안 센다: 앱 오픈 · 스트릭 · 포인트 · 순위"	쓰이는 곳: achievement_desk
+386	s	"소리가 없다. 앞 자음을 「이」 쪽으로 살짝 부드럽게 한다."	쓰이는 곳: mn_letters
+387	s	"소리가 없다. 앞뒤 글자를 끊어 읽으라는 표시."	쓰이는 곳: mn_letters
+388	s	"소유"	쓰이는 곳: affix_screens,mn_affixes
+389	s	"소유·소속. 남성 ын, 여성 ийн(н 뒤 ы/ий, 모음 뒤 н·ний)."	쓰이는 곳: mn_affixes
+390	s	"속격"	쓰이는 곳: mn_affixes
+391	s	"속도"	쓰이는 곳: tts_service,episode_play_pane
+392	s	"수단·길. 어간 모음에 맞춰 аар/оор/ээр/өөр."	쓰이는 곳: mn_affixes
+393	s	"스토어에 연결하는 중…"	쓰이는 곳: paywall_screen
+394	s	"스토어에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요."	쓰이는 곳: paywall_screen
+395	s	"스페이스바 왼쪽 🌐 를 누르면 다음 키보드로 바뀜"	쓰이는 곳: mn_keyboard_guide
+396	s	"스페인어"	쓰이는 곳: ui_lang,theme
+397	s	"습관"	쓰이는 곳: verb_map_screen,mn_affixes
+398	s	"시"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+399	s	"시ㅊ"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: mn_letters | 몽골어 Ш 다음에 Ч 를 바로 잇는다. 의 뜻
+400	s	"시스템 키보드에 몽골어(Монгол) 입력기를 추가하면 앱 안에서 바로 키릴 문자를 칠 수 있어요. 러시아어 키보드에는 Ө·Ү 가 없으니 꼭 몽골어를 고르세요."	쓰이는 곳: mn_keyboard_guide
+401	s	"시장에서 호쇼르 추천받기"	쓰이는 곳: custom_script_service
+402	s	"시험 전날 밤샘 공부"	쓰이는 곳: custom_script_service
+403	s	"실패"	맞춤 회화 작성 실패(failed) / 쓰이는 곳: usage_log,embed,custom_script_screen
+404	s	"싶"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: mn_affixes
+405	s	"쓰는 중"	맞춤 회화가 지금 작성되는 중(being written). 사용 중 아님 / 쓰이는 곳: custom_script_screen
+406	s	"아"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+407	s	"아는 동사"	쓰이는 곳: verb_screen
+408	s	"아는 동사 해제"	쓰이는 곳: verb_screen
+409	s	"아빠"	쓰이는 곳: mn_letters
+410	s	"아직 검색할 문장이 없습니다"	쓰이는 곳: chunk_search_screen
+411	s	"아직 단어가 없습니다."	쓰이는 곳: word_flashcard_screen
+412	s	"아직 문법 강의가 없습니다."	쓰이는 곳: grammar_lesson_screen
+413	s	"아직 문장이 없습니다.\n회화 콘텐츠가 들어오면 여기서 연습할 수 있어요."	쓰이는 곳: 
+414	s	"아직 앱 문장에는 이 접사가 없어요."	쓰이는 곳: affix_screens,affix_sheet
+415	s	"아직 없어요. 아래에서 첫 편을 만들어 보세요."	쓰이는 곳: custom_script_screen
+416	s	"아직 확인하지 않았습니다."	쓰이는 곳: update_screen
+417	s	"아직 회화가 없습니다."	쓰이는 곳: speaking_practice_screen
+418	s	"아직이에요"	쓰이는 곳: l0_course_screen
+419	s	"아홉"	쓰이는 곳: mn_letters
+420	s	"안"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: embed,embed_env,ui_lang
+421	s	"않"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+422	s	"알아요"	쓰이는 곳: sentence_flashcard_screen,l0_course_screen
+423	s	"알아요 {0}"	쓰이는 곳: sentence_flashcard_screen
+424	s	"앱 독음은 「어」. 실제는 입술을 둥글게 한 「어」라 「오」와 「어」 사이."	쓰이는 곳: mn_letters
+425	s	"앱 독음은 「오」. 「우」와 「오」 사이의 느슨한 소리."	쓰이는 곳: mn_letters
+426	s	"앱 독음은 「우」. У(오)와 꼭 구별할 것."	쓰이는 곳: mn_letters
+427	s	"앱 독음은 「으」지만 실제는 입술을 둥글게 한 「오」에 가깝다. О(어)와 꼭 구별할 것."	쓰이는 곳: mn_letters
+428	s	"앱 독음은 「이」."	쓰이는 곳: mn_letters
+429	s	"앱 버전"	쓰이는 곳: profile_screen
+430	s	"앱 소개"	쓰이는 곳: cliff,profile_screen,about_screen
+431	s	"앱 안 예문 {0}"	쓰이는 곳: affix_sheet
+432	s	"앱 업데이트"	쓰이는 곳: update_screen
+433	s	"앱 표기는 「요」지만 실제는 입을 둥글게 한 「여」에 가깝다."	쓰이는 곳: mn_letters
+434	s	"야"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: cliff,dialogue_screen,episode_screen
+435	s	"약국에서 두통약 사기"	쓰이는 곳: custom_script_service
+436	s	"어"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+437	s	"어간 {0}-"	쓰이는 곳: verb_map_screen
+438	s	"어간 모음에 맞는 형태를 고르세요"	쓰이는 곳: affix_screens
+439	s	"어간 하나에 어미를 바꿔 붙이면 뜻이 갈라집니다. 앱 문장에 나온 동사만 모았어요."	쓰이는 곳: verb_map_screen
+440	s	"어느 주제?"	쓰이는 곳: custom_script_screen
+441	s	"어디에서 왔는지·무엇보다. 어간 모음에 맞춰 аас/оос/ээс/өөс."	쓰이는 곳: mn_affixes
+442	s	"어떡하다"	쓰이는 곳: mn_letters | 몽골어 яах 의 뜻
+443	s	"어떤 상황?"	쓰이는 곳: custom_script_screen
+444	s	"어순 맞대기"	쓰이는 곳: dialogue_service,word_order_panel
+445	s	"언어"	쓰이는 곳: usage_log,embed,embed_env
+446	s	"언어 및 형식 → 입력 언어 관리 → +"	쓰이는 곳: mn_keyboard_guide
+447	s	"언어감각 익히기"	쓰이는 곳: paywall_screen,sense_course_screen,main_screen
+448	s	"언어를 골라 주세요"	쓰이는 곳: ui_lang_select_screen
+449	s	"엄마"	쓰이는 곳: mn_letters | 몽골어 ээж 의 뜻
+450	s	"업데이트는 푸시할 때마다 GitHub Actions가 서명해 올린 APK입니다.\n"	쓰이는 곳: 
+451	s	"없"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,ui_lang
+452	s	"없음 — 회화에서 「○○」로 보여요"	쓰이는 곳: learner_section
+453	s	"에"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+454	s	"에서"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+455	s	"여"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,pane
+456	s	"여기까지만 하기"	쓰이는 곳: l0_course_screen
+457	s	"여기에 입력"	쓰이는 곳: keyboard_screen
+458	s	"여럿. 남성 ууд, 여성 үүд(모음 뒤 нууд/нүүд, 사람 뒤 нар)."	쓰이는 곳: mn_affixes
+459	s	"여성 — 탭하면 남성"	쓰이는 곳: learner_section
+460	s	"여성 모음"	쓰이는 곳: alphabet_screen,mn_letters,word_order_panel
+461	s	"여성 모음 단어에서는 「여(ө)」에 가깝게도 난다."	쓰이는 곳: mn_letters
+462	s	"여처격"	쓰이는 곳: mn_affixes
+463	s	"여행"	쓰이는 곳: topic_vocab_screen,mn_affixes,dialogue_service
+464	s	"여행 몽골어 · {0}항목"	쓰이는 곳: topic_vocab_screen
+465	s	"연결(~하고서)"	쓰이는 곳: mn_affixes
+466	s	"연습"	쓰이는 곳: sentence_flashcard_screen,episode_screen,speaking_practice_screen
+467	s	"연습 {0}/{1}{2}"	쓰이는 곳: curriculum_screen
+468	s	"연습한 표시와 시험 점수는 사라져요. 통과한 편과 복습 줄은 남아요."	쓰이는 곳: curriculum_screen
+469	s	"영상 준비 중"	쓰이는 곳: sense_course_screen
+470	s	"영상을 보고, 대화를 통째로 외워요. 규칙은 참고에만 있어요."	쓰이는 곳: sense_course_screen
+471	s	"영어"	쓰이는 곳: ui_lang,mn_letters
+472	s	"영어 v보다 w에 가깝다. 독음은 받침 ㅂ이나 「우」로 적는다."	쓰이는 곳: mn_letters
+473	s	"예"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed_env,l10n
+474	s	"예: 게르 캠프에 늦게 도착해서 체크인"	쓰이는 곳: custom_script_screen
+475	s	"예문 {0}"	쓰이는 곳: affix_screens,affix_sheet
+476	s	"예문이 부족해 테스트를 만들 수 없습니다."	쓰이는 곳: grammar_test_screen
+477	s	"오(앱 독음)"	쓰이는 곳: mn_letters
+478	s	"오늘 복습"	쓰이는 곳: curriculum_screen,curriculum_service
+479	s	"오늘 분량"	쓰이는 곳: curriculum_screen,curriculum_service
+480	s	"오늘 분량 끝"	쓰이는 곳: curriculum_screen
+481	s	"오늘 분량 끝 · 🔥 {0}일 연속"	쓰이는 곳: curriculum_screen
+482	s	"오늘: 복습 {0} · 새 편 {1}"	쓰이는 곳: curriculum_screen
+483	s	"오늘의 새 문장 {0}개"	쓰이는 곳: l0_course_screen
+484	s	"오늘의 새 문장으로"	쓰이는 곳: l0_course_screen
+485	s	"오늘의 컷"	쓰이는 곳: dialogue_screen,dialogue_service,episode_play_pane
+486	s	"오늘의 학습"	쓰이는 곳: main_screen
+487	s	"오류"	쓰이는 곳: speaking_practice_screen,custom_script_screen,purchase
+488	s	"와"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+489	s	"완성"	맞춤 회화 작성이 끝남(ready) / 쓰이는 곳: custom_script_screen
+490	s	"왔"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: l0_course_screen,mn_affixes,curriculum_service
+491	s	"왕초보"	회화 레벨 이름 — 「초보」보다 아래(absolute beginner). 초보와 다른 말로 / 쓰이는 곳: dialogue_screen,dialogue_service
+492	s	"외→한"	쓰이는 곳: sentence_flashcard_screen
+493	s	"외래어 글자"	쓰이는 곳: alphabet_screen
+494	s	"외우기 모드: {0} (탭하여 전환)"	쓰이는 곳: topic_vocab_screen
+495	s	"외운 단어 빼기"	쓰이는 곳: word_flashcard_screen
+496	s	"외운 단어도 보기"	쓰이는 곳: word_flashcard_screen
+497	s	"외울 대화 10급"	쓰이는 곳: main_screen
+498	s	"외움 {0} / {1}"	쓰이는 곳: word_flashcard_screen
+499	s	"외움 해제"	쓰이는 곳: topic_vocab_screen
+500	s	"외웠어요"	쓰이는 곳: word_flashcard_screen,topic_vocab_screen
+501	s	"왼쪽에서 고르면 여기에 열립니다 · 회화 재생·카드는 전체 화면"	쓰이는 곳: main_screen
+502	s	"요"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: ui_lang,paywall_screen,sentence_flashcard_screen
+503	s	"요일@금"	요일 줄임 — 금요일 / 쓰이는 곳: achievement_desk
+504	s	"요일@목"	요일 줄임 — 목요일 / 쓰이는 곳: achievement_desk
+505	s	"요일@수"	요일 줄임 — 수요일 / 쓰이는 곳: achievement_desk
+506	s	"요일@월"	요일 줄임 — 월요일 / 쓰이는 곳: ui_lang,achievement_desk
+507	s	"요일@일"	요일 줄임 — 일요일 / 쓰이는 곳: achievement_desk
+508	s	"요일@토"	요일 줄임 — 토요일 / 쓰이는 곳: achievement_desk
+509	s	"요일@화"	요일 줄임 — 화요일 / 쓰이는 곳: achievement_desk
+510	s	"우(w)"	쓰이는 곳: mn_letters
+511	s	"우(앱 독음)"	쓰이는 곳: mn_letters
+512	s	"우유"	쓰이는 곳: mn_letters
+513	s	"우즈베크어"	쓰이는 곳: ui_lang
+514	s	"위에"	쓰이는 곳: embed,ui_lang,pane
+515	s	"윗니를 아랫입술에 대고 바람을 낸다."	쓰이는 곳: mn_letters
+516	s	"유"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+517	s	"유료 화면 열람 {0}/{1} ({2}%)"	쓰이는 곳: usage_rate_tile
+518	s	"유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다"	쓰이는 곳: usage
+519	s	"유학생 친구와 과제 분담"	쓰이는 곳: custom_script_service
+520	s	"으(앱 독음)"	쓰이는 곳: mn_letters
+521	s	"으로"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,ui_lang
+522	s	"을"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+523	s	"음성 인식을 쓸 수 없습니다. 마이크 권한과 Google 음성 인식 설치를 확인해 주세요."	쓰이는 곳: speaking_practice_screen
+524	s	"의"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,embed,embed_env
+525	s	"이"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+526	s	"이 + 모음"	쓰이는 곳: alphabet_screen
+527	s	"이 말을 몽골어로 해 보세요"	쓰이는 곳: dialogue_card_screen
+528	s	"이 편들로 연습하고, 코스 시험에서 {0}% 이상이면 다음 코스로 넘어가요."	쓰이는 곳: curriculum_screen
+529	s	"이 편은 만들 문제가 없어요."	쓰이는 곳: curriculum_screen
+530	s	"이 편은 이용권으로 열립니다."	쓰이는 곳: entitlement
+531	s	"이(짧게)"	쓰이는 곳: mn_letters
+532	s	"이름"	쓰이는 곳: usage_log,embed,embed_env
+533	s	"이름 (예: Alex, Stella)"	쓰이는 곳: learner_setup_dialog
+534	s	"이름 없음"	쓰이는 곳: account_section
+535	s	"이메일"	쓰이는 곳: login_screen,account,account_section
+536	s	"이메일 또는 비밀번호가 맞지 않습니다."	쓰이는 곳: login_screen
+537	s	"이메일로 로그인"	쓰이는 곳: login_screen
+538	s	"이미 한 일·한 적 있는. сан/сон/сэн/сөн."	쓰이는 곳: mn_affixes
+539	s	"이번 달 {0}/{1}편 · 하루 1편 · 완성되면 「내 맞춤 회화」에"	쓰이는 곳: custom_script_screen
+540	s	"이번 달 맞춤 회화를 모두 만들었어요({0}편). 다음 달 1일(한국 시간)에 다시 만들 수 있어요"	쓰이는 곳: custom_script_screen
+541	s	"이번 묶음 끝!"	쓰이는 곳: word_flashcard_screen
+542	s	"이번 주 되돌아보기"	쓰이는 곳: achievement_desk
+543	s	"이번 주 한 줄"	쓰이는 곳: achievement_desk
+544	s	"이번 주는 아직 조용해요. 편 하나를 끝까지 들어 보세요."	쓰이는 곳: achievement_desk
+545	s	"이번 주도 한 걸음씩 가고 있어요"	쓰이는 곳: achievement_desk
+546	s	"이번 주엔 {0} 주제를 가장 많이 읽었어요"	쓰이는 곳: achievement_desk
+547	s	"이야기"	쓰이는 곳: cliff,dialogue_screen,episode_screen
+548	s	"이야기 — 첫 만남"	쓰이는 곳: episode_screen
+549	s	"이어서 읽기"	쓰이는 곳: dialogue_screen
+550	s	"이용 중"	쓰이는 곳: account_section
+551	s	"이용권"	쓰이는 곳: paywall_screen,dialogue_screen,curriculum_screen
+552	s	"이용권 보기"	쓰이는 곳: entitlement
+553	s	"이용권 선택"	쓰이는 곳: paywall_screen
+554	s	"이용권은 있지만 서버가 확인하지 못했어요. 로그인 상태를 확인해 주세요"	쓰이는 곳: custom_script_screen
+555	s	"이용권을 골라 주세요"	쓰이는 곳: paywall_screen
+556	s	"이용약관"	쓰이는 곳: profile_screen,login_screen,legal_links
+557	s	"이웃에게 이사 인사"	쓰이는 곳: custom_script_service
+558	s	"이전 구매 복원"	쓰이는 곳: paywall_screen
+559	s	"이전에 산 평생 이용권을 이 기기에서 다시 엽니다"	쓰이는 곳: account_section
+560	s	"이탈리아어"	쓰이는 곳: ui_lang
+561	s	"인도네시아어"	쓰이는 곳: ui_lang
+562	s	"일"	회화 주제 이름 = 직장 일(work). 요일·날짜 아님 / 쓰이는 곳: usage_log,embed,ui_lang
+563	s	"일반 → 삼성 키보드 설정"	쓰이는 곳: mn_keyboard_guide
+564	s	"일반 → 키보드 → 키보드"	쓰이는 곳: mn_keyboard_guide
+565	s	"일본어"	쓰이는 곳: embed,ui_lang,cliff
+566	s	"일상 챗"	쓰이는 곳: episode_screen
+567	s	"일시정지"	쓰이는 곳: episode_play_pane
+568	s	"읽기 시작"	쓰이는 곳: dialogue_screen
+569	s	"입력 방향: 몽골어는 한국어처럼 왼쪽 → 오른쪽으로 칩니다."	쓰이는 곳: mn_keyboard_guide
+570	s	"입력 칸을 눌러 키보드 열기"	쓰이는 곳: mn_keyboard_guide
+571	s	"입력 칸을 눌러 키보드를 연 뒤 스페이스바 옆 🌐 를 길게 눌러 몽골어로 바꾸기"	쓰이는 곳: mn_keyboard_guide
+572	s	"입술을 둥글게 내밀고 혀는 높게."	쓰이는 곳: mn_letters
+573	s	"입술을 둥글게, 혀는 뒤로 조금 낮게."	쓰이는 곳: mn_letters
+574	s	"입술을 옆으로, 혀는 높고 앞으로."	쓰이는 곳: mn_letters
+575	s	"입술을 작게 둥글게 오므리고 혀는 가운데."	쓰이는 곳: mn_letters
+576	s	"입을 둥글게 하되 크게 벌린다. 혀는 뒤로."	쓰이는 곳: mn_letters
+577	s	"입을 조금 벌리고 혀는 앞으로."	쓰이는 곳: mn_letters
+578	s	"입을 크게 벌리고 혀는 낮게."	쓰이는 곳: mn_letters
+579	s	"있는 곳·때. 받침 뒤 연결 모음 + д(모음·н·л 뒤에는 д, г·р·с 뒤에는 т 만 붙기도 함)."	쓰이는 곳: mn_affixes
+580	s	"자기"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: mn_affixes,art_service,custom_script_service
+581	s	"자기의 ~"	쓰이는 곳: mn_affixes
+582	s	"자막"	쓰이는 곳: about_screen,episode_play_pane
+583	s	"자음"	쓰이는 곳: alphabet_screen,mn_affixes,mn_letters
+584	s	"자음 조음 위치 그림 보기"	쓰이는 곳: letter_sound_sheet
+585	s	"자주 나오는 단어"	쓰이는 곳: chunk_search_screen,chunk_index_service
+586	s	"자주 쓰는 문장"	쓰이는 곳: l0_course_screen,main_screen,entitlement
+587	s	"장거리 버스를 놓침"	쓰이는 곳: custom_script_service
+588	s	"재귀 소유"	쓰이는 곳: mn_affixes
+589	s	"재생"	쓰이는 곳: dialogue_screen,curriculum_screen,main_screen
+590	s	"저작권"	쓰이는 곳: profile_screen
+591	s	"저장"	쓰이는 곳: usage_log,embed,embed_env
+592	s	"전부 맞혔어요!"	쓰이는 곳: grammar_test_screen
+593	s	"전체"	고르개 = 전부(all) / 쓰이는 곳: embed,ui_lang,pane
+594	s	"전체 35"	쓰이는 곳: alphabet_screen
+595	s	"전체 결과 · {0} / {1}"	쓰이는 곳: speaking_practice_screen
+596	s	"전체 듣기"	쓰이는 곳: curriculum_screen
+597	s	"전체 회화 — 회화에서 학습 체크하면 그 회화만 모아 보여 줍니다"	쓰이는 곳: speaking_practice_screen
+598	s	"절벽 v2 · 단어 2026-11-03"	쓰이는 곳: about_screen
+599	s	"절벽 단어"	쓰이는 곳: about_screen,word_freq_screen,main_screen
+600	s	"절벽 단어 — L0→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 회화에 나오는 말 중 목록 밖 단어가 「회화」 구간으로 뒤에 붙습니다."	쓰이는 곳: about_screen
+601	s	"절벽구간 — 이 앱이 단어를 나누는 기준"	쓰이는 곳: profile_screen,about_screen
+602	s	"절벽구간 단어만"	쓰이는 곳: word_freq_screen
+603	s	"점수 {0}"	쓰이는 곳: keyboard_screen
+604	s	"접사"	쓰이는 곳: cliff,alphabet_screen,about_screen
+605	s	"접사 나누기는 자동 분석이라 틀릴 수 있어요."	쓰이는 곳: affix_sheet
+606	s	"접사 사전"	쓰이는 곳: affix_screens,mn_affixes
+607	s	"접사 카드"	쓰이는 곳: affix_screens,mn_affixes,affix_sheet
+608	s	"접사 카드로 연습"	쓰이는 곳: affix_screens,affix_sheet
+609	s	"접수됐어요. 몇 분 뒤 「내 맞춤 회화」에 들어와요"	쓰이는 곳: custom_script_screen
+610	s	"정답"	쓰이는 곳: sentence_flashcard_screen,word_flashcard_screen,grammar_test_screen
+611	s	"정답 독음 · {0}"	쓰이는 곳: grammar_test_screen
+612	s	"정보"	쓰이는 곳: theme,paywall_screen,profile_screen
+613	s	"정중한 명령"	쓰이는 곳: mn_affixes
+614	s	"조건"	쓰이는 곳: embed,verb_map_screen,mn_affixes
+615	s	"조격"	쓰이는 곳: mn_affixes
+616	s	"조금만 더"	쓰이는 곳: curriculum_screen
+617	s	"종합 패키지 1년 — 모든 언어"	쓰이는 곳: paywall_screen
+618	s	"종합 패키지 — Talkverse 모든 언어 앱"	쓰이는 곳: paywall_screen
+619	s	"종합 패키지 평생 — 모든 언어(서비스 운영 기간 동안)"	쓰이는 곳: paywall_screen
+620	s	"좋은"	쓰이는 곳: mn_letters
+621	s	"주어 자신의 것. 격어미 뒤에도 붙는다(гэртээ = 자기 집에)."	쓰이는 곳: mn_affixes
+622	s	"주제 단어"	쓰이는 곳: main_screen,word_lookup
+623	s	"주제·상황·레벨을 고르면 나만의 1편 · 첫 편 무료"	쓰이는 곳: custom_script_screen
+624	s	"주제·상황·레벨을 고르면 나만의 회화 1편을 만들어 드려요. 완성까지 몇 분 걸리고, 첫 1편은 무료예요."	쓰이는 곳: custom_script_screen
+625	s	"주제별 단어"	쓰이는 곳: topic_vocab_screen
+626	s	"주제별 표현"	쓰이는 곳: main_screen
+627	s	"준비 중"	쓰이는 곳: sense_course_screen,login_screen,grammar_lesson_screen
+628	s	"중국어 번체"	쓰이는 곳: ui_lang
+629	s	"중급"	쓰이는 곳: dialogue_service
+630	s	"중성 모음"	쓰이는 곳: alphabet_screen
+631	s	"지갑을 잃어버림"	쓰이는 곳: custom_script_service
+632	s	"지금 이 앱"	쓰이는 곳: update_screen
+633	s	"지금 코스 · {0}편"	쓰이는 곳: curriculum_screen
+634	s	"지금 코스를 그만두고 새로 고를까요?"	쓰이는 곳: curriculum_screen
+635	s	"지금·곧 하는 일. на/но/нэ/нө."	쓰이는 곳: mn_affixes
+636	s	"지금은 만들 수 없어요. 잠시 뒤 다시 시도해 주세요"	쓰이는 곳: custom_script_screen
+637	s	"지난 시험 {0}점"	쓰이는 곳: curriculum_screen
+638	s	"진한 칸 = 앱 문장에 나온 형태 · 흐린 칸 = 규칙으로 만든 형태(확인용)"	쓰이는 곳: verb_map_screen
+639	s	"진행"	아래 탭 이름 = 진행 상황(progress) / 쓰이는 곳: profile_screen,curriculum_screen,sync_screen
+640	s	"진행 · Явц"	쓰이는 곳: progress_screen
+641	s	"집"	쓰이는 곳: sentence_flashcard_screen,login_screen,curriculum_screen
+642	s	"집중"	하루 학습량 세 단계 가운데 가장 많은 것(intensive) / 쓰이는 곳: curriculum_screen,curriculum_service
+643	s	"짧은 「이」. 앞 모음에 붙어 이중모음을 만든다."	쓰이는 곳: mn_letters
+644	s	"쪽"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: pane,platform,dialogue_screen
+645	s	"차"	몽골어 цай 의 뜻 = 마시는 차(tea) / 쓰이는 곳: theme,dialogue_screen,sense_course_screen
+646	s	"차강사르 세배 예절 배우기"	쓰이는 곳: custom_script_service
+647	s	"참고"	참고 자료(reference) 표시 / 쓰이는 곳: sense_course_screen,main_screen,purchase
+648	s	"찾는 청크가 없습니다"	쓰이는 곳: chunk_search_screen
+649	s	"채팅"	쓰이는 곳: episode_screen,dialogue_service
+650	s	"책"	쓰이는 곳: dialogue_screen,mn_letters,dialogue_service | 몽골어 ном 의 뜻
+651	s	"처음 설치할 때 한 번 「출처를 알 수 없는 앱 설치」 허용이 필요합니다."	쓰이는 곳: update_screen
+652	s	"처음 한 번만 그림을 내려받습니다. 다음부터는 바로 열립니다."	쓰이는 곳: sync_screen
+653	s	"처음부터 다시"	쓰이는 곳: ui_lang_select_screen,speaking_practice_screen
+654	s	"처음이면 가장 낮은 레벨부터 권해요. 문법 레벨과는 따로예요."	쓰이는 곳: curriculum_screen
+655	s	"첫 1편은 무료예요. 다음 편부터는 이용권이 필요해요"	쓰이는 곳: custom_script_screen
+656	s	"첫 데이트 장소 정하기"	쓰이는 곳: custom_script_service
+657	s	"첫 룸메이트와 규칙 정하기"	쓰이는 곳: custom_script_service
+658	s	"청크 검색"	쓰이는 곳: chunk_search_screen,main_screen
+659	s	"초기화"	쓰이는 곳: main,embed,profile_screen
+660	s	"초기화 완료"	쓰이는 곳: profile_screen
+661	s	"초보"	회화 레벨 이름(beginner) / 쓰이는 곳: dialogue_screen,dialogue_service
+662	s	"초원 투어 기사와 일정 정하기"	쓰이는 곳: custom_script_service
+663	s	"최상급"	회화 레벨 이름(가장 높은 단계). 문법의 최상급 아님 / 쓰이는 곳: dialogue_service
+664	s	"최신 빌드"	쓰이는 곳: update_screen
+665	s	"최신 상태입니다"	쓰이는 곳: update_screen
+666	s	"추천"	추천(recommended) 표시 / 쓰이는 곳: curriculum_screen,curriculum_service,custom_script_service
+667	s	"추천으로 채우기"	쓰이는 곳: curriculum_screen,curriculum_service
+668	s	"취소"	쓰이는 곳: paywall_screen,profile_screen,purchase
+669	s	"친구"	쓰이는 곳: dialogue_service,custom_script_service
+670	s	"친구 생일 깜짝 파티 준비"	쓰이는 곳: custom_script_service
+671	s	"카자흐어"	쓰이는 곳: ui_lang,sense_course_screen
+672	s	"카카오"	쓰이는 곳: login_screen
+673	s	"카카오 로그인"	쓰이는 곳: login_screen
+674	s	"커피"	쓰이는 곳: mn_letters | 몽골어 кофе 의 뜻
+675	s	"컴퓨터"	쓰이는 곳: mn_letters | 몽골어 компьютер 의 뜻
+676	s	"코스 시험"	쓰이는 곳: curriculum_screen,curriculum_service
+677	s	"코스 시험 보기 ({0}% 이상 통과)"	쓰이는 곳: curriculum_screen
+678	s	"코스 통과!"	쓰이는 곳: curriculum_screen
+679	s	"크메르어"	쓰이는 곳: ui_lang
+680	s	"키릴 문자"	쓰이는 곳: alphabet_screen,main_screen,art_service
+681	s	"키릴 문자와 발음"	쓰이는 곳: alphabet_screen
+682	s	"키보드 바꾸기"	쓰이는 곳: mn_keyboard_guide
+683	s	"키보드 설정"	쓰이는 곳: keyboard_screen,mn_keyboard_guide
+684	s	"키보드 설정법"	쓰이는 곳: keyboard_screen
+685	s	"키보드 연습"	쓰이는 곳: main_screen,keyboard_screen
+686	s	"탈격"	쓰이는 곳: mn_affixes
+687	s	"태국어"	쓰이는 곳: ui_lang
+688	s	"탭하면 다시"	쓰이는 곳: affix_sheet
+689	s	"탭하면 뒤집기"	쓰이는 곳: sentence_flashcard_screen
+690	s	"탭하면 앞면"	쓰이는 곳: sentence_flashcard_screen
+691	s	"탭하면 정답"	쓰이는 곳: word_flashcard_screen
+692	s	"탭해서 변경"	쓰이는 곳: profile_screen
+693	s	"탭해서 확인"	쓰이는 곳: dialogue_card_screen
+694	s	"턴"	대화의 한 줄(turn) / 쓰이는 곳: dialogue_screen,sense_course_screen,l0_course_screen
+695	s	"테스트"	쓰이는 곳: sense_course_screen,grammar_test_screen,grammar_lesson_screen
+696	s	"토크버스 커리큘럼"	토크버스 = Talkverse(서비스 이름) / 쓰이는 곳: paywall_screen,curriculum_screen,main_screen
+697	s	"토크버스 커리큘럼 2단계 이상"	토크버스 = Talkverse(서비스 이름) / 쓰이는 곳: paywall_screen
+698	s	"통과"	편을 통과함(passed) 표시 / 쓰이는 곳: sense_course_screen,speaking_practice_screen,curriculum_screen
+699	s	"틀렸어요"	쓰이는 곳: dialogue_card_screen
+700	s	"틀린 문제를 다시 확인해 보세요"	쓰이는 곳: grammar_test_screen
+701	s	"틀린 카드를 다시 봅니다"	쓰이는 곳: dialogue_card_screen
+702	s	"패턴 {0} · 예문 {1}"	쓰이는 곳: grammar_lesson_screen
+703	s	"패턴 · {0}"	쓰이는 곳: grammar_test_screen
+704	s	"편 {0} 완주 · 그림 카드 {1}장 맞음"	쓰이는 곳: achievement_desk
+705	s	"편의점 알바 첫날"	쓰이는 곳: custom_script_service
+706	s	"평생 이용권(서비스 운영 기간 동안)"	쓰이는 곳: paywall_screen
+707	s	"포르투갈어"	쓰이는 곳: ui_lang
+708	s	"표시 — 탭하면 숨김"	쓰이는 곳: profile_screen
+709	s	"표현"	쓰이는 곳: topic_vocab_screen,dialogue_card_screen,main_screen
+710	s	"프랑스어"	쓰이는 곳: ui_lang
+711	s	"프로필"	쓰이는 곳: embed,ui_lang,paywall_screen
+712	s	"필리핀어"	쓰이는 곳: ui_lang
+713	s	"하고 싶다. 동사 어간 + маар/моор/мээр/мөөр(조격 -аар 와 모양이 비슷하니 주의)."	쓰이는 곳: mn_affixes
+714	s	"하루 목표"	쓰이는 곳: curriculum_screen,curriculum_service
+715	s	"학습"	쓰이는 곳: usage_log,embed,ui_lang
+716	s	"학습 기록 초기화"	쓰이는 곳: profile_screen,achievement_service
+717	s	"학습자"	쓰이는 곳: embed,profile_screen,main_screen
+718	s	"학습자 프로필"	쓰이는 곳: profile_screen,learner_prefs
+719	s	"학습한 회화 — 탭하면 바로 시작합니다"	쓰이는 곳: speaking_practice_screen
+720	s	"학업"	쓰이는 곳: dialogue_service
+721	s	"한"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: usage_log,main,embed
+722	s	"한 동작 뒤 다음 동작. аад/оод/ээд/өөд."	쓰이는 곳: mn_affixes
+723	s	"한 번 결제 · 자동 갱신 없음"	쓰이는 곳: paywall_screen
+724	s	"한 장면을 마쳤어요"	쓰이는 곳: achievement_desk
+725	s	"한 주 더 복습하면 80%가 돼요."	쓰이는 곳: l0_course_screen
+726	s	"한→외"	쓰이는 곳: sentence_flashcard_screen
+727	s	"한국 학습자, 오늘도 시작해요"	쓰이는 곳: main_screen
+728	s	"한국어"	쓰이는 곳: ui_lang,tr_text,l10n
+729	s	"한국어 ㄹ보다 세게 혀를 여러 번 떤다. 단어 끝은 「르」."	쓰이는 곳: mn_letters
+730	s	"한국어 ㅂ처럼 힘 빼고 약하게. 영어 b처럼 목을 울리지 않을 때가 많다."	쓰이는 곳: mn_letters
+731	s	"한국어 ㅈ과 거의 같다(러시아어 ж 소리가 아니다)."	쓰이는 곳: mn_letters
+732	s	"한국어 번역 토글"	쓰이는 곳: episode_screen
+733	s	"한국어로는 {0}"	쓰이는 곳: affix_sheet
+734	s	"한국어에 없는 소리. ㄹ을 낸 채 「ㅎ」 같은 바람을 섞는다고 생각하면 가깝다."	쓰이는 곳: mn_letters
+735	s	"한국어에 없는 소리. 외래어에만 쓴다."	쓰이는 곳: mn_letters
+736	s	"한국어와 다른 곳만 잠깐"	쓰이는 곳: sense_course_screen
+737	s	"한글 독음"	쓰이는 곳: ui_lang,chunk_search_screen,profile_screen
+738	s	"한글 보고 몽골어로"	쓰이는 곳: main_screen
+739	s	"한글독음 숨기기"	쓰이는 곳: ko_reading
+740	s	"한글독음 표시"	쓰이는 곳: ko_reading
+741	s	"할"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: embed,ui_lang,paywall_screen
+742	s	"함께"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: cliff,login_screen,verb_map_screen
+743	s	"함께·가지고 있는. 남성 тай, 원순 той, 여성 тэй."	쓰이는 곳: mn_affixes
+744	s	"해"	몽골어 нар 의 뜻 = 태양(sun) / 쓰이는 곳: usage_log,embed,platform
+745	s	"해·년"	쓰이는 곳: mn_letters
+746	s	"해요"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: l0_course_screen,curriculum_screen,main_screen
+747	s	"핵심 동사"	쓰이는 곳: progress_screen,verb_screen
+748	s	"핵심 표현 {0}/{1} 기억"	쓰이는 곳: achievement_desk
+749	s	"했"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: paywall_screen,l0_course_screen,login_screen
+750	s	"혀 뒤를 붙였다가 숨을 세게 내며 뗀다."	쓰이는 곳: mn_letters
+751	s	"혀 뒤를 입천장 뒤에 가까이 대고 바람을 긁어 낸다."	쓰이는 곳: mn_letters
+752	s	"혀 뒤를 입천장 뒤에 붙였다 뗀다. 남성 모음 단어에선 더 목 안쪽."	쓰이는 곳: mn_letters
+753	s	"혀 앞을 입천장 앞에 붙였다 뗀다. 숨은 약하게."	쓰이는 곳: mn_letters
+754	s	"혀끝을 떨어 굴린다."	쓰이는 곳: mn_letters
+755	s	"혀끝을 윗잇몸 가까이, 바람을 내보낸다."	쓰이는 곳: mn_letters
+756	s	"혀끝을 윗잇몸에 대고 「ㅈ」을 앞쪽에서 낸다."	쓰이는 곳: mn_letters
+757	s	"혀끝을 윗잇몸에 붙였다 뗀다. 숨은 약하게."	쓰이는 곳: mn_letters
+758	s	"혀끝을 윗잇몸에 붙였다가 숨을 세게 내며 뗀다."	쓰이는 곳: mn_letters
+759	s	"혀끝을 윗잇몸에 붙인 채 혀 양옆으로 바람을 비벼 낸다."	쓰이는 곳: mn_letters
+760	s	"혀끝을 윗잇몸에. 단어 끝에서는 혀 뒤로(ㅇ받침)."	쓰이는 곳: mn_letters
+761	s	"혀를 입천장 앞쪽으로 올리고 입술을 조금 내민다."	쓰이는 곳: mn_letters
+762	s	"현재·미래"	쓰이는 곳: mn_affixes
+763	s	"형태 {0}"	쓰이는 곳: verb_map_screen
+764	s	"홈"	쓰이는 곳: embed,platform,dialogue_screen
+765	s	"화면 언어"	쓰이는 곳: embed,ui_lang,tr_text
+766	s	"확인"	알림창 닫는 단추 = OK / 쓰이는 곳: embed,grammar_test_screen,speaking_practice_screen
+767	s	"확인 문제"	쓰이는 곳: curriculum_screen,curriculum_service
+768	s	"확인 중"	쓰이는 곳: update_service,account_section
+769	s	"확인 중…"	쓰이는 곳: account_section
+770	s	"확인하는 중…"	쓰이는 곳: update_screen
+771	s	"환불 규정"	쓰이는 곳: usage_log,embed,usage
+772	s	"환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다."	쓰이는 곳: usage
+773	s	"회식에서 자기소개"	쓰이는 곳: custom_script_service
+774	s	"회의에 지각해서 사과"	쓰이는 곳: custom_script_service
+775	s	"회화"	쓰이는 곳: embed,cliff,paywall_screen
+776	s	"회화 {0}-{1}"	쓰이는 곳: word_freq_screen
+777	s	"회화 · {0}"	쓰이는 곳: chunk_index_service
+778	s	"회화 · Яриа"	쓰이는 곳: conversation_screen
+779	s	"회화 — 몽골어 회화는 L3 까지 만듭니다."	쓰이는 곳: about_screen
+780	s	"회화 단어 포함 (+{0})"	쓰이는 곳: word_freq_screen
+781	s	"회화 레벨을 골라요"	쓰이는 곳: curriculum_screen
+782	s	"회화 속 「나」 이름"	쓰이는 곳: learner_setup_dialog
+783	s	"회화 장면"	쓰이는 곳: art_service,episode_play_pane
+784	s	"회화 진행·동사 기록·성과를 모두 지웁니다. 메모는 유지돼요."	쓰이는 곳: profile_screen
+785	s	"회화 턴"	쓰이는 곳: progress_screen,dialogue_audio,chunk_index_service
+786	s	"회화·동사·성과 기록 삭제"	쓰이는 곳: profile_screen
+787	s	"회화에서 불릴 이름"	쓰이는 곳: learner_section
+788	s	"힌디어"	쓰이는 곳: ui_lang,speak_match
+789	s	"힌트"	쓰이는 곳: sentence_flashcard_screen,speaking_practice_screen,affix_screens
+790	s	"힌트 끄기"	쓰이는 곳: sentence_flashcard_screen
+791	s	"힌트 켜기"	쓰이는 곳: sentence_flashcard_screen
+792	s	"힘 뺀 ㄷ. 단어 끝에서는 「드」처럼 들린다."	쓰이는 곳: mn_letters
+793	s	"힘들어도 독음을 보지 않고 익혀보세요"	쓰이는 곳: ko_reading
+794	s	"🇰🇷 한국어와 비교"	쓰이는 곳: letter_sound_sheet
+795	s	"🌱 첫 복습을 해냈어요. 시작이 제일 어려운 거예요!"	쓰이는 곳: l0_course_screen
+796	s	"🎉 달성률 {0}% 달성! 목표였던 80%를 넘었어요!"	쓰이는 곳: l0_course_screen
+797	s	"🎉 달성률 {0}% 달성! 절반을 넘었어요. 입에 붙기 시작했어요."	쓰이는 곳: l0_course_screen
+798	s	"🎉 정답!"	쓰이는 곳: keyboard_screen
+799	s	"🏆 달성률 100%! 전부 말했어요. 정말 대단해요!"	쓰이는 곳: l0_course_screen
+800	s	"👄 소리 나는 곳 · 입 모양"	쓰이는 곳: letter_sound_sheet
+801	s	"👍 3일 안에 돌아왔어요. 잊기 전에 딱 맞춰 왔어요!"	쓰이는 곳: l0_course_screen
+802	s	"👏 달성률 10% 달성! 첫 고지를 넘었어요. 이대로만 하면 돼요."	쓰이는 곳: l0_course_screen
+803	s	"👏 달성률 {0}% 달성! 지난번보다 더 많이 말했어요."	쓰이는 곳: l0_course_screen
+804	s	"💪 오늘 또 했어요! 한 번 더 한 만큼 입에 더 붙어요."	쓰이는 곳: l0_course_screen
+805	s	"🔊 예시 단어 — 누르면 듣기"	쓰이는 곳: letter_sound_sheet
+806	s	"🔥 {0}일 연속"	쓰이는 곳: curriculum_screen
+807	s	"🔥 {0}일째 매일 하고 있어요. 최고예요!"	쓰이는 곳: l0_course_screen
+808	s	"😊 일주일 안에 돌아왔어요. 다시 온 게 제일 잘한 거예요!"	쓰이는 곳: l0_course_screen
+809	s	"🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요."	쓰이는 곳: l0_course_screen
+810	t	"Achievement: load 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+811	t	"ArtService: manifest 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+812	t	"ArtService: manifest 파싱 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+813	t	"ArtService: scene manifest 실패 {0} {1}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+814	t	"ContentSync: 매니페스트 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+815	t	"ContentSync: 받기 실패 {0} {1}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+816	t	"ContentSync: 색인 읽기 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+817	t	"ContentSync: 장면 매니페스트 해석 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+818	t	"CurriculumStages: 서버 받기 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+819	t	"CustomScript: {0} {1} 실패 {2}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+820	t	"CustomScript: 보관 목록 파싱 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+821	t	"CustomScript: 편 파싱 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+822	t	"DialogueAudio: 목록 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+823	t	"DialogueAudio: 재생 실패 {0} {1} {2}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+824	t	"ScriptSync: 받기 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+825	t	"ScriptSync: 상태 읽기 실패 {0}"	★빈 값("") — 번역하지 않음 / 쓰이는 곳: 
+826	t	"{0}단계"	쓰이는 곳: l10n,speaking_practice_screen

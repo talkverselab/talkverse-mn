@@ -4,7 +4,7 @@
 import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2] / 'data/i18n'
-HAN = re.compile('[가-힣]'); PH = re.compile(r'\{\d+\}')
+HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]'); PH = re.compile(r'\{\d+\}')
 code = sys.argv[1]; ctx = json.loads((R / 'review/ctx.json').read_text(encoding='utf-8'))
 fix = json.loads((R / f'review/{code}.fix.json').read_text(encoding='utf-8'))
 d = json.loads((R / f'tr/{code}.json').read_text(encoding='utf-8')); bad = []; n = 0

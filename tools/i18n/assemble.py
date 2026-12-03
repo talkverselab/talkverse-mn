@@ -8,16 +8,21 @@ work/src.json = [[종류, 한국어], …] 과 같은 길이·같은 순서의 �
 import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2] / 'data/i18n'
-HAN = re.compile('[가-힣]'); PH = re.compile(r'\{\d+\}')
+HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]'); PH = re.compile(r'\{\d+\}')
 code = sys.argv[1]
 src = json.loads((R / 'work/src.json').read_text(encoding='utf-8'))
 tr = json.loads((R / f'work/{code}.json').read_text(encoding='utf-8'))
 bad = []
+notes = [l.split('\t') for l in (R / 'work/src_notes.tsv').read_text(encoding='utf-8').split('\n') if l]
+STAR = {int(f[0]) for f in notes if '★' in f[3]}
 if not isinstance(tr, list) or len(tr) != len(src): sys.exit(f'길이가 다름: 원본 {len(src)} · 번역 {len(tr) if isinstance(tr, list) else "목록 아님"}')
 out = {'s': {}, 't': {}}; empty = 0
 for i, ((kind, ko), v) in enumerate(zip(src, tr)):
     if not isinstance(v, str): bad.append((i, '문자열 아님')); continue
-    if not v: empty += 1
+    if not v:
+        empty += 1
+        if i not in STAR: bad.append((i, '빈 값 — 옮겨야 하는 줄: ' + ko[:30]))
+    elif i in STAR: bad.append((i, '★ 줄은 빈 값이어야 함: ' + ko[:30]))
     elif HAN.search(v): bad.append((i, '한글 남음: ' + v[:40]))
     elif sorted(PH.findall(ko)) != sorted(PH.findall(v)): bad.append((i, '자리표 다름: ' + ko[:30] + ' → ' + v[:40]))
     elif ko.count('\n') != v.count('\n'): bad.append((i, '줄바꿈 수 다름'))
