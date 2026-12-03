@@ -199,3 +199,12 @@
 - 돌던 것 없음: 번역 에이전트는 한도로 이미 끊겼고, 음성·서버 원고 올리기는 끝난 뒤였다. Zealot 올리기 대기만 멈췄다(올리기 전).
 - **안 한 것**: ① 커밋 4dc5fbc(새 L2 20편 · 요일/성별 번역 · 영어 대체)의 CI 빌드를 Zealot 과 PC 백업에 올리기 — Zealot 에는 빌드 42 가 마지막. `gh release download latest …` → 서명 확인 → `~/bin/zealot-upload` → PC scp 순서 그대로. ② 진행률 페이지 고치기 — `tools/freq/cliff_artifact_mn.py` 의 STATE 를 회화 190편 1,892줄 · 화면 224(무료 94) · 문구 827 · 녹음 2,092줄 · 대기 0 · Fable 로 다시 옮긴 언어 2 로 바꾸고 다시 게시. ③ 메뉴 다시 옮기기 18개 언어(위 항목).
 - 다음 지시가 올 때까지 새 작업·에이전트·빌드·올리기를 시작하지 않는다. uk 에 보고도 보내지 않는다.
+
+## 12-03 밤 마무리 — 회화 50편 다 씀 · 빌드 47
+- **새 회화 50편(L1 20 · L2 30) 모두 앱·서버에 반영**(커밋 9568ee3, 서버 원고 rev 19, 화면 목록 234 = 무료 94). `~/talkverse/CONV_DONE.tsv`·`BUILD_DONE.tsv` 에 적음.
+- **빌드 47** → Zealot https://apps.talkverse.uk/xBHY8/959 , PC 백업 mn-latest.apk · mn-build47.apk. 폰에서 눌러 보는 확인은 안 함.
+- L2 1~10편: 검수 모델이 쓴 원고를 Claude 가 읽고 26줄 고침(`tools/newtalk_final_l2a_mn.py` 의 FIX) — **검수 모델 검수는 안 거침**. 음성 없음(기기 음성) → 대기 240개 `~/talkverse/train/moss_pending/mn.tsv`(nomoss). 구름 음성도 새로 만들지 않는다(사용자 「작업 전에는 TTS 이용」).
+- L3 는 편 수가 정해지지 않아 쓰지 않음(옛 회화 150편이 그 자리).
+- 진행률 페이지: `tools/freq/cliff_artifact_mn.py` 의 TOP_CONV · TOP_BUILD · STATE · TODO 를 손으로 고치고 다시 게시(주소 그대로). 사용자 알림(PushNotification)은 보내지 않는다 — 진행률과 두 tsv 로 대신.
+- **공개 저장소에 올라갔던 것**: `data/train/paraphrase/`(5e53f95~)와 앱 자료의 written_by 칸(07078ad~4dc5fbc). 지금 판에서는 내렸지만 커밋 기록에 남아 있음 — 기록을 지울지는 사용자 결정. written_by 는 이제 `~/talkverse/train/written_by/mn.tsv` 에만 있다(편 파일에 넣지 않는다). 학습셋은 로컬 `data/train/`(gitignore)과 M6 공용 폴더.
+- 멈춘 채 둔 것: 메뉴 다시 옮기기 18개 언어(Fable 한도 12-08 09:00), 뜻풀이 번역, 음성. 다음 지시를 기다림.
