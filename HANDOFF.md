@@ -4,6 +4,16 @@
 
 
 
+## 운영 사실 (2026-12-03 `app/CLAUDE.md` 를 지우며 옮김 — 사용자 mn 창 「지워」. 기준은 VI_STANDARD·NOTICES·이 파일)
+- **Zealot 앱 이름: 「몽골어유니버스」**(바꾸면 Zealot 에 다른 앱이 새로 생긴다). 설치 페이지 https://apps.talkverse.uk/xBHY8 .
+- **번들 ID**: Android `kr.mlab.mn` · iOS `com.talkverse.mongolianUniverse`. 저장소 `talkverselab/talkverse-mn`(공개 — 앱이 토큰 없이 APK 를 받는다).
+- **서명 키 — 새로 만들지 않는다**(키가 바뀌면 폰에서 앱을 지워야 하고 학습 기록이 사라진다). 인증서 SHA-1 `9cc4bc932638be43a3982df20b71c4750288476b`. M6 의 `app/android/app/signing-key.jks` · `app/android/key.properties`(커밋하지 않음). Doppler `keys/prd` 이름은 `SIGNKEY_TALKVERSE_TR_ANDROID_APP_SIGNING_KEY_JKS` · `SIGNKEY_TALKVERSE_VI_ANDROID_KEY_PROPERTIES`(여러 언어 앱이 같은 키, 대응표 `SIGNKEY_INDEX`). CI 는 저장소 시크릿 `ANDROID_DEBUG_KEYSTORE_BASE64` 로 같은 키를 복원한다 — `release.yml` 의 키 복원 단계를 지우거나 release 서명을 debug 로 되돌리지 않는다. **M6 의 `~/.android/debug.keystore` 는 다른 키**라 서명에 쓰지 않는다.
+- **빌드·배포**: `master` 푸시 → GitHub Actions 「Release APK」(`.github/workflows/release.yml`, 빌드 번호 = 실행 번호, `**.md`·`ios/**`·`docs/**`·`tools/**` 만 바뀐 푸시와 `[skip ci]` 는 건너뜀 — 그럴 때는 `gh workflow run release.yml --ref master`) → `gh release download latest -R talkverselab/talkverse-mn -p app-latest.apk -p latest.json` → `apksigner verify --print-certs app-latest.apk` 로 위 SHA-1 확인 → `~/bin/zealot-upload app-latest.apk "몽골어유니버스" -c "<변경 한 줄>"` → `scp` 로 `pc:D:/OneDrive/app project/mn_app/` 백업 → 맥의 APK 삭제. 맥에서 직접 빌드하면 `--build-number` 를 CI 실행 번호보다 크게 준다.
+- **서버 원고 올리기**: 편 JSON 고침 → `python3 tools/check_dialogues.py --fix-rd <파일>` → 음성 `doppler run -p keys -c prd --no-check-version -- python3 tools/tts/azure_pack.py <편 id…> --upload` → `python3 tools/script_publish.py --publish`(`app/assets/data/script_rev.json` 의 rev 가 오른다) → `python3 tools/usage_catalog.py`.
+- **폰에 케이블로 설치할 때**는 기본 프로필만: `adb install --user 0 -r <apk>`(프로필을 안 주면 듀얼 메신저 프로필에도 깔려 아이콘이 둘이 된다).
+- 코드에서 지킬 것: 화면 문구는 `tr('한국어')`/`trf()` 로 감싸고 `app/lib/core/l10n_dict.dart` 세 사전에 한 줄씩 · 플랫폼 판단은 `app/lib/core/platform.dart` 의 `isIOS`/`isAndroid` 만 · 화면 아래 고정 버튼은 `bottomInset(context)` 를 더함 · `ios/Runner/Info.plist` 의 마이크·음성 인식 문구는 지우지 않음.
+- 공개 저장소: 말뭉치·자막 제공처, 책 이름·쪽수, 작품 제목을 코드·자산·문서·파일명·화면 어디에도 남기지 않고, 저작권 있는 원문을 넣지 않는다.
+
 ## 2026-12-03 — 회화 프롬프트를 따라 말하기(섀도잉) 기준으로 새로 씀
 - 사용자 지시(전자책 세션이 전달): 옛 회화 프롬프트는 지우고, 섀도잉 교재의 구성·방식을 기준으로 처음부터 새로 쓴다. 교재 본문은 저장소·앱에 싣지 않는다(소장 전자책, 판독본은 PC 에만).
 - **새 규칙 = `tools/prompts/write_shadow_mn.md` 하나**(L1·L2·L3 공용, 구간별 길이 표). 지운 것: `dialogue_mn.md`·`write_grok_l1_mn.md`·`write_l2_mn.md`. 아래 옛 항목에 이 세 이름이 나오면 지금은 없는 파일이다. 검수 쪽(`review_gemini_mn.md`·`fix_grok_mn.md`·`rewrite_grok_mn.md`)은 그대로.
