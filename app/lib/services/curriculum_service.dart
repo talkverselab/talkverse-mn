@@ -1,3 +1,4 @@
+import '../data/entitlement.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -464,12 +465,23 @@ class CurriculumService {
     changed.value++;
   }
 
-  /// 단계(또는 옛 회화 레벨 R*)의 편. 오답 보기 풀로 회화 레벨(d.region)을 넘겨도 된다.
+  /// 단계(또는 옛 회화 레벨 R*)의 편 가운데 **지금 열 수 있는 편**. 오답 보기 풀로 회화 레벨(d.region)을 넘겨도 된다.
+  /// 이용권이 없으면 잠긴 편은 건너뛴다 — 코스 고르기·추천·연습·시험·단계 완료가 모두 열 수 있는 편만으로 센다(uk 12-03). 이용권을 사면 전편이 들어온다.
   List<Dialogue> levelList([String? level]) {
     final l = level ?? state.level;
     final n = int.tryParse(l ?? '');
-    if (n != null && CurriculumStages.instance.stages != null) return CurriculumStages.instance.dialogues(n);
-    return DialogueService.instance.list(region: l);
+    final all = n != null && CurriculumStages.instance.stages != null ? CurriculumStages.instance.dialogues(n) : DialogueService.instance.list(region: l);
+    return [for (final d in all) if (!Entitlement.dialogueLocked(d)) d];
+  }
+
+  /// 코스에 든 편 가운데 지금 열 수 있는 편(옛 코스에 잠긴 편이 남아 있어도 뺀다).
+  List<Dialogue> courseOpen(Course c) =>
+      [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().where((d) => !Entitlement.dialogueLocked(d)).toList();
+
+  /// 시험 열림 — 코스의 열 수 있는 편을 모두 연습했을 때.
+  bool examReady(Course c) {
+    final open = courseOpen(c);
+    return open.isNotEmpty && open.every((d) => c.practiced.contains(d.id));
   }
 
   /// 화면 이름 — 단계면 JSON 제목(「1단계」), 회화 레벨이면 급 이름.

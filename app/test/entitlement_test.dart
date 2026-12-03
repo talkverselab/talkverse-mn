@@ -34,11 +34,18 @@ void main() {
     expect(free('R3'), 5);
     // 잠금은 편을 여는 화면에서: 무료 표시가 없는 편은 1단계에 들어 있어도 잠긴다. 이용권이 있으면 열린다.
     final paid = DialogueService.instance.list(region: 'R1').firstWhere((d) => !d.free);
-    expect(svc.levelList('1').any((d) => !d.free), isTrue);
+    // 정규과정은 열 수 있는 편만 센다 — 이용권이 없으면 잠긴 편이 단계 목록에서 빠지고, 사면 전편이 들어온다
+    final open1 = svc.levelList('1').length;
+    expect(svc.levelList('1').every((d) => d.free), isTrue);
+    final c = Course('t', [paid.id, svc.levelList('1').first.id], practiced: [svc.levelList('1').first.id]);
+    expect(svc.courseOpen(c).length, 1);
+    expect(svc.examReady(c), isTrue);
     expect(Entitlement.dialogueLocked(paid), isTrue);
     expect(Entitlement.dialogueLocked(DialogueService.instance.list(region: 'R1').firstWhere((d) => d.free)), isFalse);
     Purchase.owned.value = {'lang_mn_life': 0};
     expect(Entitlement.dialogueLocked(paid), isFalse);
+    expect(svc.levelList('1').length, greaterThan(open1));
+    expect(svc.examReady(c), isFalse);
     Purchase.owned.value = const {};
   });
 

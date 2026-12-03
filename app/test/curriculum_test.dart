@@ -161,7 +161,7 @@ void main() {
     final raw = json.decode(File('assets/data/curriculum_mn.json').readAsStringSync()) as Map<String, dynamic>;
     CurriculumStages.instance.setForTest(raw);
     expect(curriculumLevels, ['1', '2', '3']);
-    expect(CurriculumService.instance.levelList('1').length, 90);
+    expect(CurriculumService.instance.levelList('1').length, 45); // 1단계 90편 가운데 이용권 없이 열 수 있는 편(무료 표시)만 센다
     expect(CurriculumService.instance.levelTitle('2'), '2단계');
     expect(CurriculumService.instance.nextLevel('3'), isNull);
     // 서버 판: 4단계는 앱에 없는 편만 → 숨김, 1단계에 없는 id 섞임 → 건너뜀
@@ -175,7 +175,7 @@ void main() {
       ],
     });
     expect(curriculumLevels, ['1', '2']);
-    expect(CurriculumService.instance.levelList('1').length, 90);
+    expect(CurriculumService.instance.levelList('1').length, 45);
     expect(levelFromOld('R0'), '1');
     expect(levelFromOld('R1'), '1');
     expect(levelFromOld('R3'), '3');
