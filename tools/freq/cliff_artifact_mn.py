@@ -98,10 +98,15 @@ summary:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
 svg{width:100%;height:auto;display:block}.g{stroke:var(--line);stroke-width:1}.cut{stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3}.ax{fill:var(--mut);font-size:11px;font-family:var(--kr)}.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:8px 0 0}.fig{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}.tiles li.x{opacity:.55;border-style:dashed}.tiles li.x .vi{text-decoration:line-through;text-decoration-thickness:1px}</style>
 <style>.mt{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}.mt span{display:block;height:100%}.mv{font-size:12px;color:var(--mut)}td.m{white-space:nowrap;text-align:left}
 .sub{display:block;font-size:11px;color:var(--mut);font-weight:400}td.tx{text-align:left;white-space:normal;min-width:120px}td .sub{display:block;font-size:11px;color:var(--mut)}table.s td,table.s th{text-align:left;white-space:normal}table.s td:first-child{white-space:nowrap;color:var(--mut)}</style>"""
-LVS = ['L0', 'L1', 'L2', 'L3']; col = {'L0A': 'c0', 'L0B': 'c1', 'L0': 'c0', 'L1': 'c2', 'L2': 'c3', 'L3': 'c5', '밖': 'c4'}
+LVS = ['L0', 'L1', 'L2', 'L3']; col = {'L0': 'c0', 'L1': 'c2', 'L2': 'c3', 'L3': 'c5', '밖': 'c4'}
 dot = lambda k: f'<span class="dot {col[k]}"></span>'
 meter = lambda a, b, c: f'<div class="mt"><span class="{c}" style="width:{min(a / b * 100 if b else 0, 100):.0f}%"></span></div><span class="mv">{a:,}/{b:,} · {(a / b * 100 if b else 0):.0f}%</span>'
-Lv = A['levels']; F = data['forecast']; Z = data['l0']; nS = len(Z['sentences']); nOld = F['oldEps']
+Lv = A['levels']
+# L0A·L0B 를 L0 하나로(사용자 12-03, uk 공지) — 분석 파일은 두 줄 그대로 두고 여기서 합쳐 보여 준다
+_a, _b = Lv[0], Lv[1]
+Lv = [{**_b, 'level': 'L0', 'from': _a['from'], 'words': _a['words'] + _b['words'], 'share': _a['share'] + _b['share'],
+       'per100': (_a['share'] + _b['share']) / (_a['words'] + _b['words']) * 100, 'list': _a['list'] + _b['list']}] + Lv[2:]
+F = data['forecast']; Z = data['l0']; nS = len(Z['sentences']); nOld = F['oldEps']
 PL = F['plans'][0]; GOALN = {'L1': PL['n1'], 'L2': PL['n2']}
 band = {'L0': set(order[:E[1]]), 'L1': B[0], 'L2': B[1], 'L3': B[2]}
 upto = {'L0': l0set, 'L1': l0set, 'L2': l0set, 'L3': l0set | allold}   # 지금: 새 L1·L2 회화 0편, 옛 회화는 L3
@@ -126,11 +131,10 @@ bars = ('<div class="bars" style="margin-top:6px"><span class="lab">낱말 수</
 crow = ''.join(f'<tr><th>{dot(l["level"])}{l["level"]}</th><td>{l["from"]:,}~{l["to"]:,}위</td><td>{l["words"]:,}</td><td>{l["share"]:.1f}%p</td><td>{l["cum"]:.1f}%</td><td>{l["per100"]:.1f}</td><td class="grp">{l["talkKnown"]:.1f}%</td></tr>' for l in Lv)
 fr = lambda l: f'{l["list"][0][4]:,}~{l["list"][-1][4]:,}번'
 FEAT = [  # 구간별 특징 — 숫자는 빈도표에서, 설명은 낱말을 보고 적은 것
-    ('L0A', '말의 뼈대', f'격접사·어미와 대명사, 「있다·되다·말하다」. {Lv[0]["words"]}개 중 {data["affTop"] - 2}개가 접사·어미입니다. 낱말 하나가 {fr(Lv[0])} 나옵니다.', '-ын · -д · -ыг · -на · -сан · би · чи · байх · юу · тийм'),
-    ('L0B', '뼈대 마무리', '방금 한 일·출발점을 말하는 접사, 「알다·말하다·하다」와 대답. 여기까지가 「자주 쓰는 문장」으로 배우는 범위입니다.', '-лаа · -аас · мэдэх · хэлэх · хийх · үгүй · за · тэгвэл'),
-    ('L1', '기본 동사와 묻는 말', f'오다·먹다·기다리다 같은 기본 동사, 누구·어디 같은 묻는 말, 가족·때·몸을 말하는 낱말. {fr(Lv[2])}.', 'ирэх · идэх · хүлээх · хэн · хаана · ах · шөнө · том · хэрэгтэй'),
-    ('L2', '생활 낱말', f'옷·음식·배움·감정처럼 생활을 말하는 낱말과, 뜻이 더 좁은 동사. {fr(Lv[3])}.', 'сурах · эхлэх · цамц · талх · өчигдөр · зүүд · санаа · ашиглах'),
-    ('L3', '장면 낱말', f'장면마다 다른 물건·직업·성질 이름. {fr(Lv[4])}뿐이라 한 편에 한두 번만 나오고, 순위가 우연에 가깝습니다.', 'осол · тахиа · дэвтэр · амралт · хулгайч · уул · соёл · зөвлөгөө'),
+    ('L0', '말의 뼈대', f'격접사·어미와 대명사, 「있다·되다·말하다·알다·하다」와 대답. {Lv[0]["words"]}개 중 {data["affTop"]}개쯤이 접사·어미입니다. 「자주 쓰는 문장」으로 배우는 범위이고, 낱말 하나가 {fr(Lv[0])} 나옵니다.', '-ын · -д · -ыг · -на · -сан · -лаа · би · чи · байх · мэдэх · хэлэх · үгүй · за'),
+    ('L1', '기본 동사와 묻는 말', f'오다·먹다·기다리다 같은 기본 동사, 누구·어디 같은 묻는 말, 가족·때·몸을 말하는 낱말. {fr(Lv[1])}.', 'ирэх · идэх · хүлээх · хэн · хаана · ах · шөнө · том · хэрэгтэй'),
+    ('L2', '생활 낱말', f'옷·음식·배움·감정처럼 생활을 말하는 낱말과, 뜻이 더 좁은 동사. {fr(Lv[2])}.', 'сурах · эхлэх · цамц · талх · өчигдөр · зүүд · санаа · ашиглах'),
+    ('L3', '장면 낱말', f'장면마다 다른 물건·직업·성질 이름. {fr(Lv[3])}뿐이라 한 편에 한두 번만 나오고, 순위가 우연에 가깝습니다.', 'осол · тахиа · дэвтэр · амралт · хулгайч · уул · соёл · зөвлөгөө'),
 ]
 feat = ('<h2 style="margin-top:22px">구간별 특징</h2><div class="tw"><table><thead><tr><th>구간</th><th style="text-align:left">성격</th><th style="text-align:left">어떤 낱말인가</th><th style="text-align:left">보기</th></tr></thead><tbody>'
         + ''.join(f'<tr><th>{dot(n)}{n}</th><td class="tx"><b>{t}</b></td><td class="tx">{d}</td><td class="tx" lang="mn">{x}</td></tr>' for n, t, d, x in FEAT) + '</tbody></table></div>')
@@ -174,21 +178,31 @@ mix = Z['mix']; mt = sum(mix.values())
 now = datetime.datetime.now().strftime('%Y년 %-m월 %-d일 %H:%M')
 # 새 회화 쓰기·리뷰 진행률 — 손으로 고친다(바뀔 때마다 이 표와 날짜를 고치고 다시 게시). 리뷰 페이지 = tools/newtalk_review_page_mn.py
 REVIEW_URL = 'https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw'
-PROG_AT = '2026-12-02 15:50'
+PROG_AT = '2026-12-03 17:00'
 PROG = [  # 레벨, 묶음, 쓴 편/예정, 쓴 곳, 검수, 사용자 리뷰(끝난 편, 대상 편 — 대상 0 이면 리뷰 없음), 리뷰 메모, 앱
     ('L0', '자주 쓰는 문장 200', '200 / 200문장', 'Claude', 'Gemini — 틀린 곳 0', (0, 0), '리뷰 대상 아님', '200문장 들어감 · 음성 400개'),
     ('L1', '채팅 20편 · 8줄', '20 / 20편', 'Grok', 'Gemini 지적 → Claude 82줄 고침', (20, 20), '65줄 반영 — 3편 통째, 19편 장면 바뀜', '20편 들어감(빌드 33)'),
-    ('L2', '30편 · 12줄', '30 / 30편', 'Gemini', 'Claude 205줄 고침', (0, 30), '리뷰 기다리는 중', '0편 — 리뷰 뒤에 넣음'),
+    ('L2', '새로 쓰는 30편 · 12줄 — 1~10편', '10 / 10편', 'Gemini', '아직 안 함', (0, 0), '이대로 쓸지 다시 쓸지 정해야 함', '0편'),
+    ('L2', '새로 쓰는 30편 · 12줄 — 11~30편', '20 / 20편', 'Claude 밑글 → Gemma 바꿔 말하기', 'Gemini 지적 98개 중 53개 반영', (0, 0), '원고만 커밋 — 리뷰 페이지에는 아직 안 올림', '0편 — 음성도 아직'),
     ('L3', '영역별 · 줄 수 제한 없음', '0편 (편 수 미정)', 'Gemini 예정(반전 지시 없이)', '—', (0, 0), '리뷰 없이 출시하기로 함', '0편'),
 ]
 def _bar(d, n):
     if not n: return '<span class="mut">—</span>'
     return f'<span style="display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line,#ddd);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:{d * 100 // n}%;background:var(--c3,#1f8a6b)"></span></span> <b>{d} / {n}편</b>'
 _rd = sum(x[5][0] for x in PROG); _rn = sum(x[5][1] for x in PROG)
-prog = (f'<section><h2>새 회화 리뷰 진행</h2><p>사용자 리뷰는 대상 {_rn}편 가운데 {_rd}편이 끝났습니다({PROG_AT} 기준). 리뷰는 <a href="{REVIEW_URL}">몽골어 회화 리뷰 페이지</a>에서 합니다. 지금 그 페이지에는 L2 30편이 올라가 있습니다.</p>'
+prog = (f'<section><h2>새 회화 리뷰 진행</h2><p>사용자 리뷰는 대상 {_rn}편 가운데 {_rd}편이 끝났습니다({PROG_AT} 기준). 리뷰는 <a href="{REVIEW_URL}">몽골어 회화 리뷰 페이지</a>에서 합니다. 지금 그 페이지에 올라 있는 L2 30편은 버린 옛 원고이고, 새로 쓴 L2는 아직 올리지 않았습니다.</p>'
         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>레벨</th><th style="text-align:left">묶음</th><th>쓴 것</th><th style="text-align:left">쓴 곳</th><th style="text-align:left">검수</th><th style="text-align:left">사용자 리뷰</th><th style="text-align:left">리뷰 메모</th><th style="text-align:left">앱</th></tr></thead><tbody>'
         + ''.join(f'<tr><td><b>{a}</b></td><td style="text-align:left">{e(b)}</td><td>{e(c)}</td><td style="text-align:left">{e(d)}</td><td style="text-align:left">{e(g)}</td><td style="text-align:left;white-space:nowrap">{_bar(*r)}</td><td style="text-align:left">{e(m)}</td><td style="text-align:left">{e(ap)}</td></tr>' for a, b, c, d, g, r, m, ap in PROG)
         + '</tbody></table></div><p class="mut" style="margin-top:10px">검수에서 고친 몽골어는 원어민 확인을 받지 않았습니다. 회화는 레벨 낱말 목표보다 자연스러움을 먼저 둡니다.</p></section>')
+# 회화의 구간별 커버률(uk 공지 12-03) — tools/freq/talk_coverage_mn.py 가 센 값
+CV = json.load(open(R / 'data/freq/talk_coverage_mn.json', encoding='utf-8'))
+def _cv(r):
+    cell = lambda k: f'<td class="m">{meter(r[k], r["words"], col[r["band"]])}</td>'
+    return f'<tr><th>{dot(r["band"])}{r["band"]}</th><td>{r["words"]:,}</td>{cell("앱 회화")}{cell("새 L2")}{cell("합계")}</tr>'
+cover = (f'<section><h2>회화의 구간별 커버률</h2><p>구간 낱말 가운데 회화에 한 번 이상 나온 낱말의 비율입니다. 앱에 들어 있는 회화 {CV["episodes"]["앱 회화"]}편과 새로 쓰는 L2 {CV["episodes"]["새 L2"]}편을 셌습니다.</p>'
+         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>구간</th><th>구간 낱말</th><th style="text-align:left">앱 회화</th><th style="text-align:left">새 L2</th><th style="text-align:left">합계</th></tr></thead><tbody>'
+         + ''.join(_cv(r) for r in CV['bands']) + '</tbody></table></div>'
+         '<p class="mut" style="margin-top:10px">낱말은 기본형으로 묶어 세고, 접사·어미는 구간 낱말 수에서 뺐습니다. 새 L2는 아직 앱에 넣지 않은 원고입니다. 회화는 커버률보다 자연스러움을 먼저 두므로, 말뭉치에만 많은 호칭·시사 낱말은 억지로 넣지 않습니다.</p></section>')
 page = f"""<title>몽골어 절벽구간과 진행률</title>
 {CSS}<main>
 <header><h1>몽골어 절벽구간과 진행률</h1>
@@ -197,6 +211,7 @@ page = f"""<title>몽골어 절벽구간과 진행률</title>
 <div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">음성</th></tr></thead><tbody>{''.join(drow(l) for l in LVS)}</tbody></table></div>
 <p class="mut" style="margin-top:10px">레벨은 L3까지입니다. 옛 회화 {nOld}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3로 옮기고 도메인별로 묶습니다. L3는 턴 수 제한이 없습니다. L1·L2에는 쓸 만한 편만 남기고, 나머지는 절벽구간 낱말에 맞춰 새로 씁니다. 목표는 L1 {PL['n1']}편(8턴), L2 {PL['n2']}편(12턴)입니다. L1·L2에 남길 옛 회화는 아직 고르지 않았고, 새 회화는 아직 쓰기 전이라 0편입니다.</p></section>
 {prog}
+{cover}
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표(95%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{''.join(wrow(l) for l in LVS)}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 이런 뜻입니다. 예를 들어 L1 줄은, L0 문장과 L1 회화를 모두 공부한 사람이 L1 낱말 {len(band['L1'])}개 가운데 실제로 한 번이라도 본 낱말 수입니다. 지금은 새 L1·L2 회화가 없어서 L0 문장에서 만나는 수만 들어 있습니다. 목표 95%는 다른 언어의 기준을 그대로 적은 것이고, 몽골어에 적용할지는 아직 정하지 않았습니다. 오른쪽 칸은 레벨과 상관없이 L0 문장과 앱의 어느 회화에든 나오는 낱말 수입니다. 제외한 낱말은 없습니다. 사람 이름과 사전에 없는 꼴은 빈도표를 만들 때 이미 뺐습니다(토큰의 {A['dropped']}%).</p></section>
@@ -204,17 +219,17 @@ page = f"""<title>몽골어 절벽구간과 진행률</title>
 <section><h2>구간 — L0 · L1 · L2 · L3</h2>
 {bars}
 <div class="tw" style="margin-top:14px"><table><thead><tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당 %p</th><th class="grp">지금 회화 {nOld}편에서 아는 낱말(누적)</th></tr></thead><tbody>{crow}</tbody></table></div>{feat}
-<p class="mut" style="margin-top:10px">L0는 L0A와 L0B 둘로 나뉩니다. 학습 범위는 1~{E[4]:,}위이고, 그 뒤는 학습범위 밖입니다.</p>
-<p class="mut" style="margin-top:6px">끊는 법: 빈도 상위 {A['top']:,}개의 합을 100%로 놓습니다. L0A · L0B는 그 55 · 60%. L1은 L0를 뺀 나머지의 55%. L2는 L0 · L1을 뺀 나머지의 60%. L3는 L0 ~ L2를 뺀 나머지의 60%. 끝 순위는 문턱을 넘기 직전 순위입니다. 격접사·어미는 각각 한 낱말로 세고, 모든 어형은 사전으로 기본형에 묶었습니다.</p></section>
-<section><h2>그래프 1 — L0 포함, 전체 낱말로</h2><div class="fig">{chart(0, [E[0], E[1]], ['c0', 'c1', 'c4'], 'L0 포함')}{leg(['L0A', 'L0B', '밖'])}</div>
-<p class="mut" style="margin-top:8px">상위 {A['top']:,}개 전체를 100%로 놓았습니다. 55%에 닿기 직전인 {E[0]}위가 L0A, 60% 직전인 {E[1]}위가 L0B의 끝입니다. 회색은 L0 뒤의 낱말입니다.</p></section>
+<p class="mut" style="margin-top:10px">학습 범위는 1~{E[4]:,}위이고, 그 뒤는 학습범위 밖입니다.</p>
+<p class="mut" style="margin-top:6px">끊는 법: 빈도 상위 {A['top']:,}개의 합을 100%로 놓습니다. L0는 그 60%. L1은 L0를 뺀 나머지의 55%. L2는 L0 · L1을 뺀 나머지의 60%. L3는 L0 ~ L2를 뺀 나머지의 60%. 끝 순위는 문턱을 넘기 직전 순위입니다. 격접사·어미는 각각 한 낱말로 세고, 모든 어형은 사전으로 기본형에 묶었습니다.</p></section>
+<section><h2>그래프 1 — L0 포함, 전체 낱말로</h2><div class="fig">{chart(0, [E[1]], ['c0', 'c4'], 'L0 포함')}{leg(['L0', '밖'])}</div>
+<p class="mut" style="margin-top:8px">상위 {A['top']:,}개 전체를 100%로 놓았습니다. 60%에 닿기 직전인 {E[1]}위가 L0의 끝입니다. 회색은 L0 뒤의 낱말입니다.</p></section>
 <section><h2>그래프 2 — L0 제외, {E[1] + 1}위부터 남은 낱말로</h2><div class="fig">{chart(E[1], [E[2]], ['c2', 'c4'], 'L0 제외')}{leg(['L1', '밖'])}</div>
 <p class="mut" style="margin-top:8px">L0가 덮는 60%를 빼고 남은 40%를 100%로 놓았습니다. 그 55%에 닿는 {E[2]:,}위가 L1의 끝입니다.</p></section>
 <section><h2>그래프 3 — L0 · L1 제외, {E[2] + 1}위부터 남은 낱말로</h2><div class="fig">{chart(E[2], [E[3], E[4]], ['c3', 'c5', 'c4'], 'L0·L1 제외')}{leg(['L2', 'L3', '밖'])}</div>
 <p class="mut" style="margin-top:8px">L0 · L1이 덮는 82%를 빼고 남은 18%를 100%로 놓았습니다. 60%에 닿는 {E[3]:,}위가 L2의 끝이고, 그 뒤 {E[4]:,}위까지가 L3입니다.</p></section>
 <section><h2>낱말 목록 — {E[4]:,}위가 기준</h2>
 <p class="mut">{E[4] + 1:,}위부터는 「학습범위 밖」이라 싣지 않았습니다. 「-」로 시작하는 것은 접사, 뜻이 비어 있는 낱말은 아직 뜻풀이를 만들지 않은 것입니다(앱 단어장 1,500개에 있는 낱말만 뜻이 있습니다). 독음은 자동 변환이라 틀릴 수 있고, ё 는 е 로 합쳐 적었습니다.</p>
-<div style="margin-top:14px">{words}</div>{leg(['L0A', 'L0B', 'L1', 'L2', 'L3'])}</section>
+<div style="margin-top:14px">{words}</div>{leg(['L0', 'L1', 'L2', 'L3'])}</section>
 <h1 style="margin-top:14px">몽골어에서 따로 정한 것</h1>
 <section><h2>그래프 4 — L0 · L1 · L2 제외, {E[3] + 1:,}위부터 남은 낱말로</h2><div class="fig">{chart(E[3], [E[4]], ['c5', 'c4'], 'L0~L2 제외')}{leg(['L3', '밖'])}</div>
 <p class="mut" style="margin-top:8px">L0 ~ L2를 뺀 나머지를 100%로 놓았습니다. 그 60%에 닿는 {E[4]:,}위에서 L3를 끊었습니다. 이 근처는 말뭉치에 한두 번만 나온 낱말이라 자리가 우연에 좌우됩니다.</p></section>
