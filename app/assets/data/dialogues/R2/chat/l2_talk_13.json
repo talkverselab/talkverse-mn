@@ -1,0 +1,162 @@
+{
+ "id": "l2_talk_13",
+ "written_by": "cg",
+ "region": "R2",
+ "free": true,
+ "island": "chat",
+ "kind": "talk",
+ "draft": true,
+ "purpose": [
+  "chat"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "돈 좀 빌려줘",
+ "emoji": "💸",
+ "scene": "테뮬렌이 월급날까지 돈을 조금 빌려 달라고 한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "Тэмүүлэн"
+ },
+ "register": "chat",
+ "twist": 0,
+ "twist_type": "",
+ "flags": [],
+ "expressions": [],
+ "goal": "",
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "tl": "{name}, нэг юм гуйх гээд.",
+   "rd": "넥 윰 고이흐 게드",
+   "ko": "{name}, 부탁 하나 하려고.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "shy"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "tl": "Юу юм? Шууд л хэл.",
+   "rd": "유오 윰 소드 르 헬",
+   "ko": "뭔데? 그냥 말해.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "tl": "Жаахан мөнгө зээлээч.",
+   "rd": "자항 믕그 제레치",
+   "ko": "돈 좀 빌려줘.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "tl": "Дахиад уу? Хэд гэж?",
+   "rd": "다히아드 오 헤드 게즈",
+   "ko": "또? 얼마?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "tsukkomi"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "tl": "Тавин мянга л зээлээч.",
+   "rd": "타빙 먕가 르 제레치",
+   "ko": "오만 투그릭만 빌려줘.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "polite"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "tl": "Цалин чинь хэзээ буух юм?",
+   "rd": "차링 칭 헤제 보흐 윰",
+   "ko": "월급은 언제 들어오는데?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "tl": "Ирэх баасан гарагт орно. Тэр өдөр л өгье.",
+   "rd": "이레흐 바상 가라그트 어르너 테르 으드르 르 으계",
+   "ko": "다음 주 금요일에 들어와. 그날 바로 줄게.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "tl": "Өнгөрсөн удаа ч яг ингэж хэлсэн.",
+   "rd": "응그르승 오다 치 약 잉게즈 헬셍",
+   "ko": "저번에도 딱 이렇게 말했어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "tsukkomi"
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "tl": "Энэ удаа үнэн шүү. Амлаж байна.",
+   "rd": "엥 오다 우넹 수 암라즈 벵",
+   "ko": "이번엔 진짜야. 약속할게.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "tl": "За за, одоо шилжүүлье.",
+   "rd": "자 자 어더 실주례",
+   "ko": "알았어, 지금 보낼게.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "gentle"
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "tl": "Чи л миний жинхэнэ найз юм.",
+   "rd": "치 르 미니 징헹 네즈 윰",
+   "ko": "너밖에 없다, 진짜 친구야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "tl": "Баасан гарагт мартвал найз биш шүү.",
+   "rd": "바상 가라그트 마르트발 네즈 비시 수",
+   "ko": "금요일에 잊으면 친구 아니다.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "teasing"
+  }
+ ]
+}

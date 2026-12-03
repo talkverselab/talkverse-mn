@@ -27,8 +27,9 @@ def check(e, P):
     lo, hi = TURNS[reg]
     T = e['turns']
     if not lo <= len(T) <= hi: errs.append(f'턴 수 {len(T)}')
-    if e.get('twist_type') not in TWISTS: errs.append('twist_type 없음')
-    if not isinstance(e.get('twist'), int) or not 1 <= e['twist'] <= len(T): errs.append('twist 턴 번호')
+    talk = e.get('kind') == 'talk'  # 새 L2(12줄 대화)는 반전을 넣지 않는다
+    if not talk and e.get('twist_type') not in TWISTS: errs.append('twist_type 없음')
+    if not talk and (not isinstance(e.get('twist'), int) or not 1 <= e['twist'] <= len(T)): errs.append('twist 턴 번호')
     text = ' | '.join(fold(t['tl']) for t in T)
     hits = [x for x in P if re.search(rf'(?<![а-яёөү]){re.escape(x)}(?![а-яёөү])', text)]
     if len(hits) < 2 and e.get('island') != 'chat': errs.append(f'표현 풀 {len(hits)}개')  # 새 L1 채팅(island chat)은 절벽구간 낱말이 기준이라 표현 풀 수를 묻지 않는다(2026-12-02)
