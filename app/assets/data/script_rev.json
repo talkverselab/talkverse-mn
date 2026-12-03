@@ -173,7 +173,25 @@
 "grammar/lesson1.json": "0d6184acacd1",
 "grammar/lesson2.json": "24b97d84f1a6",
 "grammar/sense_course.json": "be0b812b583b",
+"i18n/de.json": "c9c22a45d28d",
+"i18n/en.json": "1367fbd6b0b4",
+"i18n/fil.json": "e8d7d889c711",
+"i18n/fr.json": "6c1e788776be",
+"i18n/hi.json": "b7b746672e4b",
+"i18n/id.json": "8e88ca37dbad",
+"i18n/it.json": "77b8a91d0aa7",
+"i18n/ja.json": "67fdf30a52ff",
+"i18n/kk.json": "57abd6852fce",
+"i18n/km.json": "bef63af521e8",
+"i18n/lo.json": "36f92957575e",
+"i18n/ms.json": "6bd40931a726",
+"i18n/nl.json": "d0b7a845ed6c",
+"i18n/pt.json": "9e9623b38213",
+"i18n/th.json": "847e6ebaaf2a",
+"i18n/uz.json": "2d41aaac67c9",
+"i18n/vi.json": "84e76dad84db",
+"i18n/zh-Hant.json": "b826ba9683bf",
 "sentences/mn_l0.json": "7d8c78aeea77"
 },
-"rev": 12
+"rev": 13
 }
