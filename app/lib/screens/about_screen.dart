@@ -89,7 +89,7 @@ class _CliffTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unit = tr('어');
+    final unit = tr('단위@어');
     final rows = <(String, String, String, String)>[];
     var prev = 0;
     for (var i = 1; i < 4; i++) {

@@ -1,0 +1,4137 @@
+[
+[
+"s",
+"(소리 없음)",
+"mn_letters"
+],
+[
+"s",
+"(없음)",
+"speaking_practice_screen"
+],
+[
+"s",
+"(의문 어미)",
+"mn_letters | 몽골어 вэ 의 뜻"
+],
+[
+"s",
+"(이 느낌)",
+"mn_letters"
+],
+[
+"s",
+"-ㄴ다 / -요",
+"mn_affixes"
+],
+[
+"s",
+"-고 싶은",
+"mn_affixes"
+],
+[
+"s",
+"-들",
+"mn_affixes"
+],
+[
+"s",
+"-로 / -쪽으로",
+"mn_affixes"
+],
+[
+"s",
+"-에 / -에서(있는 곳)",
+"mn_affixes"
+],
+[
+"s",
+"-에서 / -로부터",
+"mn_affixes"
+],
+[
+"s",
+"-와 함께 / -가 있는",
+"mn_affixes"
+],
+[
+"s",
+"-으로",
+"mn_affixes"
+],
+[
+"s",
+"-을 / -를",
+"mn_affixes"
+],
+[
+"s",
+"-의",
+"mn_affixes"
+],
+[
+"s",
+"-지 않는 / -없는",
+"mn_affixes"
+],
+[
+"s",
+"-하고(서)",
+"mn_affixes"
+],
+[
+"s",
+"-하곤 해요",
+"mn_affixes"
+],
+[
+"s",
+"-하기 / -할",
+"mn_affixes"
+],
+[
+"s",
+"-하면",
+"mn_affixes"
+],
+[
+"s",
+"-하세요",
+"mn_affixes"
+],
+[
+"s",
+"-한 / -했어요",
+"mn_affixes"
+],
+[
+"s",
+"-했다",
+"mn_affixes"
+],
+[
+"s",
+"1. 단어 기준",
+"about_screen"
+],
+[
+"s",
+"1개월",
+"paywall_screen,account_section"
+],
+[
+"s",
+"1개월 · 3개월 · 1년 · 평생",
+"account_section"
+],
+[
+"s",
+"1년",
+"paywall_screen,art_service,account_section"
+],
+[
+"s",
+"2. 산출 방식",
+"about_screen"
+],
+[
+"s",
+"3. 앱에서 쓰는 곳",
+"about_screen"
+],
+[
+"s",
+"35자 · 글자를 누르면 발음",
+"alphabet_screen"
+],
+[
+"s",
+"35자 · 발음",
+"main_screen"
+],
+[
+"s",
+"3개월",
+"paywall_screen,account_section"
+],
+[
+"s",
+"5일을 채웠어요. 달성률이 50% 이상 올라갈 거예요.",
+"l0_course_screen"
+],
+[
+"s",
+"Apple로 로그인",
+"login_screen"
+],
+[
+"s",
+"Gboard 설정 → 언어 → 키보드 추가",
+"mn_keyboard_guide"
+],
+[
+"s",
+"GitHub 최신 빌드 확인 · 내려받아 설치",
+"update_screen"
+],
+[
+"s",
+"Google로 로그인",
+"login_screen"
+],
+[
+"s",
+"L0 · 하루 20문장",
+"main_screen"
+],
+[
+"s",
+"L0 자주 쓰는 문장",
+"l0_course_screen,entitlement"
+],
+[
+"s",
+"L1~L3 회화 전체(무료는 L1 절반·L2·L3 다섯 편씩)",
+"paywall_screen"
+],
+[
+"s",
+"Minjun & Lucía 스토리 {0}",
+"main_screen"
+],
+[
+"s",
+"Play 스토어에서 Gboard 설치(이미 있으면 건너뛰기)",
+"mn_keyboard_guide"
+],
+[
+"s",
+"Talkverse 계정",
+"paywall_screen,login_screen,account"
+],
+[
+"s",
+"Talkverse 계정 하나로 모든 앱에서 (선택)",
+"account_section"
+],
+[
+"s",
+"Talkverse 계정과 이름·이메일·로그인 정보가 지워지고 모든 기기에서 로그아웃됩니다. 이 기기의 학습 기록은 그대로 남습니다. 되돌릴 수 없습니다.",
+"account_section"
+],
+[
+"s",
+"Talkverse 의 다른 언어로 이동",
+"profile_screen"
+],
+[
+"s",
+"[가-힣]",
+"ui_lang,chunk_index_service"
+],
+[
+"s",
+"\\((?:원형)?[^)]*\\)",
+"tts_service"
+],
+[
+"s",
+"^[가-힣]{1,4}@(?=[가-힣])",
+"ui_lang"
+],
+[
+"s",
+"^[가-힣ㄱ-ㅎㅏ-ㅣ\\s\\d.,!?~…\"'“”‘’()\\-·/:]+$",
+"ui_lang"
+],
+[
+"s",
+"{0}\n내 답: {1}",
+""
+],
+[
+"s",
+"{0}\n인식: {1}",
+""
+],
+[
+"s",
+"{0} MB 받는 중…",
+"update_screen"
+],
+[
+"s",
+"{0} · {1} · 기간이 끝나면 같은 가격으로 자동 갱신됩니다. 갱신 24시간 전까지 해지하면 다음 결제가 되지 않습니다.",
+"paywall_screen"
+],
+[
+"s",
+"{0} · {1} · 한 번 결제, 자동 갱신 없음",
+"paywall_screen"
+],
+[
+"s",
+"{0} · {1} 첫 완주",
+"achievement_desk"
+],
+[
+"s",
+"{0} · {1}단계",
+"speaking_practice_screen"
+],
+[
+"s",
+"{0} · {1}문장 · 3단계 통과 {2}",
+"speaking_practice_screen"
+],
+[
+"s",
+"{0} · 빌드 {1}",
+"update_screen,update_service"
+],
+[
+"s",
+"{0} · 테스트",
+"grammar_test_screen"
+],
+[
+"s",
+"{0} — 회화 속 「나」로 나와요",
+"learner_section"
+],
+[
+"s",
+"{0} 로그인은 준비 중입니다. 지금은 Apple 로그인이나 이메일 로그인을 써 주세요.",
+"login_screen"
+],
+[
+"s",
+"{0} 편을 모두 통과했어요 → {1} 로",
+"curriculum_screen"
+],
+[
+"s",
+"{0}/{1}편으로 코스 시작",
+"curriculum_screen"
+],
+[
+"s",
+"{0}/{1}회 마침",
+"sense_course_screen"
+],
+[
+"s",
+"{0}개월",
+"paywall_screen"
+],
+[
+"s",
+"{0}단계",
+"l10n,speaking_practice_screen"
+],
+[
+"s",
+"{0}단원",
+"word_freq_screen"
+],
+[
+"s",
+"{0}마다 자동 갱신 · 언제든 해지",
+"paywall_screen"
+],
+[
+"s",
+"{0}문장 · 말할 수 있는 문장 {1}",
+"l0_course_screen"
+],
+[
+"s",
+"{0}문장 중 {1}문장을 말할 수 있어요",
+"l0_course_screen"
+],
+[
+"s",
+"{0}문장 중 {1}문장을 알아요",
+"l0_course_screen"
+],
+[
+"s",
+"{0}문제 중 {1}개 맞힘 · {2}점",
+"curriculum_screen"
+],
+[
+"s",
+"{0}일차",
+"l0_course_screen"
+],
+[
+"s",
+"{0}점 — {1}점을 넘었어요. 다음 코스를 골라요.",
+"curriculum_screen"
+],
+[
+"s",
+"{0}점 — {1}점이 넘어야 통과예요. 틀린 편만 다시 연습하고 시험을 봐요.",
+"curriculum_screen"
+],
+[
+"s",
+"{0}줄",
+"curriculum_screen"
+],
+[
+"s",
+"{0}초",
+"speaking_practice_screen"
+],
+[
+"s",
+"{0}턴",
+"dialogue_screen,custom_script_screen"
+],
+[
+"s",
+"{0}편",
+"ui_lang,dialogue_screen,topic_vocab_screen"
+],
+[
+"s",
+"{0}편 · {1}항목",
+"topic_vocab_screen"
+],
+[
+"s",
+"{0}편 · 통과 {1}",
+"curriculum_screen"
+],
+[
+"s",
+"{0}항목 · 외움 {1}",
+"topic_vocab_screen"
+],
+[
+"s",
+"{0}회",
+"sense_course_screen"
+],
+[
+"s",
+"~하면. 모음 뒤 в, 자음 뒤 б(бал/бол/бэл/бөл).",
+"mn_affixes"
+],
+[
+"s",
+"~하지 않는·~이 없는. 늘 гүй.",
+"mn_affixes"
+],
+[
+"s",
+"Д(힘 뺀 ㄷ)와 숨의 세기로 구별한다.",
+"mn_letters"
+],
+[
+"s",
+"Ж 자리에서 숨을 세게 내며.",
+"mn_letters"
+],
+[
+"s",
+"З 자리에서 숨을 세게 내며.",
+"mn_letters"
+],
+[
+"s",
+"Ш 다음에 Ч 를 바로 잇는다.",
+"mn_letters"
+],
+[
+"s",
+"ай·эй 는 「에」처럼 들린다(сайн 셍).",
+"mn_letters"
+],
+[
+"s",
+"амьдрал(삶)처럼 앞 자음 뒤에 짧은 「이」가 스친다.",
+"mn_letters"
+],
+[
+"s",
+"⌨️ 키보드 연습",
+"keyboard_screen"
+],
+[
+"s",
+"① 전체 듣기 ② 줄을 눌러 따라 말하기 ③ 확인 문제",
+"curriculum_screen"
+],
+[
+"s",
+"❌ 다시 해 보세요",
+"keyboard_screen"
+],
+[
+"s",
+"「몽골어」 검색 → 몽골어(Монгол) 다운로드",
+"mn_keyboard_guide"
+],
+[
+"s",
+"「몽골어」 선택 → 완료",
+"mn_keyboard_guide"
+],
+[
+"s",
+"「쉬」에 가까운 ㅅ. 영어 sh.",
+"mn_letters"
+],
+[
+"s",
+"「이」를 길게. 남성 모음 단어의 끝(-ын 등)에 나온다.",
+"mn_letters"
+],
+[
+"s",
+"「이」에서 а 로 넘어간다.",
+"mn_letters"
+],
+[
+"s",
+"「이」에서 о(어)로 넘어간다.",
+"mn_letters"
+],
+[
+"s",
+"「이」에서 у·ү 로 넘어간다.",
+"mn_letters"
+],
+[
+"s",
+"「이」에서 바로 다음 모음으로 넘어간다.",
+"mn_letters"
+],
+[
+"s",
+"「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 이 앱을 켠 뒤 아래 「설치」를 다시 누르면 됩니다.",
+"update_screen"
+],
+[
+"s",
+"ㄴ / ㅇ받침",
+"mn_letters"
+],
+[
+"s",
+"ㄹ(굴림)",
+"mn_letters"
+],
+[
+"s",
+"ㅈ보다 혀가 앞이라 「ㅉ/츠」 중간처럼 들린다. 영어 z가 아니다.",
+"mn_letters"
+],
+[
+"s",
+"ㅊ보다 혀가 앞이라 「츠」처럼 들린다.",
+"mn_letters"
+],
+[
+"s",
+"ㅎ보다 목 안쪽에서 긁는 소리. 단어 끝은 「흐」.",
+"mn_letters"
+],
+[
+"s",
+"가는 방향. 남성 руу, 여성 рүү(р 뒤에는 луу/лүү).",
+"mn_affixes"
+],
+[
+"s",
+"가볍게",
+"curriculum_screen,mn_letters,curriculum_service"
+],
+[
+"s",
+"갔",
+"embed_env,mn_affixes"
+],
+[
+"s",
+"같다.",
+"embed_env,mn_letters"
+],
+[
+"s",
+"같다. Ж(ㅈ)와 숨의 세기로 구별한다.",
+"mn_letters"
+],
+[
+"s",
+"같다. 남성·여성 모음 단어 어디에나 들어간다(중성).",
+"mn_letters"
+],
+[
+"s",
+"같다. 단어 끝은 「스」.",
+"mn_letters"
+],
+[
+"s",
+"같다. 여성 모음.",
+"mn_letters"
+],
+[
+"s",
+"같이 볼 영화 고르기",
+"custom_script_service"
+],
+[
+"s",
+"개인정보처리방침",
+"paywall_screen,profile_screen,login_screen"
+],
+[
+"s",
+"거래처 첫 전화",
+"custom_script_service"
+],
+[
+"s",
+"거의 같다. 길게 쓰면(аа) 길게 끈다.",
+"mn_letters"
+],
+[
+"s",
+"거의 쓰지 않는다.",
+"mn_letters"
+],
+[
+"s",
+"거의 외래어에만 쓴다.",
+"mn_letters"
+],
+[
+"s",
+"건너뛰기",
+"keyboard_screen,mn_keyboard_guide"
+],
+[
+"s",
+"게르 캠프 체크인",
+"custom_script_service"
+],
+[
+"s",
+"게르에서 손님 대접받기",
+"custom_script_service"
+],
+[
+"s",
+"격어미",
+"affix_screens,mn_affixes"
+],
+[
+"s",
+"격접사·어미도 각각 한 단어로 세고, 용언은 기본형으로 셉니다. L3 는 1,500위에서 끊습니다(누적 89.2%).",
+"about_screen"
+],
+[
+"s",
+"결과 · {0} / {1}",
+"speaking_practice_screen"
+],
+[
+"s",
+"결과 보기",
+"grammar_test_screen,curriculum_screen"
+],
+[
+"s",
+"결제는 App Store 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.",
+"paywall_screen"
+],
+[
+"s",
+"결제는 Google Play 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.",
+"paywall_screen"
+],
+[
+"s",
+"결제를 마치지 못했습니다. 다시 시도해 주세요.",
+"paywall_screen"
+],
+[
+"s",
+"계속",
+"speaking_practice_screen,curriculum_screen,sync_screen"
+],
+[
+"s",
+"계속하기",
+"curriculum_screen"
+],
+[
+"s",
+"계정",
+"paywall_screen,profile_screen,login_screen"
+],
+[
+"s",
+"계정 삭제",
+"account_section"
+],
+[
+"s",
+"계정을 삭제할까요?",
+"account_section"
+],
+[
+"s",
+"고",
+"usage_log,main,embed"
+],
+[
+"s",
+"고급",
+"dialogue_service"
+],
+[
+"s",
+"고기",
+"mn_letters | 몽골어 мах 의 뜻"
+],
+[
+"s",
+"고백할까 말까 상담",
+"custom_script_service"
+],
+[
+"s",
+"곤",
+"mn_affixes"
+],
+[
+"s",
+"곧 녹음합니다…",
+"speaking_practice_screen"
+],
+[
+"s",
+"공동격",
+"mn_affixes"
+],
+[
+"s",
+"공부중",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"과",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"과거(방금)",
+"mn_affixes"
+],
+[
+"s",
+"과거(완료)",
+"mn_affixes"
+],
+[
+"s",
+"교수님께 과제 연장 부탁",
+"custom_script_service"
+],
+[
+"s",
+"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 세 비율은 Talkverse 언어 앱 공통 기준입니다.",
+"about_screen"
+],
+[
+"s",
+"구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → Talkverse → 해지",
+"paywall_screen"
+],
+[
+"s",
+"구독 해지: 아이폰 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소",
+"paywall_screen"
+],
+[
+"s",
+"구매",
+"embed,paywall_screen,purchase"
+],
+[
+"s",
+"구매 복원",
+"paywall_screen,purchase,account_section"
+],
+[
+"s",
+"규칙형",
+"verb_map_screen,mn_affixes"
+],
+[
+"s",
+"그림 {0}장 · 약 {1}MB",
+"sync_screen"
+],
+[
+"s",
+"그림 준비 중",
+"sync_screen"
+],
+[
+"s",
+"그림 카드 {0}/{1} 기억",
+"achievement_desk"
+],
+[
+"s",
+"그림 카드(글자 없이)",
+"dialogue_screen"
+],
+[
+"s",
+"그림 카드로",
+"achievement_desk"
+],
+[
+"s",
+"그림 카드로 표현을 확인해 보세요",
+"achievement_desk"
+],
+[
+"s",
+"기",
+"usage_log,main,embed"
+],
+[
+"s",
+"기념일을 깜빡함",
+"custom_script_service"
+],
+[
+"s",
+"기록",
+"usage_log,embed,cliff"
+],
+[
+"s",
+"기본 키보드에 몽골어 추가",
+"mn_keyboard_guide"
+],
+[
+"s",
+"기초",
+"main_screen"
+],
+[
+"s",
+"길게 누르면 목록에서 바로 고를 수 있음",
+"mn_keyboard_guide"
+],
+[
+"s",
+"길을 잃어서 정류장을 물어봄",
+"custom_script_service"
+],
+[
+"s",
+"끝! 맞음 {0} / {1}",
+"dialogue_card_screen,affix_screens"
+],
+[
+"s",
+"나",
+"usage_log,embed,ui_lang"
+],
+[
+"s",
+"나담 축제에서 씨름 구경",
+"custom_script_service"
+],
+[
+"s",
+"나만의 회화 만들기",
+"custom_script_screen"
+],
+[
+"s",
+"나중에",
+"embed,sync_screen,dialogue_service"
+],
+[
+"s",
+"나중에 — 앱 먼저 열기(뒤에서 계속 받음)",
+"sync_screen"
+],
+[
+"s",
+"날",
+"l0_course_screen,grammar_lesson_screen,mn_letters"
+],
+[
+"s",
+"남성 — 탭하면 여성",
+"learner_section"
+],
+[
+"s",
+"남성 단어에서는 「요」에 가깝다.",
+"mn_letters"
+],
+[
+"s",
+"남성 모음",
+"alphabet_screen,mn_letters,word_order_panel"
+],
+[
+"s",
+"내 맞춤 회화",
+"custom_script_screen"
+],
+[
+"s",
+"내 이름(선택) — 회화 속 「나」로 나와요",
+"custom_script_screen"
+],
+[
+"s",
+"내러티브",
+"episode_screen"
+],
+[
+"s",
+"내려받기 실패 ({0})",
+"update_service"
+],
+[
+"s",
+"내려받아 설치",
+"update_screen"
+],
+[
+"s",
+"내려받은 파일을 찾지 못했습니다. 다시 받아 주세요.",
+"update_screen"
+],
+[
+"s",
+"너",
+"word_freq_screen,keyboard_screen,mn_letters"
+],
+[
+"s",
+"네덜란드어",
+"ui_lang"
+],
+[
+"s",
+"네이버",
+"login_screen"
+],
+[
+"s",
+"네이버 로그인",
+"login_screen"
+],
+[
+"s",
+"네트워크에 연결하지 못했습니다. 와이파이·데이터를 확인해 주세요.",
+"update_screen"
+],
+[
+"s",
+"노래방에서 선곡",
+"custom_script_service"
+],
+[
+"s",
+"녹음을 시작하지 못했습니다.",
+"speaking_practice_screen"
+],
+[
+"s",
+"놀랍지 않나요? 하루 10~20분이면 2주 만에 200문장을 80% 이상 말할 수 있어요.",
+"l0_course_screen"
+],
+[
+"s",
+"누적 {0}",
+"about_screen"
+],
+[
+"s",
+"누적 복습",
+"l0_course_screen"
+],
+[
+"s",
+"누적 복습 끝",
+"l0_course_screen"
+],
+[
+"s",
+"누적 복습 시작",
+"l0_course_screen"
+],
+[
+"s",
+"누적 복습 한 번 더",
+"l0_course_screen"
+],
+[
+"s",
+"늘 하는 일. даг/дог/дэг/дөг.",
+"mn_affixes"
+],
+[
+"s",
+"늦게 온 친구 놀리기",
+"custom_script_service"
+],
+[
+"s",
+"다",
+"usage_log,main,embed"
+],
+[
+"s",
+"다른 언어 배우기",
+"embed,profile_screen"
+],
+[
+"s",
+"다시 듣기",
+"topic_vocab_screen,letter_sound_sheet"
+],
+[
+"s",
+"다시 들었어요 — 핵심 표현이 더 또렷해져요",
+"achievement_desk"
+],
+[
+"s",
+"다시 볼래요",
+"word_flashcard_screen"
+],
+[
+"s",
+"다시 섞어서 시작",
+"word_flashcard_screen"
+],
+[
+"s",
+"다시 시도",
+"paywall_screen,login_screen,custom_script_screen"
+],
+[
+"s",
+"다시 풀기",
+"grammar_test_screen"
+],
+[
+"s",
+"다시 확인",
+"grammar_test_screen,update_screen"
+],
+[
+"s",
+"다음",
+"usage_log,ui_lang,paywall_screen"
+],
+[
+"s",
+"다음 단어 →",
+"keyboard_screen"
+],
+[
+"s",
+"다이얼로그 고르기",
+"curriculum_screen"
+],
+[
+"s",
+"단계",
+"l10n,cliff,theme"
+],
+[
+"s",
+"단어",
+"embed,cliff,paywall_screen"
+],
+[
+"s",
+"단어 / 뜻 검색",
+"word_freq_screen"
+],
+[
+"s",
+"단어 끝 н 는 「ㅇ」 받침으로 들린다(хүн 훙).",
+"mn_letters"
+],
+[
+"s",
+"단어 뜻",
+"episode_play_pane"
+],
+[
+"s",
+"단어 목록 — 앱의 1,500어는 이 경계에 맞춰 따로 정리한 학습용 목록이라, 순위가 말뭉치 순위와 꼭 같지는 않습니다.",
+"about_screen"
+],
+[
+"s",
+"단어 카드",
+"word_flashcard_screen,main_screen"
+],
+[
+"s",
+"단어·구 또는 한국어 뜻으로 검색",
+"chunk_search_screen"
+],
+[
+"s",
+"단어장에 없는 말",
+"lemma_chips"
+],
+[
+"s",
+"단위@어",
+"about_screen"
+],
+[
+"s",
+"닫기",
+"paywall_screen,sense_course_screen,custom_script_screen"
+],
+[
+"s",
+"달성률 {0}%",
+"l0_course_screen"
+],
+[
+"s",
+"달성률이 10%가 나와도 괜찮아요. 믿고 5일만 누적 복습해 보세요.",
+"l0_course_screen"
+],
+[
+"s",
+"답 보기",
+"l0_course_screen,curriculum_service"
+],
+[
+"s",
+"대격",
+"mn_affixes"
+],
+[
+"s",
+"대기 중",
+"custom_script_screen"
+],
+[
+"s",
+"대문자·소문자는 가리지 않아요. 글자만 맞으면 정답입니다.",
+"mn_keyboard_guide"
+],
+[
+"s",
+"대사에서 자주 나오는 말은 아주 적습니다. 처음 49개 단어가 대사의 55%를 차지하고, 522개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0~L3)을 나눕니다.",
+"about_screen"
+],
+[
+"s",
+"대사의 〇〇 자리에 들어갑니다. 「나」 탭에서 언제든 바꿀 수 있어요.",
+"learner_setup_dialog"
+],
+[
+"s",
+"대상어",
+"sentence_flashcard_screen,chunk_search_screen,word_flashcard_screen"
+],
+[
+"s",
+"대화 스크립트",
+"dialogue_screen,episode_play_pane"
+],
+[
+"s",
+"도시",
+"mn_letters | 몽골어 хот 의 뜻"
+],
+[
+"s",
+"독음",
+"ui_lang,chunk_search_screen,profile_screen"
+],
+[
+"s",
+"독음@한",
+"ko_reading"
+],
+[
+"s",
+"독일어",
+"ui_lang"
+],
+[
+"s",
+"동사",
+"theme,profile_screen,verb_map_screen"
+],
+[
+"s",
+"동사 어미",
+"affix_screens,mn_affixes"
+],
+[
+"s",
+"동사 형태 맵",
+"verb_map_screen,mn_affixes"
+],
+[
+"s",
+"동사 활용 · Хувирал",
+"verb_screen"
+],
+[
+"s",
+"동아리 신입 환영회",
+"custom_script_service"
+],
+[
+"s",
+"두 입술을 가볍게 가까이 대고 내는 소리.",
+"mn_letters"
+],
+[
+"s",
+"두 입술을 닫고 코로 소리를 낸다.",
+"mn_letters"
+],
+[
+"s",
+"두 입술을 붙였다 뗀다. 숨을 세게 내지 않는다.",
+"mn_letters"
+],
+[
+"s",
+"두 입술을 붙였다가 숨을 세게 내며 뗀다.",
+"mn_letters"
+],
+[
+"s",
+"둘",
+"verb_map_screen,custom_script_screen,mn_letters | 몽골어 хоёр 의 뜻"
+],
+[
+"s",
+"듣기",
+"dialogue_screen,sense_course_screen,l0_course_screen"
+],
+[
+"s",
+"들",
+"embed_env,paywall_screen,sentence_flashcard_screen"
+],
+[
+"s",
+"땅의",
+"mn_letters | 몽골어 газрын 의 뜻"
+],
+[
+"s",
+"뜻 보기",
+"curriculum_screen"
+],
+[
+"s",
+"뜻 숨기기",
+"curriculum_screen"
+],
+[
+"s",
+"뜻가림",
+"topic_vocab_screen"
+],
+[
+"s",
+"뜻으로 맞는 것을 고르세요.",
+"curriculum_screen"
+],
+[
+"s",
+"라오어",
+"ui_lang"
+],
+[
+"s",
+"랑",
+"ui_lang,theme,mn_affixes"
+],
+[
+"s",
+"러시아어에서 온 낱말에만 나온다.",
+"mn_letters"
+],
+[
+"s",
+"레벨",
+"dialogue_screen,sense_course_screen,curriculum_screen"
+],
+[
+"s",
+"레벨에서 다이얼로그를 골라 연습 · 80% 넘으면 다음 코스",
+"curriculum_screen"
+],
+[
+"s",
+"로",
+"usage_log,main,embed"
+],
+[
+"s",
+"로그아웃",
+"usage_log,account,account_section"
+],
+[
+"s",
+"로그인",
+"usage_log,embed,ui_lang"
+],
+[
+"s",
+"로그인됨 — 구매는 Talkverse 계정에 기록되어 다른 기기에서도 열립니다.",
+"paywall_screen"
+],
+[
+"s",
+"로그인은 선택입니다. 계정 하나로 Talkverse 언어 앱들과 talkverse.uk 를 함께 씁니다.",
+"login_screen"
+],
+[
+"s",
+"로그인하면 다른 기기에서도 이용권이 열립니다 (선택)",
+"paywall_screen"
+],
+[
+"s",
+"로그인하면 아이폰·아이패드 어디서나",
+"paywall_screen"
+],
+[
+"s",
+"로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.",
+"login_screen"
+],
+[
+"s",
+"로그인하면 휴대폰·태블릿 어디서나",
+"paywall_screen"
+],
+[
+"s",
+"로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+"login_screen"
+],
+[
+"s",
+"로마자 끄기",
+"alphabet_screen"
+],
+[
+"s",
+"로마자 켜기",
+"alphabet_screen"
+],
+[
+"s",
+"를",
+"usage_log,main,embed"
+],
+[
+"s",
+"릴리스를 읽지 못했습니다 — {0}",
+"update_screen"
+],
+[
+"s",
+"마침",
+"sense_course_screen,curriculum_screen,curriculum_service"
+],
+[
+"s",
+"마침 · 다음 회",
+"sense_course_screen"
+],
+[
+"s",
+"많이",
+"l0_course_screen,mn_affixes,mn_letters | 몽골어 их 의 뜻"
+],
+[
+"s",
+"말레이어",
+"ui_lang"
+],
+[
+"s",
+"말뭉치 — 공개 자막 34편, 약 27만 토큰. 몽골에서 만든 영화·드라마 대사 자료가 없어 대부분 번역 자막이고, 형태소는 규칙으로 근사해 나눴습니다. 신뢰도가 낮은 값이라 더 큰 말뭉치가 생기면 다시 산출합니다.",
+"about_screen"
+],
+[
+"s",
+"말할 수 있는 문장에 표시해 두면 달성률에 들어가요.",
+"l0_course_screen"
+],
+[
+"s",
+"말해 보세요 · {0}초",
+"speaking_practice_screen"
+],
+[
+"s",
+"맞았어요",
+"dialogue_card_screen"
+],
+[
+"s",
+"맞춤 회화 만들기",
+"paywall_screen,main_screen,custom_script_screen"
+],
+[
+"s",
+"맞춤 회화는 하루 1편까지예요. 내일(한국 시간) 다시 만들어 주세요",
+"custom_script_screen"
+],
+[
+"s",
+"맞힌 수 {0}",
+"grammar_test_screen"
+],
+[
+"s",
+"먼저 누적 복습 · {0}문장",
+"l0_course_screen"
+],
+[
+"s",
+"멈추기",
+"curriculum_screen"
+],
+[
+"s",
+"메인 메뉴",
+"main_screen"
+],
+[
+"s",
+"면",
+"usage_log,main,embed"
+],
+[
+"s",
+"모든 문장 듣기",
+"dialogue_screen,achievement_service,episode_play_pane"
+],
+[
+"s",
+"모든 편을 연습하면 시험이 열려요",
+"curriculum_screen"
+],
+[
+"s",
+"모양은 어간의 모음에 맞춰 골라요",
+"verb_map_screen,affix_screens"
+],
+[
+"s",
+"모음 위치 그림 보기",
+"letter_sound_sheet"
+],
+[
+"s",
+"모음조화 — 한 단어 안에는 남성 모음(а о у)끼리, 또는 여성 모음(э ө ү)끼리 모입니다. и 는 양쪽에 다 들어갑니다. 접사 모양도 이 짝에 맞춰 바뀝니다.",
+"alphabet_screen"
+],
+[
+"s",
+"모음조화로 형태 고르기",
+"affix_sheet"
+],
+[
+"s",
+"목록에서 몽골어 켜기",
+"mn_keyboard_guide"
+],
+[
+"s",
+"목적어 표시. 남성 ыг, 여성 ийг(모음 뒤 г).",
+"mn_affixes"
+],
+[
+"s",
+"몰라요",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"몽골 사람들이 가장 많이 쓰는 문장이에요. 하루 20문장씩, 2일차부터는 전날까지 배운 문장을 먼저 복습해요.",
+"l0_course_screen"
+],
+[
+"s",
+"몽골어",
+"main,embed,embed_env"
+],
+[
+"s",
+"몽골어 키보드가 없으면? 설정 방법 보기",
+"keyboard_screen"
+],
+[
+"s",
+"몽골어가림",
+"topic_vocab_screen"
+],
+[
+"s",
+"몽골어는 낱말 끝에 접사를 붙여 뜻을 바꿉니다. 한국어 조사·어미와 거의 1:1 — 모양은 어간의 모음에 맞춰 골라요(모음조화).",
+"affix_screens"
+],
+[
+"s",
+"몽골어로 말해 본 뒤 답을 열어요",
+"l0_course_screen"
+],
+[
+"s",
+"몽골어로 쳐 보기",
+"main_screen"
+],
+[
+"s",
+"몽골어유니버스",
+"main,embed,embed_env"
+],
+[
+"s",
+"몽골어유니버스 · 2026",
+"profile_screen,main_screen"
+],
+[
+"s",
+"무료 1편 · 이용권이 있으면 한 달 5편(하루 1편) · 완성되면 「내 맞춤 회화」에",
+"custom_script_screen"
+],
+[
+"s",
+"무료: L0 문장 전부, 글자·발음·단어, 문법 1~{0}스텝, 언어감각 S1~S{1}",
+"paywall_screen"
+],
+[
+"s",
+"무엇",
+"paywall_screen,dialogue_card_screen,mn_affixes"
+],
+[
+"s",
+"문법",
+"paywall_screen,sense_course_screen,grammar_test_screen"
+],
+[
+"s",
+"문법 {0}",
+"paywall_screen,grammar_lesson_screen"
+],
+[
+"s",
+"문법 {0}스텝부터 · 언어감각 익히기 S{1}부터",
+"paywall_screen"
+],
+[
+"s",
+"문법 · {0}",
+"chunk_index_service"
+],
+[
+"s",
+"문법 레슨",
+"main_screen"
+],
+[
+"s",
+"문장 {0}개",
+"chunk_search_screen,l0_course_screen"
+],
+[
+"s",
+"문장 {0}개에서 찾습니다",
+"chunk_search_screen"
+],
+[
+"s",
+"문장 말하기",
+"speaking_practice_screen,main_screen"
+],
+[
+"s",
+"문장 카드",
+"sentence_flashcard_screen,episode_screen,main_screen"
+],
+[
+"s",
+"문장 카드로 연습",
+"episode_screen"
+],
+[
+"s",
+"문화",
+"dialogue_service"
+],
+[
+"s",
+"물",
+"dialogue_screen,curriculum_screen,entitlement"
+],
+[
+"s",
+"물고기",
+"mn_letters | 몽골어 загас 의 뜻"
+],
+[
+"s",
+"미얀마어",
+"ui_lang"
+],
+[
+"s",
+"미표시(기본) — 힘들어도 보지 않고 익혀보세요",
+"profile_screen"
+],
+[
+"s",
+"바람",
+"verb_map_screen,mn_affixes,mn_letters"
+],
+[
+"s",
+"발음 듣기",
+"keyboard_screen"
+],
+[
+"s",
+"밤",
+"mn_letters,custom_script_service | 몽골어 шөнө 의 뜻"
+],
+[
+"s",
+"방금·확실한 과거. лаа/лоо/лээ/лөө.",
+"mn_affixes"
+],
+[
+"s",
+"방법 1 — 삼성 키보드에 몽골어 추가",
+"mn_keyboard_guide"
+],
+[
+"s",
+"방법 2 — Gboard(구글 키보드)",
+"mn_keyboard_guide"
+],
+[
+"s",
+"방향격",
+"mn_affixes"
+],
+[
+"s",
+"버스를 잘못 탐",
+"custom_script_service"
+],
+[
+"s",
+"버전 {0}",
+"update_screen"
+],
+[
+"s",
+"버전 {0} · 빌드 {1}",
+"update_screen"
+],
+[
+"s",
+"베트남어",
+"ui_lang,l0_course_screen,usage"
+],
+[
+"s",
+"병원 예약 전화",
+"custom_script_service"
+],
+[
+"s",
+"보내는 중…",
+"custom_script_screen"
+],
+[
+"s",
+"보통",
+"pane,curriculum_screen,curriculum_service"
+],
+[
+"s",
+"복수",
+"affix_screens,mn_affixes"
+],
+[
+"s",
+"복습 {0}줄 시작",
+"curriculum_screen"
+],
+[
+"s",
+"복원할 구매가 없습니다",
+"paywall_screen,account_section"
+],
+[
+"s",
+"복원할 구매가 없습니다.",
+"paywall_screen"
+],
+[
+"s",
+"복원했습니다",
+"account_section"
+],
+[
+"s",
+"부정",
+"verb_map_screen,mn_affixes"
+],
+[
+"s",
+"부정사·미래 분사",
+"mn_affixes"
+],
+[
+"s",
+"부탁·권유. аарай/оорой/ээрэй/өөрэй.",
+"mn_affixes"
+],
+[
+"s",
+"부터",
+"embed,ui_lang,paywall_screen"
+],
+[
+"s",
+"부호",
+"alphabet_screen,speak_match"
+],
+[
+"s",
+"불규칙",
+"theme,verb_screen"
+],
+[
+"s",
+"비 오는 날 우산 하나",
+"custom_script_service"
+],
+[
+"s",
+"비밀번호",
+"login_screen,account"
+],
+[
+"s",
+"비슷한 소리: {0}\n\n{1}",
+""
+],
+[
+"s",
+"빈도 {0}위",
+"word_freq_screen,lemma_chips"
+],
+[
+"s",
+"빈도 {0}위 · {1}어 단원 · 탭하면 발음",
+"word_freq_screen"
+],
+[
+"s",
+"빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.",
+"about_screen"
+],
+[
+"s",
+"빈도 단어 (DB)",
+"progress_screen"
+],
+[
+"s",
+"빈칸에 들어갈 말은?",
+"curriculum_screen"
+],
+[
+"s",
+"빵",
+"mn_letters"
+],
+[
+"s",
+"사랑",
+"dialogue_service"
+],
+[
+"s",
+"사전 형태·할 일. 연결 모음 + х.",
+"mn_affixes"
+],
+[
+"s",
+"삭제",
+"profile_screen,account_section"
+],
+[
+"s",
+"삭제하지 못했습니다. 네트워크를 확인하고 다시 시도해 주세요.",
+"account_section"
+],
+[
+"s",
+"살아",
+"mn_affixes"
+],
+[
+"s",
+"삶",
+"mn_letters"
+],
+[
+"s",
+"상사에게 휴가 신청",
+"custom_script_service"
+],
+[
+"s",
+"상황을 한 줄 적어 주세요",
+"custom_script_screen"
+],
+[
+"s",
+"새 빌드가 있습니다",
+"update_screen"
+],
+[
+"s",
+"새 카드",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"새 코스",
+"curriculum_screen"
+],
+[
+"s",
+"새로 고르기",
+"curriculum_screen"
+],
+[
+"s",
+"새로고침",
+"custom_script_screen,custom_script_service"
+],
+[
+"s",
+"새로운 키보드 추가",
+"mn_keyboard_guide"
+],
+[
+"s",
+"생활",
+"dialogue_service"
+],
+[
+"s",
+"서",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"서바이벌",
+"dialogue_service"
+],
+[
+"s",
+"서버 응답 {0}",
+"update_service"
+],
+[
+"s",
+"설정",
+"embed,embed_env,ui_lang"
+],
+[
+"s",
+"설정 앱 열기",
+"mn_keyboard_guide"
+],
+[
+"s",
+"설치",
+"speaking_practice_screen,update_screen,update_service"
+],
+[
+"s",
+"성별",
+"embed,ui_lang,episode_screen"
+],
+[
+"s",
+"성별 = 「나」의 목소리와 그림",
+"learner_setup_dialog"
+],
+[
+"s",
+"성별@남",
+"ui_lang,learner_setup_dialog"
+],
+[
+"s",
+"성별@여",
+"learner_setup_dialog"
+],
+[
+"s",
+"세게 내지 않는 ㄱ. а·о·у 옆에서는 목 깊은 곳에서 나는 소리가 된다.",
+"mn_letters"
+],
+[
+"s",
+"세요",
+"paywall_screen,ui_lang_select_screen,sense_course_screen"
+],
+[
+"s",
+"세탁기가 고장 남",
+"custom_script_service"
+],
+[
+"s",
+"센다: 편 완주 · 그림 카드 맞음  /  안 센다: 앱 오픈 · 스트릭 · 포인트 · 순위",
+"achievement_desk"
+],
+[
+"s",
+"소리가 없다. 앞 자음을 「이」 쪽으로 살짝 부드럽게 한다.",
+"mn_letters"
+],
+[
+"s",
+"소리가 없다. 앞뒤 글자를 끊어 읽으라는 표시.",
+"mn_letters"
+],
+[
+"s",
+"소유",
+"affix_screens,mn_affixes"
+],
+[
+"s",
+"소유·소속. 남성 ын, 여성 ийн(н 뒤 ы/ий, 모음 뒤 н·ний).",
+"mn_affixes"
+],
+[
+"s",
+"속격",
+"mn_affixes"
+],
+[
+"s",
+"속도",
+"tts_service,episode_play_pane"
+],
+[
+"s",
+"수단·길. 어간 모음에 맞춰 аар/оор/ээр/өөр.",
+"mn_affixes"
+],
+[
+"s",
+"스토어에 연결하는 중…",
+"paywall_screen"
+],
+[
+"s",
+"스토어에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+"paywall_screen"
+],
+[
+"s",
+"스페이스바 왼쪽 🌐 를 누르면 다음 키보드로 바뀜",
+"mn_keyboard_guide"
+],
+[
+"s",
+"스페인어",
+"ui_lang,theme"
+],
+[
+"s",
+"습관",
+"verb_map_screen,mn_affixes"
+],
+[
+"s",
+"시",
+"usage_log,main,embed"
+],
+[
+"s",
+"시ㅊ",
+"mn_letters | 몽골어 Ш 다음에 Ч 를 바로 잇는다. 의 뜻"
+],
+[
+"s",
+"시스템 키보드에 몽골어(Монгол) 입력기를 추가하면 앱 안에서 바로 키릴 문자를 칠 수 있어요. 러시아어 키보드에는 Ө·Ү 가 없으니 꼭 몽골어를 고르세요.",
+"mn_keyboard_guide"
+],
+[
+"s",
+"시장에서 호쇼르 추천받기",
+"custom_script_service"
+],
+[
+"s",
+"시험 전날 밤샘 공부",
+"custom_script_service"
+],
+[
+"s",
+"실패",
+"usage_log,embed,custom_script_screen"
+],
+[
+"s",
+"싶",
+"mn_affixes"
+],
+[
+"s",
+"쓰는 중",
+"custom_script_screen"
+],
+[
+"s",
+"아",
+"usage_log,main,embed"
+],
+[
+"s",
+"아는 동사",
+"verb_screen"
+],
+[
+"s",
+"아는 동사 해제",
+"verb_screen"
+],
+[
+"s",
+"아빠",
+"mn_letters"
+],
+[
+"s",
+"아직 검색할 문장이 없습니다",
+"chunk_search_screen"
+],
+[
+"s",
+"아직 단어가 없습니다.",
+"word_flashcard_screen"
+],
+[
+"s",
+"아직 문법 강의가 없습니다.",
+"grammar_lesson_screen"
+],
+[
+"s",
+"아직 문장이 없습니다.\n회화 콘텐츠가 들어오면 여기서 연습할 수 있어요.",
+""
+],
+[
+"s",
+"아직 앱 문장에는 이 접사가 없어요.",
+"affix_screens,affix_sheet"
+],
+[
+"s",
+"아직 없어요. 아래에서 첫 편을 만들어 보세요.",
+"custom_script_screen"
+],
+[
+"s",
+"아직 확인하지 않았습니다.",
+"update_screen"
+],
+[
+"s",
+"아직 회화가 없습니다.",
+"speaking_practice_screen"
+],
+[
+"s",
+"아직이에요",
+"l0_course_screen"
+],
+[
+"s",
+"아홉",
+"mn_letters"
+],
+[
+"s",
+"안",
+"embed,embed_env,ui_lang"
+],
+[
+"s",
+"않",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"알아요",
+"sentence_flashcard_screen,l0_course_screen"
+],
+[
+"s",
+"알아요 {0}",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"앱 독음은 「어」. 실제는 입술을 둥글게 한 「어」라 「오」와 「어」 사이.",
+"mn_letters"
+],
+[
+"s",
+"앱 독음은 「오」. 「우」와 「오」 사이의 느슨한 소리.",
+"mn_letters"
+],
+[
+"s",
+"앱 독음은 「우」. У(오)와 꼭 구별할 것.",
+"mn_letters"
+],
+[
+"s",
+"앱 독음은 「으」지만 실제는 입술을 둥글게 한 「오」에 가깝다. О(어)와 꼭 구별할 것.",
+"mn_letters"
+],
+[
+"s",
+"앱 독음은 「이」.",
+"mn_letters"
+],
+[
+"s",
+"앱 버전",
+"profile_screen"
+],
+[
+"s",
+"앱 소개",
+"cliff,profile_screen,about_screen"
+],
+[
+"s",
+"앱 안 예문 {0}",
+"affix_sheet"
+],
+[
+"s",
+"앱 업데이트",
+"update_screen"
+],
+[
+"s",
+"앱 표기는 「요」지만 실제는 입을 둥글게 한 「여」에 가깝다.",
+"mn_letters"
+],
+[
+"s",
+"야",
+"cliff,dialogue_screen,episode_screen"
+],
+[
+"s",
+"약국에서 두통약 사기",
+"custom_script_service"
+],
+[
+"s",
+"어",
+"usage_log,main,embed"
+],
+[
+"s",
+"어간 {0}-",
+"verb_map_screen"
+],
+[
+"s",
+"어간 모음에 맞는 형태를 고르세요",
+"affix_screens"
+],
+[
+"s",
+"어간 하나에 어미를 바꿔 붙이면 뜻이 갈라집니다. 앱 문장에 나온 동사만 모았어요.",
+"verb_map_screen"
+],
+[
+"s",
+"어느 주제?",
+"custom_script_screen"
+],
+[
+"s",
+"어디에서 왔는지·무엇보다. 어간 모음에 맞춰 аас/оос/ээс/өөс.",
+"mn_affixes"
+],
+[
+"s",
+"어떡하다",
+"mn_letters | 몽골어 яах 의 뜻"
+],
+[
+"s",
+"어떤 상황?",
+"custom_script_screen"
+],
+[
+"s",
+"어순 맞대기",
+"dialogue_service,word_order_panel"
+],
+[
+"s",
+"언어",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"언어 및 형식 → 입력 언어 관리 → +",
+"mn_keyboard_guide"
+],
+[
+"s",
+"언어감각 익히기",
+"paywall_screen,sense_course_screen,main_screen"
+],
+[
+"s",
+"언어를 골라 주세요",
+"ui_lang_select_screen"
+],
+[
+"s",
+"엄마",
+"mn_letters | 몽골어 ээж 의 뜻"
+],
+[
+"s",
+"업데이트는 푸시할 때마다 GitHub Actions가 서명해 올린 APK입니다.\n",
+""
+],
+[
+"s",
+"없",
+"usage_log,embed,ui_lang"
+],
+[
+"s",
+"없음 — 회화에서 「○○」로 보여요",
+"learner_section"
+],
+[
+"s",
+"에",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"에서",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"여",
+"usage_log,embed,pane"
+],
+[
+"s",
+"여기까지만 하기",
+"l0_course_screen"
+],
+[
+"s",
+"여기에 입력",
+"keyboard_screen"
+],
+[
+"s",
+"여럿. 남성 ууд, 여성 үүд(모음 뒤 нууд/нүүд, 사람 뒤 нар).",
+"mn_affixes"
+],
+[
+"s",
+"여성 — 탭하면 남성",
+"learner_section"
+],
+[
+"s",
+"여성 모음",
+"alphabet_screen,mn_letters,word_order_panel"
+],
+[
+"s",
+"여성 모음 단어에서는 「여(ө)」에 가깝게도 난다.",
+"mn_letters"
+],
+[
+"s",
+"여처격",
+"mn_affixes"
+],
+[
+"s",
+"여행",
+"topic_vocab_screen,mn_affixes,dialogue_service"
+],
+[
+"s",
+"여행 몽골어 · {0}항목",
+"topic_vocab_screen"
+],
+[
+"s",
+"연결(~하고서)",
+"mn_affixes"
+],
+[
+"s",
+"연습",
+"sentence_flashcard_screen,episode_screen,speaking_practice_screen"
+],
+[
+"s",
+"연습 {0}/{1}{2}",
+"curriculum_screen"
+],
+[
+"s",
+"연습한 표시와 시험 점수는 사라져요. 통과한 편과 복습 줄은 남아요.",
+"curriculum_screen"
+],
+[
+"s",
+"영상 준비 중",
+"sense_course_screen"
+],
+[
+"s",
+"영상을 보고, 대화를 통째로 외워요. 규칙은 참고에만 있어요.",
+"sense_course_screen"
+],
+[
+"s",
+"영어",
+"ui_lang,mn_letters"
+],
+[
+"s",
+"영어 v보다 w에 가깝다. 독음은 받침 ㅂ이나 「우」로 적는다.",
+"mn_letters"
+],
+[
+"s",
+"예",
+"usage_log,embed_env,l10n"
+],
+[
+"s",
+"예: 게르 캠프에 늦게 도착해서 체크인",
+"custom_script_screen"
+],
+[
+"s",
+"예문 {0}",
+"affix_screens,affix_sheet"
+],
+[
+"s",
+"예문이 부족해 테스트를 만들 수 없습니다.",
+"grammar_test_screen"
+],
+[
+"s",
+"오(앱 독음)",
+"mn_letters"
+],
+[
+"s",
+"오늘 복습",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"오늘 분량",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"오늘 분량 끝",
+"curriculum_screen"
+],
+[
+"s",
+"오늘 분량 끝 · 🔥 {0}일 연속",
+"curriculum_screen"
+],
+[
+"s",
+"오늘: 복습 {0} · 새 편 {1}",
+"curriculum_screen"
+],
+[
+"s",
+"오늘의 새 문장 {0}개",
+"l0_course_screen"
+],
+[
+"s",
+"오늘의 새 문장으로",
+"l0_course_screen"
+],
+[
+"s",
+"오늘의 컷",
+"dialogue_screen,dialogue_service,episode_play_pane"
+],
+[
+"s",
+"오늘의 학습",
+"main_screen"
+],
+[
+"s",
+"오류",
+"speaking_practice_screen,custom_script_screen,purchase"
+],
+[
+"s",
+"와",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"완성",
+"custom_script_screen"
+],
+[
+"s",
+"왔",
+"l0_course_screen,mn_affixes,curriculum_service"
+],
+[
+"s",
+"왕초보",
+"dialogue_screen,dialogue_service"
+],
+[
+"s",
+"외→한",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"외래어 글자",
+"alphabet_screen"
+],
+[
+"s",
+"외우기 모드: {0} (탭하여 전환)",
+"topic_vocab_screen"
+],
+[
+"s",
+"외운 단어 빼기",
+"word_flashcard_screen"
+],
+[
+"s",
+"외운 단어도 보기",
+"word_flashcard_screen"
+],
+[
+"s",
+"외울 대화 10급",
+"main_screen"
+],
+[
+"s",
+"외움 {0} / {1}",
+"word_flashcard_screen"
+],
+[
+"s",
+"외움 해제",
+"topic_vocab_screen"
+],
+[
+"s",
+"외웠어요",
+"word_flashcard_screen,topic_vocab_screen"
+],
+[
+"s",
+"왼쪽에서 고르면 여기에 열립니다 · 회화 재생·카드는 전체 화면",
+"main_screen"
+],
+[
+"s",
+"요",
+"ui_lang,paywall_screen,sentence_flashcard_screen"
+],
+[
+"s",
+"요일@금",
+"achievement_desk"
+],
+[
+"s",
+"요일@목",
+"achievement_desk"
+],
+[
+"s",
+"요일@수",
+"achievement_desk"
+],
+[
+"s",
+"요일@월",
+"ui_lang,achievement_desk"
+],
+[
+"s",
+"요일@일",
+"achievement_desk"
+],
+[
+"s",
+"요일@토",
+"achievement_desk"
+],
+[
+"s",
+"요일@화",
+"achievement_desk"
+],
+[
+"s",
+"우(w)",
+"mn_letters"
+],
+[
+"s",
+"우(앱 독음)",
+"mn_letters"
+],
+[
+"s",
+"우유",
+"mn_letters"
+],
+[
+"s",
+"우즈베크어",
+"ui_lang"
+],
+[
+"s",
+"위에",
+"embed,ui_lang,pane"
+],
+[
+"s",
+"윗니를 아랫입술에 대고 바람을 낸다.",
+"mn_letters"
+],
+[
+"s",
+"유",
+"usage_log,main,embed"
+],
+[
+"s",
+"유료 화면 열람 {0}/{1} ({2}%)",
+"usage_rate_tile"
+],
+[
+"s",
+"유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다",
+"usage"
+],
+[
+"s",
+"유학생 친구와 과제 분담",
+"custom_script_service"
+],
+[
+"s",
+"으(앱 독음)",
+"mn_letters"
+],
+[
+"s",
+"으로",
+"usage_log,embed,ui_lang"
+],
+[
+"s",
+"을",
+"usage_log,main,embed"
+],
+[
+"s",
+"음성 인식을 쓸 수 없습니다. 마이크 권한과 Google 음성 인식 설치를 확인해 주세요.",
+"speaking_practice_screen"
+],
+[
+"s",
+"의",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"이",
+"usage_log,main,embed"
+],
+[
+"s",
+"이 + 모음",
+"alphabet_screen"
+],
+[
+"s",
+"이 말을 몽골어로 해 보세요",
+"dialogue_card_screen"
+],
+[
+"s",
+"이 편들로 연습하고, 코스 시험에서 {0}% 이상이면 다음 코스로 넘어가요.",
+"curriculum_screen"
+],
+[
+"s",
+"이 편은 만들 문제가 없어요.",
+"curriculum_screen"
+],
+[
+"s",
+"이 편은 이용권으로 열립니다.",
+"entitlement"
+],
+[
+"s",
+"이(짧게)",
+"mn_letters"
+],
+[
+"s",
+"이름",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"이름 (예: Alex, Stella)",
+"learner_setup_dialog"
+],
+[
+"s",
+"이름 없음",
+"account_section"
+],
+[
+"s",
+"이메일",
+"login_screen,account,account_section"
+],
+[
+"s",
+"이메일 또는 비밀번호가 맞지 않습니다.",
+"login_screen"
+],
+[
+"s",
+"이메일로 로그인",
+"login_screen"
+],
+[
+"s",
+"이미 한 일·한 적 있는. сан/сон/сэн/сөн.",
+"mn_affixes"
+],
+[
+"s",
+"이번 달 {0}/{1}편 · 하루 1편 · 완성되면 「내 맞춤 회화」에",
+"custom_script_screen"
+],
+[
+"s",
+"이번 달 맞춤 회화를 모두 만들었어요({0}편). 다음 달 1일(한국 시간)에 다시 만들 수 있어요",
+"custom_script_screen"
+],
+[
+"s",
+"이번 묶음 끝!",
+"word_flashcard_screen"
+],
+[
+"s",
+"이번 주 되돌아보기",
+"achievement_desk"
+],
+[
+"s",
+"이번 주 한 줄",
+"achievement_desk"
+],
+[
+"s",
+"이번 주는 아직 조용해요. 편 하나를 끝까지 들어 보세요.",
+"achievement_desk"
+],
+[
+"s",
+"이번 주도 한 걸음씩 가고 있어요",
+"achievement_desk"
+],
+[
+"s",
+"이번 주엔 {0} 주제를 가장 많이 읽었어요",
+"achievement_desk"
+],
+[
+"s",
+"이야기",
+"cliff,dialogue_screen,episode_screen"
+],
+[
+"s",
+"이야기 — 첫 만남",
+"episode_screen"
+],
+[
+"s",
+"이어서 읽기",
+"dialogue_screen"
+],
+[
+"s",
+"이용 중",
+"account_section"
+],
+[
+"s",
+"이용권",
+"paywall_screen,dialogue_screen,curriculum_screen"
+],
+[
+"s",
+"이용권 보기",
+"entitlement"
+],
+[
+"s",
+"이용권 선택",
+"paywall_screen"
+],
+[
+"s",
+"이용권은 있지만 서버가 확인하지 못했어요. 로그인 상태를 확인해 주세요",
+"custom_script_screen"
+],
+[
+"s",
+"이용권을 골라 주세요",
+"paywall_screen"
+],
+[
+"s",
+"이용약관",
+"profile_screen,login_screen,legal_links"
+],
+[
+"s",
+"이웃에게 이사 인사",
+"custom_script_service"
+],
+[
+"s",
+"이전 구매 복원",
+"paywall_screen"
+],
+[
+"s",
+"이전에 산 평생 이용권을 이 기기에서 다시 엽니다",
+"account_section"
+],
+[
+"s",
+"이탈리아어",
+"ui_lang"
+],
+[
+"s",
+"인도네시아어",
+"ui_lang"
+],
+[
+"s",
+"일",
+"usage_log,embed,ui_lang"
+],
+[
+"s",
+"일반 → 삼성 키보드 설정",
+"mn_keyboard_guide"
+],
+[
+"s",
+"일반 → 키보드 → 키보드",
+"mn_keyboard_guide"
+],
+[
+"s",
+"일본어",
+"embed,ui_lang,cliff"
+],
+[
+"s",
+"일상 챗",
+"episode_screen"
+],
+[
+"s",
+"일시정지",
+"episode_play_pane"
+],
+[
+"s",
+"읽기 시작",
+"dialogue_screen"
+],
+[
+"s",
+"입력 방향: 몽골어는 한국어처럼 왼쪽 → 오른쪽으로 칩니다.",
+"mn_keyboard_guide"
+],
+[
+"s",
+"입력 칸을 눌러 키보드 열기",
+"mn_keyboard_guide"
+],
+[
+"s",
+"입력 칸을 눌러 키보드를 연 뒤 스페이스바 옆 🌐 를 길게 눌러 몽골어로 바꾸기",
+"mn_keyboard_guide"
+],
+[
+"s",
+"입술을 둥글게 내밀고 혀는 높게.",
+"mn_letters"
+],
+[
+"s",
+"입술을 둥글게, 혀는 뒤로 조금 낮게.",
+"mn_letters"
+],
+[
+"s",
+"입술을 옆으로, 혀는 높고 앞으로.",
+"mn_letters"
+],
+[
+"s",
+"입술을 작게 둥글게 오므리고 혀는 가운데.",
+"mn_letters"
+],
+[
+"s",
+"입을 둥글게 하되 크게 벌린다. 혀는 뒤로.",
+"mn_letters"
+],
+[
+"s",
+"입을 조금 벌리고 혀는 앞으로.",
+"mn_letters"
+],
+[
+"s",
+"입을 크게 벌리고 혀는 낮게.",
+"mn_letters"
+],
+[
+"s",
+"있는 곳·때. 받침 뒤 연결 모음 + д(모음·н·л 뒤에는 д, г·р·с 뒤에는 т 만 붙기도 함).",
+"mn_affixes"
+],
+[
+"s",
+"자기",
+"mn_affixes,art_service,custom_script_service"
+],
+[
+"s",
+"자기의 ~",
+"mn_affixes"
+],
+[
+"s",
+"자막",
+"about_screen,episode_play_pane"
+],
+[
+"s",
+"자음",
+"alphabet_screen,mn_affixes,mn_letters"
+],
+[
+"s",
+"자음 조음 위치 그림 보기",
+"letter_sound_sheet"
+],
+[
+"s",
+"자주 나오는 단어",
+"chunk_search_screen,chunk_index_service"
+],
+[
+"s",
+"자주 쓰는 문장",
+"l0_course_screen,main_screen,entitlement"
+],
+[
+"s",
+"장거리 버스를 놓침",
+"custom_script_service"
+],
+[
+"s",
+"재귀 소유",
+"mn_affixes"
+],
+[
+"s",
+"재생",
+"dialogue_screen,curriculum_screen,main_screen"
+],
+[
+"s",
+"저작권",
+"profile_screen"
+],
+[
+"s",
+"저장",
+"usage_log,embed,embed_env"
+],
+[
+"s",
+"전부 맞혔어요!",
+"grammar_test_screen"
+],
+[
+"s",
+"전체",
+"embed,ui_lang,pane"
+],
+[
+"s",
+"전체 35",
+"alphabet_screen"
+],
+[
+"s",
+"전체 결과 · {0} / {1}",
+"speaking_practice_screen"
+],
+[
+"s",
+"전체 듣기",
+"curriculum_screen"
+],
+[
+"s",
+"전체 회화 — 회화에서 학습 체크하면 그 회화만 모아 보여 줍니다",
+"speaking_practice_screen"
+],
+[
+"s",
+"절벽 v2 · 단어 2026-11-03",
+"about_screen"
+],
+[
+"s",
+"절벽 단어",
+"about_screen,word_freq_screen,main_screen"
+],
+[
+"s",
+"절벽 단어 — L0→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 회화에 나오는 말 중 목록 밖 단어가 「회화」 구간으로 뒤에 붙습니다.",
+"about_screen"
+],
+[
+"s",
+"절벽구간 — 이 앱이 단어를 나누는 기준",
+"profile_screen,about_screen"
+],
+[
+"s",
+"절벽구간 단어만",
+"word_freq_screen"
+],
+[
+"s",
+"점수 {0}",
+"keyboard_screen"
+],
+[
+"s",
+"접사",
+"cliff,alphabet_screen,about_screen"
+],
+[
+"s",
+"접사 나누기는 자동 분석이라 틀릴 수 있어요.",
+"affix_sheet"
+],
+[
+"s",
+"접사 사전",
+"affix_screens,mn_affixes"
+],
+[
+"s",
+"접사 카드",
+"affix_screens,mn_affixes,affix_sheet"
+],
+[
+"s",
+"접사 카드로 연습",
+"affix_screens,affix_sheet"
+],
+[
+"s",
+"접수됐어요. 몇 분 뒤 「내 맞춤 회화」에 들어와요",
+"custom_script_screen"
+],
+[
+"s",
+"정답",
+"sentence_flashcard_screen,word_flashcard_screen,grammar_test_screen"
+],
+[
+"s",
+"정답 독음 · {0}",
+"grammar_test_screen"
+],
+[
+"s",
+"정보",
+"theme,paywall_screen,profile_screen"
+],
+[
+"s",
+"정중한 명령",
+"mn_affixes"
+],
+[
+"s",
+"조건",
+"embed,verb_map_screen,mn_affixes"
+],
+[
+"s",
+"조격",
+"mn_affixes"
+],
+[
+"s",
+"조금만 더",
+"curriculum_screen"
+],
+[
+"s",
+"종합 패키지 1년 — 모든 언어",
+"paywall_screen"
+],
+[
+"s",
+"종합 패키지 — Talkverse 모든 언어 앱",
+"paywall_screen"
+],
+[
+"s",
+"종합 패키지 평생 — 모든 언어(서비스 운영 기간 동안)",
+"paywall_screen"
+],
+[
+"s",
+"좋은",
+"mn_letters"
+],
+[
+"s",
+"주어 자신의 것. 격어미 뒤에도 붙는다(гэртээ = 자기 집에).",
+"mn_affixes"
+],
+[
+"s",
+"주제 단어",
+"main_screen,word_lookup"
+],
+[
+"s",
+"주제·상황·레벨을 고르면 나만의 1편 · 첫 편 무료",
+"custom_script_screen"
+],
+[
+"s",
+"주제·상황·레벨을 고르면 나만의 회화 1편을 만들어 드려요. 완성까지 몇 분 걸리고, 첫 1편은 무료예요.",
+"custom_script_screen"
+],
+[
+"s",
+"주제별 단어",
+"topic_vocab_screen"
+],
+[
+"s",
+"주제별 표현",
+"main_screen"
+],
+[
+"s",
+"준비 중",
+"sense_course_screen,login_screen,grammar_lesson_screen"
+],
+[
+"s",
+"중국어 번체",
+"ui_lang"
+],
+[
+"s",
+"중급",
+"dialogue_service"
+],
+[
+"s",
+"중성 모음",
+"alphabet_screen"
+],
+[
+"s",
+"지갑을 잃어버림",
+"custom_script_service"
+],
+[
+"s",
+"지금 이 앱",
+"update_screen"
+],
+[
+"s",
+"지금 코스 · {0}편",
+"curriculum_screen"
+],
+[
+"s",
+"지금 코스를 그만두고 새로 고를까요?",
+"curriculum_screen"
+],
+[
+"s",
+"지금·곧 하는 일. на/но/нэ/нө.",
+"mn_affixes"
+],
+[
+"s",
+"지금은 만들 수 없어요. 잠시 뒤 다시 시도해 주세요",
+"custom_script_screen"
+],
+[
+"s",
+"지난 시험 {0}점",
+"curriculum_screen"
+],
+[
+"s",
+"진한 칸 = 앱 문장에 나온 형태 · 흐린 칸 = 규칙으로 만든 형태(확인용)",
+"verb_map_screen"
+],
+[
+"s",
+"진행",
+"profile_screen,curriculum_screen,sync_screen"
+],
+[
+"s",
+"진행 · Явц",
+"progress_screen"
+],
+[
+"s",
+"집",
+"sentence_flashcard_screen,login_screen,curriculum_screen"
+],
+[
+"s",
+"집중",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"짧은 「이」. 앞 모음에 붙어 이중모음을 만든다.",
+"mn_letters"
+],
+[
+"s",
+"쪽",
+"pane,platform,dialogue_screen"
+],
+[
+"s",
+"차",
+"theme,dialogue_screen,sense_course_screen"
+],
+[
+"s",
+"차강사르 세배 예절 배우기",
+"custom_script_service"
+],
+[
+"s",
+"참고",
+"sense_course_screen,main_screen,purchase"
+],
+[
+"s",
+"찾는 청크가 없습니다",
+"chunk_search_screen"
+],
+[
+"s",
+"채팅",
+"episode_screen,dialogue_service"
+],
+[
+"s",
+"책",
+"dialogue_screen,mn_letters,dialogue_service | 몽골어 ном 의 뜻"
+],
+[
+"s",
+"처음 설치할 때 한 번 「출처를 알 수 없는 앱 설치」 허용이 필요합니다.",
+"update_screen"
+],
+[
+"s",
+"처음 한 번만 그림을 내려받습니다. 다음부터는 바로 열립니다.",
+"sync_screen"
+],
+[
+"s",
+"처음부터 다시",
+"ui_lang_select_screen,speaking_practice_screen"
+],
+[
+"s",
+"처음이면 가장 낮은 레벨부터 권해요. 문법 레벨과는 따로예요.",
+"curriculum_screen"
+],
+[
+"s",
+"첫 1편은 무료예요. 다음 편부터는 이용권이 필요해요",
+"custom_script_screen"
+],
+[
+"s",
+"첫 데이트 장소 정하기",
+"custom_script_service"
+],
+[
+"s",
+"첫 룸메이트와 규칙 정하기",
+"custom_script_service"
+],
+[
+"s",
+"청크 검색",
+"chunk_search_screen,main_screen"
+],
+[
+"s",
+"초기화",
+"main,embed,profile_screen"
+],
+[
+"s",
+"초기화 완료",
+"profile_screen"
+],
+[
+"s",
+"초보",
+"dialogue_screen,dialogue_service"
+],
+[
+"s",
+"초원 투어 기사와 일정 정하기",
+"custom_script_service"
+],
+[
+"s",
+"최상급",
+"dialogue_service"
+],
+[
+"s",
+"최신 빌드",
+"update_screen"
+],
+[
+"s",
+"최신 상태입니다",
+"update_screen"
+],
+[
+"s",
+"추천",
+"curriculum_screen,curriculum_service,custom_script_service"
+],
+[
+"s",
+"추천으로 채우기",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"취소",
+"paywall_screen,profile_screen,purchase"
+],
+[
+"s",
+"친구",
+"dialogue_service,custom_script_service"
+],
+[
+"s",
+"친구 생일 깜짝 파티 준비",
+"custom_script_service"
+],
+[
+"s",
+"카자흐어",
+"ui_lang,sense_course_screen"
+],
+[
+"s",
+"카카오",
+"login_screen"
+],
+[
+"s",
+"카카오 로그인",
+"login_screen"
+],
+[
+"s",
+"커피",
+"mn_letters | 몽골어 кофе 의 뜻"
+],
+[
+"s",
+"컴퓨터",
+"mn_letters | 몽골어 компьютер 의 뜻"
+],
+[
+"s",
+"코스 시험",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"코스 시험 보기 ({0}% 이상 통과)",
+"curriculum_screen"
+],
+[
+"s",
+"코스 통과!",
+"curriculum_screen"
+],
+[
+"s",
+"크메르어",
+"ui_lang"
+],
+[
+"s",
+"키릴 문자",
+"alphabet_screen,main_screen,art_service"
+],
+[
+"s",
+"키릴 문자와 발음",
+"alphabet_screen"
+],
+[
+"s",
+"키보드 바꾸기",
+"mn_keyboard_guide"
+],
+[
+"s",
+"키보드 설정",
+"keyboard_screen,mn_keyboard_guide"
+],
+[
+"s",
+"키보드 설정법",
+"keyboard_screen"
+],
+[
+"s",
+"키보드 연습",
+"main_screen,keyboard_screen"
+],
+[
+"s",
+"탈격",
+"mn_affixes"
+],
+[
+"s",
+"태국어",
+"ui_lang"
+],
+[
+"s",
+"탭하면 다시",
+"affix_sheet"
+],
+[
+"s",
+"탭하면 뒤집기",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"탭하면 앞면",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"탭하면 정답",
+"word_flashcard_screen"
+],
+[
+"s",
+"탭해서 변경",
+"profile_screen"
+],
+[
+"s",
+"탭해서 확인",
+"dialogue_card_screen"
+],
+[
+"s",
+"턴",
+"dialogue_screen,sense_course_screen,l0_course_screen"
+],
+[
+"s",
+"테스트",
+"sense_course_screen,grammar_test_screen,grammar_lesson_screen"
+],
+[
+"s",
+"토크버스 커리큘럼",
+"paywall_screen,curriculum_screen,main_screen"
+],
+[
+"s",
+"토크버스 커리큘럼 2단계 이상",
+"paywall_screen"
+],
+[
+"s",
+"통과",
+"sense_course_screen,speaking_practice_screen,curriculum_screen"
+],
+[
+"s",
+"틀렸어요",
+"dialogue_card_screen"
+],
+[
+"s",
+"틀린 문제를 다시 확인해 보세요",
+"grammar_test_screen"
+],
+[
+"s",
+"틀린 카드를 다시 봅니다",
+"dialogue_card_screen"
+],
+[
+"s",
+"패턴 {0} · 예문 {1}",
+"grammar_lesson_screen"
+],
+[
+"s",
+"패턴 · {0}",
+"grammar_test_screen"
+],
+[
+"s",
+"편 {0} 완주 · 그림 카드 {1}장 맞음",
+"achievement_desk"
+],
+[
+"s",
+"편의점 알바 첫날",
+"custom_script_service"
+],
+[
+"s",
+"평생 이용권(서비스 운영 기간 동안)",
+"paywall_screen"
+],
+[
+"s",
+"포르투갈어",
+"ui_lang"
+],
+[
+"s",
+"표시 — 탭하면 숨김",
+"profile_screen"
+],
+[
+"s",
+"표현",
+"topic_vocab_screen,dialogue_card_screen,main_screen"
+],
+[
+"s",
+"프랑스어",
+"ui_lang"
+],
+[
+"s",
+"프로필",
+"embed,ui_lang,paywall_screen"
+],
+[
+"s",
+"필리핀어",
+"ui_lang"
+],
+[
+"s",
+"하고 싶다. 동사 어간 + маар/моор/мээр/мөөр(조격 -аар 와 모양이 비슷하니 주의).",
+"mn_affixes"
+],
+[
+"s",
+"하루 목표",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"학습",
+"usage_log,embed,ui_lang"
+],
+[
+"s",
+"학습 기록 초기화",
+"profile_screen,achievement_service"
+],
+[
+"s",
+"학습자",
+"embed,profile_screen,main_screen"
+],
+[
+"s",
+"학습자 프로필",
+"profile_screen,learner_prefs"
+],
+[
+"s",
+"학습한 회화 — 탭하면 바로 시작합니다",
+"speaking_practice_screen"
+],
+[
+"s",
+"학업",
+"dialogue_service"
+],
+[
+"s",
+"한",
+"usage_log,main,embed"
+],
+[
+"s",
+"한 동작 뒤 다음 동작. аад/оод/ээд/өөд.",
+"mn_affixes"
+],
+[
+"s",
+"한 번 결제 · 자동 갱신 없음",
+"paywall_screen"
+],
+[
+"s",
+"한 장면을 마쳤어요",
+"achievement_desk"
+],
+[
+"s",
+"한 주 더 복습하면 80%가 돼요.",
+"l0_course_screen"
+],
+[
+"s",
+"한→외",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"한국 학습자, 오늘도 시작해요",
+"main_screen"
+],
+[
+"s",
+"한국어",
+"ui_lang,tr_text,l10n"
+],
+[
+"s",
+"한국어 ㄹ보다 세게 혀를 여러 번 떤다. 단어 끝은 「르」.",
+"mn_letters"
+],
+[
+"s",
+"한국어 ㅂ처럼 힘 빼고 약하게. 영어 b처럼 목을 울리지 않을 때가 많다.",
+"mn_letters"
+],
+[
+"s",
+"한국어 ㅈ과 거의 같다(러시아어 ж 소리가 아니다).",
+"mn_letters"
+],
+[
+"s",
+"한국어 번역 토글",
+"episode_screen"
+],
+[
+"s",
+"한국어로는 {0}",
+"affix_sheet"
+],
+[
+"s",
+"한국어에 없는 소리. ㄹ을 낸 채 「ㅎ」 같은 바람을 섞는다고 생각하면 가깝다.",
+"mn_letters"
+],
+[
+"s",
+"한국어에 없는 소리. 외래어에만 쓴다.",
+"mn_letters"
+],
+[
+"s",
+"한국어와 다른 곳만 잠깐",
+"sense_course_screen"
+],
+[
+"s",
+"한글 독음",
+"ui_lang,chunk_search_screen,profile_screen"
+],
+[
+"s",
+"한글 보고 몽골어로",
+"main_screen"
+],
+[
+"s",
+"한글독음 숨기기",
+"ko_reading"
+],
+[
+"s",
+"한글독음 표시",
+"ko_reading"
+],
+[
+"s",
+"할",
+"embed,ui_lang,paywall_screen"
+],
+[
+"s",
+"함께",
+"cliff,login_screen,verb_map_screen"
+],
+[
+"s",
+"함께·가지고 있는. 남성 тай, 원순 той, 여성 тэй.",
+"mn_affixes"
+],
+[
+"s",
+"해",
+"usage_log,embed,platform"
+],
+[
+"s",
+"해·년",
+"mn_letters"
+],
+[
+"s",
+"해요",
+"l0_course_screen,curriculum_screen,main_screen"
+],
+[
+"s",
+"핵심 동사",
+"progress_screen,verb_screen"
+],
+[
+"s",
+"핵심 표현 {0}/{1} 기억",
+"achievement_desk"
+],
+[
+"s",
+"했",
+"paywall_screen,l0_course_screen,login_screen"
+],
+[
+"s",
+"혀 뒤를 붙였다가 숨을 세게 내며 뗀다.",
+"mn_letters"
+],
+[
+"s",
+"혀 뒤를 입천장 뒤에 가까이 대고 바람을 긁어 낸다.",
+"mn_letters"
+],
+[
+"s",
+"혀 뒤를 입천장 뒤에 붙였다 뗀다. 남성 모음 단어에선 더 목 안쪽.",
+"mn_letters"
+],
+[
+"s",
+"혀 앞을 입천장 앞에 붙였다 뗀다. 숨은 약하게.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 떨어 굴린다.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 윗잇몸 가까이, 바람을 내보낸다.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 윗잇몸에 대고 「ㅈ」을 앞쪽에서 낸다.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 윗잇몸에 붙였다 뗀다. 숨은 약하게.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 윗잇몸에 붙였다가 숨을 세게 내며 뗀다.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 윗잇몸에 붙인 채 혀 양옆으로 바람을 비벼 낸다.",
+"mn_letters"
+],
+[
+"s",
+"혀끝을 윗잇몸에. 단어 끝에서는 혀 뒤로(ㅇ받침).",
+"mn_letters"
+],
+[
+"s",
+"혀를 입천장 앞쪽으로 올리고 입술을 조금 내민다.",
+"mn_letters"
+],
+[
+"s",
+"현재·미래",
+"mn_affixes"
+],
+[
+"s",
+"형태 {0}",
+"verb_map_screen"
+],
+[
+"s",
+"홈",
+"embed,platform,dialogue_screen"
+],
+[
+"s",
+"화면 언어",
+"embed,ui_lang,tr_text"
+],
+[
+"s",
+"확인",
+"embed,grammar_test_screen,speaking_practice_screen"
+],
+[
+"s",
+"확인 문제",
+"curriculum_screen,curriculum_service"
+],
+[
+"s",
+"확인 중",
+"update_service,account_section"
+],
+[
+"s",
+"확인 중…",
+"account_section"
+],
+[
+"s",
+"확인하는 중…",
+"update_screen"
+],
+[
+"s",
+"환불 규정",
+"usage_log,embed,usage"
+],
+[
+"s",
+"환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.",
+"usage"
+],
+[
+"s",
+"회식에서 자기소개",
+"custom_script_service"
+],
+[
+"s",
+"회의에 지각해서 사과",
+"custom_script_service"
+],
+[
+"s",
+"회화",
+"embed,cliff,paywall_screen"
+],
+[
+"s",
+"회화 {0}-{1}",
+"word_freq_screen"
+],
+[
+"s",
+"회화 · {0}",
+"chunk_index_service"
+],
+[
+"s",
+"회화 · Яриа",
+"conversation_screen"
+],
+[
+"s",
+"회화 — 몽골어 회화는 L3 까지 만듭니다.",
+"about_screen"
+],
+[
+"s",
+"회화 단어 포함 (+{0})",
+"word_freq_screen"
+],
+[
+"s",
+"회화 레벨을 골라요",
+"curriculum_screen"
+],
+[
+"s",
+"회화 속 「나」 이름",
+"learner_setup_dialog"
+],
+[
+"s",
+"회화 장면",
+"art_service,episode_play_pane"
+],
+[
+"s",
+"회화 진행·동사 기록·성과를 모두 지웁니다. 메모는 유지돼요.",
+"profile_screen"
+],
+[
+"s",
+"회화 턴",
+"progress_screen,dialogue_audio,chunk_index_service"
+],
+[
+"s",
+"회화·동사·성과 기록 삭제",
+"profile_screen"
+],
+[
+"s",
+"회화에서 불릴 이름",
+"learner_section"
+],
+[
+"s",
+"힌디어",
+"ui_lang,speak_match"
+],
+[
+"s",
+"힌트",
+"sentence_flashcard_screen,speaking_practice_screen,affix_screens"
+],
+[
+"s",
+"힌트 끄기",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"힌트 켜기",
+"sentence_flashcard_screen"
+],
+[
+"s",
+"힘 뺀 ㄷ. 단어 끝에서는 「드」처럼 들린다.",
+"mn_letters"
+],
+[
+"s",
+"힘들어도 독음을 보지 않고 익혀보세요",
+"ko_reading"
+],
+[
+"s",
+"🇰🇷 한국어와 비교",
+"letter_sound_sheet"
+],
+[
+"s",
+"🌱 첫 복습을 해냈어요. 시작이 제일 어려운 거예요!",
+"l0_course_screen"
+],
+[
+"s",
+"🎉 달성률 {0}% 달성! 목표였던 80%를 넘었어요!",
+"l0_course_screen"
+],
+[
+"s",
+"🎉 달성률 {0}% 달성! 절반을 넘었어요. 입에 붙기 시작했어요.",
+"l0_course_screen"
+],
+[
+"s",
+"🎉 정답!",
+"keyboard_screen"
+],
+[
+"s",
+"🏆 달성률 100%! 전부 말했어요. 정말 대단해요!",
+"l0_course_screen"
+],
+[
+"s",
+"👄 소리 나는 곳 · 입 모양",
+"letter_sound_sheet"
+],
+[
+"s",
+"👍 3일 안에 돌아왔어요. 잊기 전에 딱 맞춰 왔어요!",
+"l0_course_screen"
+],
+[
+"s",
+"👏 달성률 10% 달성! 첫 고지를 넘었어요. 이대로만 하면 돼요.",
+"l0_course_screen"
+],
+[
+"s",
+"👏 달성률 {0}% 달성! 지난번보다 더 많이 말했어요.",
+"l0_course_screen"
+],
+[
+"s",
+"💪 오늘 또 했어요! 한 번 더 한 만큼 입에 더 붙어요.",
+"l0_course_screen"
+],
+[
+"s",
+"🔊 예시 단어 — 누르면 듣기",
+"letter_sound_sheet"
+],
+[
+"s",
+"🔥 {0}일 연속",
+"curriculum_screen"
+],
+[
+"s",
+"🔥 {0}일째 매일 하고 있어요. 최고예요!",
+"l0_course_screen"
+],
+[
+"s",
+"😊 일주일 안에 돌아왔어요. 다시 온 게 제일 잘한 거예요!",
+"l0_course_screen"
+],
+[
+"s",
+"🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요.",
+"l0_course_screen"
+],
+[
+"t",
+"Achievement: load 실패 {0}",
+""
+],
+[
+"t",
+"ArtService: manifest 실패 {0}",
+""
+],
+[
+"t",
+"ArtService: manifest 파싱 실패 {0}",
+""
+],
+[
+"t",
+"ArtService: scene manifest 실패 {0} {1}",
+""
+],
+[
+"t",
+"ContentSync: 매니페스트 실패 {0}",
+""
+],
+[
+"t",
+"ContentSync: 받기 실패 {0} {1}",
+""
+],
+[
+"t",
+"ContentSync: 색인 읽기 실패 {0}",
+""
+],
+[
+"t",
+"ContentSync: 장면 매니페스트 해석 실패 {0}",
+""
+],
+[
+"t",
+"CurriculumStages: 서버 받기 실패 {0}",
+""
+],
+[
+"t",
+"CustomScript: {0} {1} 실패 {2}",
+""
+],
+[
+"t",
+"CustomScript: 보관 목록 파싱 실패 {0}",
+""
+],
+[
+"t",
+"CustomScript: 편 파싱 실패 {0}",
+""
+],
+[
+"t",
+"DialogueAudio: 목록 실패 {0}",
+""
+],
+[
+"t",
+"DialogueAudio: 재생 실패 {0} {1} {2}",
+""
+],
+[
+"t",
+"ScriptSync: 받기 실패 {0}",
+""
+],
+[
+"t",
+"ScriptSync: 상태 읽기 실패 {0}",
+""
+],
+[
+"t",
+"{0}단계",
+"l10n,speaking_practice_screen"
+]
+]

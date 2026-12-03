@@ -179,7 +179,15 @@ class UiLang {
   }
 
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
+  /// 「문맥@글」 꼴의 키(요일@월 · 성별@남)는 같은 글자가 다른 뜻으로도 쓰일 때 번역을 가르는 표시다.
+  /// 한국어 화면과 번역이 없는 언어에서는 @ 뒤만 그린다.
+  static final _ctx = RegExp(r'^[가-힣]{1,4}@(?=[가-힣])');
   static String tr(String ko) {
+    final at = _ctx.firstMatch(ko);
+    if (at != null) {
+      final h = code == 'ko' ? null : _s[ko];
+      return h != null && h.isNotEmpty ? h : ko.substring(at.end);
+    }
     if (code == 'ko' || ko.isEmpty || !_hangul.hasMatch(ko)) return ko;
     final hit = _s[ko];
     if (hit != null) return hit;

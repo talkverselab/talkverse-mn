@@ -53,7 +53,7 @@ class KoReadingToggleAction extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              tr('한'),
+              tr('독음@한'),
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
