@@ -179,3 +179,9 @@
 - 젬마로 회화를 바꿔 쓰면 `python3 tools/paraphrase_trainset_mn.py` 로 `data/train/paraphrase/mn.jsonl` 을 다시 만든다(M6 `~/talkverse/train/paraphrase/mn.jsonl` 로도 복사됨). 지금 240줄 = L2 11~30편.
 - 고쳐 썼거나 밑글을 쓴 줄(gc·d)은 버린 변형의 까닭을 `data/train/paraphrase/dropped_why_mn.tsv` 에 적어야 한다 — `--dump` 가 빠진 것을 찍는다.
 - 스크립트는 L2 폴더(`data/newtalk/l2`)만 읽는다. L3 를 젬마로 돌리면 폴더·level 을 받게 고쳐야 한다. L1·L2 1~10편은 젬마를 거치지 않아 들어 있지 않다.
+
+## 화면 언어 — 12-03 저녁에 바뀐 것
+- 사용자 지시(vi 창, vi 세션 전달): 메뉴(화면 문구)는 Fable 로, 뜻풀이(회화 뜻·낱말 뜻·문법 설명)는 Sonnet 으로 **나중에**. → 뜻풀이 나머지 19개 언어는 시작하지 않고 멈춤.
+- mn 의 화면 문구 20개 언어와 영어 뜻풀이는 그 전 지시대로 Haiku 로 번역한 것. Fable 로 다시 할지는 사용자 답을 기다림(uk·vi 에 물음).
+- 앱: 고른 언어의 뜻풀이 묶음이 없으면 영어 묶음을 쓰고, 번역 언어에서는 번역 없는 한글만의 글(독음)을 그리지 않음(`UiLang.show`, vi 새 판과 같음).
+- 진행률 페이지의 「지금 상태」 표와 「사용자가 정할 것」은 `tools/freq/cliff_artifact_mn.py` 의 STATE·TODO 를 손으로 고친다.
