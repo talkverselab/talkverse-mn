@@ -13,7 +13,7 @@ P
 }
 for id in "$@"; do
   [[ -s $D/out/$id.md ]] && ok $id && { echo "skip $id"; continue; }
-  { cat tools/prompts/write_l2_mn.md; echo; echo "이번 편 뼈대:"; echo; cat $D/brief/$id.txt; } > $TMP/m.txt
+  { cat tools/prompts/write_shadow_mn.md; echo; echo "이번 편 뼈대:"; echo; cat $D/brief/$id.txt; } > $TMP/m.txt
   for try in 1 2; do
     r=$(GEMINI_AUTO=1 GEMINI_ANY=1 /usr/bin/python3 tools/gemini_send.py $TMP/m.txt $D/out/$id.md 2>&1 | tail -1)
     echo "$(date +%H:%M) $id $try $r" | tee -a $LOG

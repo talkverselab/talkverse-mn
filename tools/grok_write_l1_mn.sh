@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 새 L1 채팅 회화를 Grok 이 처음부터 쓴다(사용자 12-02 「그록에 요청해줘」 → 「새 회화 쓰기」). 뼈대 data/newtalk/l1/brief/<id>.txt → 답 data/newtalk/l1/out/<id>.md
 #   GROK_HOST=m4 GROK_CDP_PORT=9235 GROK_CHAT=<방 id> zsh tools/grok_write_l1_mn.sh <id>...
-# 방 첫 메시지에 규칙(tools/prompts/write_grok_l1_mn.md)을 글로 붙인다(첨부 없음). 8줄·화자 순서가 뼈대와 다르면 같은 방에서 한 번 다시. LIMIT 이면 멈춤.
+# 방 첫 메시지에 규칙(tools/prompts/write_shadow_mn.md)을 글로 붙인다(첨부 없음). 8줄·화자 순서가 뼈대와 다르면 같은 방에서 한 번 다시. LIMIT 이면 멈춤.
 cd "$(dirname "$0")/.."
 D=data/newtalk/l1; LOG=$D/run.log; chat="${GROK_CHAT:-}"; TMP=$(mktemp -d)
 ok() { python3 - "$1" <<'P'
@@ -21,7 +21,7 @@ send() {
 }
 for id in "$@"; do
   [[ -s $D/out/$id.md ]] && ok $id && { echo "skip $id"; continue; }
-  if [[ -z $chat ]]; then { cat tools/prompts/write_grok_l1_mn.md; echo; echo "위가 이 방의 규칙이다. 첫 편 뼈대:"; echo; cat $D/brief/$id.txt; } > $TMP/m.txt
+  if [[ -z $chat ]]; then { cat tools/prompts/write_shadow_mn.md; echo; echo "위가 이 방의 규칙이다. 첫 편 뼈대:"; echo; cat $D/brief/$id.txt; } > $TMP/m.txt
   else cp $D/brief/$id.txt $TMP/m.txt; fi
   send $id $TMP/m.txt; rc=$?
   [[ $rc -eq 3 ]] && { echo "LIMIT — 멈춤" | tee -a $LOG; exit 3; }
