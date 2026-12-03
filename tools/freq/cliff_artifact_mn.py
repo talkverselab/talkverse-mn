@@ -178,13 +178,13 @@ mix = Z['mix']; mt = sum(mix.values())
 now = datetime.datetime.now().strftime('%Y년 %-m월 %-d일 %H:%M')
 # 새 회화 쓰기·리뷰 진행률 — 손으로 고친다(바뀔 때마다 이 표와 날짜를 고치고 다시 게시). 리뷰 페이지 = tools/newtalk_review_page_mn.py
 REVIEW_URL = 'https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw'
-PROG_AT = '2026-12-03 17:00'
+PROG_AT = '2026-12-03 19:30'
 PROG = [  # 레벨, 묶음, 쓴 편/예정, 쓴 곳, 검수, 사용자 리뷰(끝난 편, 대상 편 — 대상 0 이면 리뷰 없음), 리뷰 메모, 앱
-    ('L0', '자주 쓰는 문장 200', '200 / 200문장', 'Claude', 'Gemini — 틀린 곳 0', (0, 0), '리뷰 대상 아님', '200문장 들어감 · 음성 400개'),
-    ('L1', '채팅 20편 · 8줄', '20 / 20편', 'Grok', 'Gemini 지적 → Claude 82줄 고침', (20, 20), '65줄 반영 — 3편 통째, 19편 장면 바뀜', '20편 들어감(빌드 33)'),
-    ('L2', '새로 쓰는 30편 · 12줄 — 1~10편', '10 / 10편', 'Gemini', '아직 안 함', (0, 0), '이대로 쓸지 다시 쓸지 정해야 함', '0편'),
-    ('L2', '새로 쓰는 30편 · 12줄 — 11~30편', '20 / 20편', 'Claude 밑글 → Gemma 바꿔 말하기', 'Gemini 지적 98개 중 53개 반영', (0, 0), '원고만 커밋 — 리뷰 페이지에는 아직 안 올림', '0편 — 음성도 아직'),
-    ('L3', '영역별 · 줄 수 제한 없음', '0편 (편 수 미정)', 'Gemini 예정(반전 지시 없이)', '—', (0, 0), '리뷰 없이 출시하기로 함', '0편'),
+    ('L0', '자주 쓰는 문장 200', '200 / 200문장', '밑글 모델', '검수 모델 — 틀린 곳 0', (0, 0), '리뷰 대상 아님', '200문장 들어감 · 음성 400개'),
+    ('L1', '채팅 20편 · 8줄', '20 / 20편', '집필 모델', '검수 모델 지적 → 82줄 고침', (20, 20), '65줄 반영 — 3편 통째, 19편 장면 바뀜', '20편 들어감'),
+    ('L2', '새로 쓰는 30편 · 12줄 — 1~10편', '10 / 10편', '검수 모델이 직접 씀', '아직 안 함', (0, 0), '이대로 쓸지 다시 쓸지 정해야 함', '0편'),
+    ('L2', '새로 쓰는 30편 · 12줄 — 11~30편', '20 / 20편', '밑글 → 바꿔쓰기 모델 → 검토', '검수 모델 지적 98개 중 53개 반영', (0, 0), '240줄 = 바꿔쓰기 그대로 141 · 고침 92 · 밑글 7. 리뷰 페이지에는 아직 안 올림', '0편 — 음성도 아직'),
+    ('L3', '영역별 · 줄 수 제한 없음', '0편 (편 수 미정)', '같은 순서로 쓸 예정(반전 지시 없이)', '—', (0, 0), '리뷰 없이 출시하기로 함', '0편'),
 ]
 def _bar(d, n):
     if not n: return '<span class="mut">—</span>'
@@ -194,6 +194,29 @@ prog = (f'<section><h2>새 회화 리뷰 진행</h2><p>사용자 리뷰는 대�
         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>레벨</th><th style="text-align:left">묶음</th><th>쓴 것</th><th style="text-align:left">쓴 곳</th><th style="text-align:left">검수</th><th style="text-align:left">사용자 리뷰</th><th style="text-align:left">리뷰 메모</th><th style="text-align:left">앱</th></tr></thead><tbody>'
         + ''.join(f'<tr><td><b>{a}</b></td><td style="text-align:left">{e(b)}</td><td>{e(c)}</td><td style="text-align:left">{e(d)}</td><td style="text-align:left">{e(g)}</td><td style="text-align:left;white-space:nowrap">{_bar(*r)}</td><td style="text-align:left">{e(m)}</td><td style="text-align:left">{e(ap)}</td></tr>' for a, b, c, d, g, r, m, ap in PROG)
         + '</tbody></table></div><p class="mut" style="margin-top:10px">검수에서 고친 몽골어는 원어민 확인을 받지 않았습니다. 회화는 레벨 낱말 목표보다 자연스러움을 먼저 둡니다.</p></section>')
+# 지금 상태(uk 공지 12-03 저녁) — 손으로 고친다
+STATE = [
+    ('회화 — 앱에 든 것', '170편 · 1,652줄', '옛 회화 150편(레벨 표시 R1 90 · R2 36 · R3 24) + 새 L1 채팅 20편. 그 밖에 L0 문장 200개.'),
+    ('회화 — 새로 썼지만 앱 밖', 'L2 30편 · 360줄', '1~10편은 검수 전, 11~30편은 검수 반영 끝. 사용자 리뷰 전이라 앱·음성 없음.'),
+    ('무료 범위', '화면 204개 = 무료 89 · 이용권 115', '무료: L0 문장 10일 전부 · 새 L1 채팅 10편 · 옛 회화 57편 · 언어감각 10회 · 문법 2과. 시험 화면은 목록에 없음. 새 기준(L0 전부 · L1 절반 · 나머지 다섯 편씩)으로는 아직 안 바꿈.'),
+    ('화면 언어 — 화면 문구', '21개 언어 · 문구 821개', '한국어 + 번역 20개 언어. 언어마다 29~53개는 비어 있어 한국어로 나옴(발음 조각 · 개발용 문구). 원어민 확인 없음.'),
+    ('화면 언어 — 뜻풀이', '영어 1개 언어 끝 · 5,767문장', '회화 뜻 · 낱말 뜻 · 문법 설명. 나머지 19개 언어는 아직.'),
+    ('음성 — 녹음 있는 줄', '1,852줄', '회화 170편 1,652줄 + L0 문장 200개, 모두 남 · 여 두 목소리.'),
+    ('음성 — 기기 음성으로 읽는 것', '낱말 카드 1,500개 · 언어감각 예문 · 문법 문제 · 표현 찾기', '녹음이 없어 휴대폰의 읽기 기능으로 냄.'),
+    ('음성 — 대기', '360줄', '새 L2 30편. 쓰기로 정해지면 만듦.'),
+    ('낱말 그림', '있음 1,331 · 없음 169', '앱 단어장 1,500개 기준. 장면 컷은 10장.'),
+    ('마지막 빌드', '빌드 43 · 2026-12-03', '안드로이드. 화면 언어 고르기와 20개 언어 문구가 들어감. 폰에서 눌러 보는 확인은 아직.'),
+]
+TODO = ['검수 모델이 쓴 L2 1~10편을 그대로 쓸지, 11~30편처럼 다시 쓸지',
+        '리뷰 페이지의 옛 L2 30편을 내리고 새 30편을 올릴지',
+        '한국을 전제로 한 회화 두 편을 숨길지 다시 쓸지',
+        '몽골어 앱에도 OPI 메뉴를 넣을지',
+        '무료 범위를 새 기준으로 바꿀지, L0A · L0B 구분을 앱에서도 합칠지',
+        '큰 화면(새 단어 · 문법 한 장 · 부록)을 어느 차례로 옮길지',
+        'L1 20편을 새 순서로 다시 쓸지']
+state = ('<section><h2>지금 상태</h2><p class="mut">' + PROG_AT + ' 기준입니다.</p><div class="tw" style="margin-top:10px"><table><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">수</th><th style="text-align:left">설명</th></tr></thead><tbody>'
+         + ''.join(f'<tr><td style="text-align:left"><b>{e(a)}</b></td><td style="text-align:left">{e(b)}</td><td style="text-align:left">{e(c)}</td></tr>' for a, b, c in STATE)
+         + '</tbody></table></div><h2 style="margin-top:18px">사용자가 정할 것</h2><ol style="margin:8px 0 0 20px;padding:0">' + ''.join(f'<li style="margin:4px 0">{e(t)}</li>' for t in TODO) + '</ol></section>')
 # 회화의 구간별 커버률(uk 공지 12-03) — tools/freq/talk_coverage_mn.py 가 센 값
 CV = json.load(open(R / 'data/freq/talk_coverage_mn.json', encoding='utf-8'))
 def _cv(r):
@@ -209,7 +232,8 @@ page = f"""<title>몽골어 절벽구간과 진행률</title>
 <p class="mut">{now} 기준입니다. 확정한 절벽구간 네 단계(L0 1~{E[1]}위 · L1 ~{E[2]:,} · L2 ~{E[3]:,} · L3 ~{E[4]:,}위, 기본형과 접사를 각각 한 낱말로 셈)로 회화와 낱말이 어디까지 됐는지 정리했고, 아래쪽에 구간을 끊은 방법과 그래프, 낱말 목록을 붙였습니다. 회화는 {nOld}편입니다.</p></header>
 <section><h2>레벨의 뜻과 회화 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">음성</th></tr></thead><tbody>{''.join(drow(l) for l in LVS)}</tbody></table></div>
-<p class="mut" style="margin-top:10px">레벨은 L3까지입니다. 옛 회화 {nOld}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3로 옮기고 도메인별로 묶습니다. L3는 턴 수 제한이 없습니다. L1·L2에는 쓸 만한 편만 남기고, 나머지는 절벽구간 낱말에 맞춰 새로 씁니다. 목표는 L1 {PL['n1']}편(8턴), L2 {PL['n2']}편(12턴)입니다. L1·L2에 남길 옛 회화는 아직 고르지 않았고, 새 회화는 아직 쓰기 전이라 0편입니다.</p></section>
+<p class="mut" style="margin-top:10px">레벨은 L3까지입니다. 옛 회화 {nOld}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3로 옮기고 도메인별로 묶습니다. L3는 턴 수 제한이 없습니다. L1·L2에는 쓸 만한 편만 남기고, 나머지는 절벽구간 낱말에 맞춰 새로 씁니다. 목표는 L1 {PL['n1']}편(8턴), L2 {PL['n2']}편(12턴)입니다. 새 회화는 L1 20편이 앱에 들어갔고 L2 30편은 원고만 있습니다(아래 「새 회화 리뷰 진행」). 아래 표의 「지금 있는 것」은 옛 회화 기준입니다.</p></section>
+{state}
 {prog}
 {cover}
 <section><h2>레벨별 낱말 목표</h2>
