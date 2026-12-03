@@ -175,7 +175,7 @@
 "grammar/sense_course.json": "be0b812b583b",
 "i18n/de.json": "c9c22a45d28d",
 "i18n/en.json": "1367fbd6b0b4",
-"i18n/es.json": "9f1d835d125f",
+"i18n/es.json": "a16f4bb6f6dd",
 "i18n/fil.json": "e8d7d889c711",
 "i18n/fr.json": "6c1e788776be",
 "i18n/hi.json": "b7b746672e4b",
@@ -195,5 +195,5 @@
 "i18n/zh-Hant.json": "b826ba9683bf",
 "sentences/mn_l0.json": "7d8c78aeea77"
 },
-"rev": 14
+"rev": 15
 }
