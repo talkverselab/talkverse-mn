@@ -167,3 +167,10 @@
 - 사용자 12-02 오후: L1 리뷰 반영(`tools/newtalk_user_l1_mn.py`, 65줄 — 3편 통째, 19편 장면 바뀜). 리뷰 페이지에서 L1 은 뺐고 L2 30편만 남김. 여성 학습자 이름 = 스텔라(Стелла). **「L3를 리뷰 안하고 일단 출시하는것으로 하자」 — 새 L3 회화는 사용자 리뷰 없이 앱에 넣는다**(아직 쓰지 않음, 영역 묶음도 미정). 회화는 낱말 목표보다 자연스러움이 먼저.
 - 사용자 12-02: **L3 Gemini 프롬프트에는 반전 요소를 넣지 않는다**(「반전요소를 프롬프터에 넣지마 제미나이가 바보네」) — L2 에서 반전 줄(twist·twist_type)을 주자 Gemini 가 뜻이 안 통하는 줄을 지어냈다. L3 뼈대(plan)에도 twist 칸을 두지 않고, 장면·화자·넣을 낱말만 준다. (12-03: 새 규칙 `tools/prompts/write_shadow_mn.md` 에는 반전 항목이 없다.)
 - 아티팩트(jhaha 계정, `mcp__claude-artifacts__publish_files` 로 다시 게시): **진행률** https://claude.ai/artifact/53rdcKrk5oezJ8PgR1racK (slug 20caa0e4-955e-47d1-adf5-500dbfa08a0c, `tools/freq/cliff_artifact_mn.py` — 맨 위 「새 회화 쓰기와 리뷰 진행률」 표 PROG 는 손으로 고침) · **리뷰** https://claude.ai/artifact/JatMzDapyHfhWb6rTuHriw (slug 8e668df2-cb94-4991-9cca-0d0fc4b47424). 옛 진행률 주소(DcsW7N…)는 옛 계정 것이라 이 계정에서 못 고친다.
+
+## 화면 언어(설명 언어) — 2026-12-03
+- 처음 켤 때 고르고 프로필에서 바꾼다. 21개 = 한국어 + 번역 20개(몽골어 대신 베트남어). 코드 `app/lib/core/ui_lang.dart`·`tr_text.dart`(material Text 를 가림)·`screens/ui_lang_select_screen.dart`, `tr()`·`trf()` 는 그대로 쓰되 묶음에서 찾는다.
+- 화면 문구: `python3 tools/i18n/extract_ui.py` → `data/i18n/ui_src.json`(821개) → 번역 담당이 `data/i18n/work/<코드>.json`(번호순 목록) → `tools/i18n/assemble.py <코드>`(검사) → `tools/i18n/pack_ui.py` → `tools/script_publish.py --publish`. 새 문구는 빠진 것만 번역해 더한다.
+- 뜻풀이: `tools/i18n/extract_content.py` → `data/i18n/content_chunks/c1~c9` → `content_work/<코드>/` → `assemble_content.py <코드> <묶음>` → `pack_content.py --upload`(서버 `script/mn/i18n_content/<코드>.json`, 고른 언어만 받음). **영어만 끝남**(5,767문장, 절벽 단어 뜻은 단어장의 en 칸). 나머지 19개 언어는 아직.
+- 번역 에이전트는 동시에 2개까지(계정 한도 공용). 번역은 자동 검사만 거쳤고 원어민 확인은 없다. 지침에 「로마자로」라고 적으면 한국어 조사를 로마자로 적어 오는 일이 있었다 — 접사 풀이는 뜻으로.
+- 뜻풀이 가운데 Text 가 아닌 길로 그리는 화면(직접 만든 TextSpan 등)은 번역이 안 될 수 있다 — 폰에서 영어로 바꿔 확인하지 못했다.
