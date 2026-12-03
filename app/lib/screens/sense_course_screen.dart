@@ -353,6 +353,7 @@ final _kMark = RegExp(r'\{([^|}]+)\|(\d+)\}');
 String plainMarked(String s) => s.replaceAllMapped(_kMark, (m) => m.group(1)!);
 
 List<InlineSpan> markedSpans(String s, TextStyle base) {
+  s = UiLang.tr(s); // 뜻풀이는 색칠 표시째 번역 묶음에 있다 — 나누기 전에 옮긴다(몽골어 줄은 그대로)
   final out = <InlineSpan>[];
   var i = 0;
   for (final m in _kMark.allMatches(s)) {
