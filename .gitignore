@@ -61,3 +61,6 @@ db/gemini_check/
 scripts/__pycache__/
 *.pyc
 data/i18n/content_out/
+
+# 학습셋은 공개 저장소에 올리지 않는다(로컬과 M6 ~/talkverse/train 에만)
+/data/train/

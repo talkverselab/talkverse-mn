@@ -551,28 +551,78 @@
    "title": "별 세다가"
   },
   {
-   "page": "l2_talk_11",
+   "page": "l2_talk_01",
    "tier": "free",
+   "title": "승강기 앞 밤샘 이웃 인사"
+  },
+  {
+   "page": "l2_talk_02",
+   "tier": "free",
+   "title": "길에서 우연히 마주친 옛 동기"
+  },
+  {
+   "page": "l2_talk_03",
+   "tier": "free",
+   "title": "길에서 버스 정류장 묻기"
+  },
+  {
+   "page": "l2_talk_04",
+   "tier": "free",
+   "title": "모임에서 처음 인사하고 직업을 묻다"
+  },
+  {
+   "page": "l2_talk_05",
+   "tier": "free",
+   "title": "막히는 길 택시 잡담"
+  },
+  {
+   "page": "l2_talk_06",
+   "tier": "pro",
+   "title": "주말에 같이 영화 보자고 전화함"
+  },
+  {
+   "page": "l2_talk_07",
+   "tier": "pro",
+   "title": "약속에 늦어서 토라진 사라"
+  },
+  {
+   "page": "l2_talk_08",
+   "tier": "pro",
+   "title": "감기 걸린 사라에게 달려가기"
+  },
+  {
+   "page": "l2_talk_09",
+   "tier": "pro",
+   "title": "어제 답장 늦어 사과하는 통화"
+  },
+  {
+   "page": "l2_talk_10",
+   "tier": "pro",
+   "title": "사라 집에서 첫인사"
+  },
+  {
+   "page": "l2_talk_11",
+   "tier": "pro",
    "title": "심심해서 건 전화"
   },
   {
    "page": "l2_talk_12",
-   "tier": "free",
+   "tier": "pro",
    "title": "연락 없던 친구"
   },
   {
    "page": "l2_talk_13",
-   "tier": "free",
+   "tier": "pro",
    "title": "돈 좀 빌려줘"
   },
   {
    "page": "l2_talk_14",
-   "tier": "free",
+   "tier": "pro",
    "title": "사라가 좋아졌어"
   },
   {
    "page": "l2_talk_15",
-   "tier": "free",
+   "tier": "pro",
    "title": "여자친구 생긴 친구"
   },
   {
