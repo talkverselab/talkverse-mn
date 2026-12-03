@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 새 L2 회화를 Gemini 가 처음부터 쓴다(사용자 12-02 「이 다음회화는 제미나이에게 맡겨버리자」, 검수는 Claude — 「니가」).
+# 새 L2 회화를 Gemini 가 처음부터 쓴다(12-03 따라 말하기 기준으로 다시 — 규칙 write_shadow_mn.md, 뼈대 newtalk_plan_l2_mn.py).
 #   GEMINI_CDP_PORT=9235 zsh tools/gemini_write_l2_mn.sh <id>...   뼈대 data/newtalk/l2/brief → 답 data/newtalk/l2/out/<id>.md
 # 편마다 새 대화(규칙 + 뼈대). 12줄·화자 순서가 뼈대와 다르면 한 번 다시. 60초 간격. BLOCKED·LOGGEDOUT 이면 멈춤.
 cd "$(dirname "$0")/.."
