@@ -4,6 +4,14 @@
 
 
 
+## 2026-12-03 — 베트남어 일주일 체크리스트 점검 (`~/talkverse/vi/docs/WEEK_CHECKLIST_20261203.md`, vi 창 사용자 지시) — 점검만, 아직 안 고침
+**1장 서버로 갱신되는 것**
+- 있음: 1-1 회화 원고(`script_sync.dart`·`script_publish.py`) · 1-2 언어감각 과정 · 1-3 중 문법 강의·L0 문장 · 1-6 커리큘럼(앱 rev 4, 서버 3 — 올리기는 uk) · 1-7 회화 음성 목록 · 1-9 그림 목록 · 1-10 환불 기준(`usage.dart` 가 `rule.none_from` 읽음).
+- **없음**: 1-3 의 절벽 단어(`freq/mn_words.csv` 를 앱 안 파일에서 DB 로 넣음)·여행 낱말(`vocab/*.json`)·동사 표(`grammar/verbs_core.json`) — 서버 원고 대상이 아니고 화면도 앱 안 파일만 읽는다 · 1-4 OPI 실전연습(메뉴 자체가 없음) · 1-5 회화 주제 묶음 표(`DialogueService.islands` 가 코드에 박혀 있음) · 1-8 언어감각 영상(영상 재생 부품이 없어 「영상 준비 중」 칸만, 몽골어 영상도 아직 없음) · 1-9 의 `scene_temp` 표시.
+**2장 화면** — 없음: 2-2 L0A·L0B 구분 없애기(`core/cliff.dart` 가 아직 L0A·L0B·L1·L2·L3) · 2-4 회화 앞 「새 단어」 · 2-5 「문법 한 장」 · 2-6 「누적 단어 포함」 · 2-7 문장 말하기 건너뛰기 단추 · 2-12 OPI 메뉴 · 2-13 부록 · 2-9 무료 범위(L0 전부·L1 절반·나머지 다섯 편씩 — 지금은 서버 단계의 free 값). 있음(같은지는 안 견줌): 2-3 L0 과정(`l0_course_screen.dart`, 지도 핀은 없음) · 2-8 달성(`achievement_service.dart`·`progress_screen.dart`) · 2-10 결제 화면 환불 문구 · 2-11 열람 기록 v2 · 2-14 글자 화면(`alphabet_screen.dart`, 조음도 없음).
+**3장 내용** — 3-1 **한국 사람임이 드러나는 곳이 남아 있음**: 회화 `r1_survival_a2`(「한국에서 왔어요」·수원 5년)·`r2_work_b1`(한국 회사·서울·김치)·`r1_culture_a5`, 옛 `dialogues/L1.json`, 문법 `lesson1·2.json`, `sense_course.json` — 몽골어 본문에 Солонгос·Сөүл 18곳. 두 회화는 장면 자체가 한국 사람 전제라 고치면 다시 쓰기·음성 다시 만들기. 3-2 언어교류앱 ✓ · 3-3 술·클럽 장면 없음(낱말 훑기) · 3-8·3-9 새 회화 방식·커버률 ✓(진행 중) · 3-4~3-7 은 안 봄.
+사용자에게 물은 것(12-03 알림): OPI 를 넣을지 · L0A·L0B 합치기 · 무료 범위 · 한국 전제 회화 두 편 처리 · 큰 화면(새 단어·문법 한 장·부록) 차례.
+
 ## 2026-12-03 — 새 L2 30편: Claude 밑글 → Gemma 바꿔 말하기 → Claude 검토 → Gemini 검수 (uk 공지 5821c62c·0428ae1a·3f9a82f5)
 - **이어서 할 일**: uk 의 「젬마 시작」을 기다린다(Gemma 줄 서기 — 베트남어 다음이 소수언어, 서로 한 편씩). 받으면 `python3 tools/gemma_para_l2_mn.py l2_talk_16 … l2_talk_30`(16편은 12줄 중 4줄만 와서 실패, 다시 보냄) → 다 받으면 uk 에 「젬마 끝」. 그 뒤 줄 고르기 → Gemini 검수 → 확정 → 커버률 → 진행률 아티팩트 → uk 에 한 줄(편 수·젬마 통과/버림·제미나이 지적 수·저장 위치, 구간별 커버률·아티팩트 주소).
 - **저장 위치**(`data/newtalk/l2/`): `plan.json`·`brief/`(뼈대 30장면, `tools/newtalk_plan_l2_mn.py`) · `gemini_out/`(새 프롬프트로 Gemini 가 쓴 1~10편 — 쓸지는 사용자 결정, 지우지 않음) · `draft/`(Claude 밑글 11~30편, `_src.txt` 가 원본) · `gemma/`(줄마다 변형 2개 JSON) · `pick/_src.txt`(줄마다 고른 문장과 출처 G·S·C·D) → `picked/`(`tools/newtalk_build_l2_mn.py`) · `gemini_check/`(Gemini 지적, `GEMINI_CDP_PORT=9235 zsh tools/gemini_check_l2_mn.sh <id>…`) · `final/`(확정본, `tools/newtalk_final_l2_mn.py` 의 FIX 표에 받아들인 지적을 적는다).
