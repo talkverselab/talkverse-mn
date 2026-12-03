@@ -81,6 +81,9 @@ class Dialogue {
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final String? art;
+
+  /// 이용권 없이 열리는 편(편 파일의 `free` — tools/free_mark_mn.py 가 붙인다, 서버 원고로 바꿀 수 있다).
+  final bool free;
   const Dialogue({
     required this.id,
     required this.region,
@@ -93,6 +96,7 @@ class Dialogue {
     required this.expressions,
     required this.turns,
     this.art,
+    this.free = false,
   });
 
   /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 「나」).
@@ -108,6 +112,7 @@ class Dialogue {
   /// 편 파일(`R*/<주제>/<id>.json`) 하나 → 회화.
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
+        free: j['free'] == true,
         region: j['region'] as String? ?? 'R1',
         island: j['island'] as String? ?? '',
         title: j['title'] as String? ?? '',

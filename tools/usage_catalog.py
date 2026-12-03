@@ -16,7 +16,7 @@ cur = J('curriculum_mn.json')
 free_ids = {i for s in cur['stages'] if s.get('free', s['n'] == 1) for i in s['dialogueIds']}
 for p in sorted(glob.glob(str(A / 'dialogues/R[0-4]/*/*.json'))):
     d = json.load(open(p, encoding='utf-8'))
-    add(d['id'], 'free' if d['region'] in ('R0', 'R1') or d['id'] in free_ids else 'pro', d['title'])
+    add(d['id'], 'free' if d.get('free') else 'pro', d['title'])
 old = J('dialogues/L1.json')
 for e in old['episodes']:
     if e.get('turns'):

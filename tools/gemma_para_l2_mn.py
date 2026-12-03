@@ -22,26 +22,34 @@ ASK = '''아래는 몽골어 학습용 회화 한 편이다(성우가 읽고 학
 답은 JSON 만: {{"lines":[{{"n":1,"v":["…","…"]}}, … ,{{"n":12,"v":["…","…"]}}]}}'''
 
 
-def one(i):
-    p = PLAN[i]; body = (D / 'draft' / f'{i}.md').read_text(encoding='utf-8')
-    body = '\n'.join(l.split(' / ')[0] + '   (뜻: ' + l.split(' / ')[1] + ')' for l in body.splitlines() if re.match(r'\d', l))
+def ask(p, body, want):
+    tail = '' if len(want) == 12 else f"\n이번에는 {', '.join(map(str, want))}번 줄만 답한다(다른 줄은 앞뒤 흐름 참고용)."
     req = {'model': 'gemma4:31b-it-qat', 'stream': False, 'think': False, 'format': 'json',
            'options': {'temperature': 0.7, 'num_ctx': 4096},
            'messages': [{'role': 'system', 'content': SYS},
-                        {'role': 'user', 'content': ASK.format(scene=p['scene'], who=p['who'], reg=p['register'], body=body)}]}
-    t = time.time()
+                        {'role': 'user', 'content': ASK.format(scene=p['scene'], who=p['who'], reg=p['register'], body=body) + tail}]}
     r = json.load(urllib.request.urlopen(urllib.request.Request(URL, json.dumps(req).encode(), {'Content-Type': 'application/json'}), timeout=1800))
-    j = json.loads(r['message']['content']); assert len(j['lines']) == 12, len(j['lines'])
+    return {int(l['n']): l['v'] for l in json.loads(r['message']['content'])['lines'] if isinstance(l.get('v'), list) and l['v']}
+
+
+def one(i):
+    """12줄을 한 번에 묻고, 일부만 오면(젬마가 가끔 몇 줄에서 끊는다) 빠진 줄만 한 번 더 묻는다. 그래도 빠진 줄은 빈 칸(밑글을 씀)."""
+    p = PLAN[i]; body = (D / 'draft' / f'{i}.md').read_text(encoding='utf-8')
+    body = '\n'.join(l.split(' / ')[0] + '   (뜻: ' + l.split(' / ')[1] + ')' for l in body.splitlines() if re.match(r'\d', l))
+    t = time.time(); got = ask(p, body, list(range(1, 13)))
+    miss = [n for n in range(1, 13) if n not in got]
+    if miss: got.update({n: v for n, v in ask(p, body, miss).items() if n in miss})
+    j = {'lines': [{'n': n, 'v': got.get(n, [])} for n in range(1, 13)]}
     (D / 'gemma').mkdir(exist_ok=True)
     (D / 'gemma' / f'{i}.json').write_text(json.dumps(j, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    return round(time.time() - t)
+    return f"{round(time.time() - t)} s 빈 줄 {sum(not l['v'] for l in j['lines'])}"
 
 
 for i in sys.argv[1:]:
     if (D / 'gemma' / f'{i}.json').exists(): print('skip', i); continue
     for attempt in (1, 2):
         try:
-            print(time.strftime('%H:%M'), i, 'OK', one(i), 's', flush=True); break
+            print(time.strftime('%H:%M'), i, 'OK', one(i), flush=True); break
         except Exception as e:
             print(time.strftime('%H:%M'), i, 'FAIL', attempt, repr(e)[:200], flush=True)
             if attempt == 1: time.sleep(300)

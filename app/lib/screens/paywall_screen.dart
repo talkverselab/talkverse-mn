@@ -76,11 +76,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const SizedBox(height: 10),
                   // 이용권으로 열리는 것(PAYWALL_SPEC §2 유료 목록 그대로)
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
-                  _row(Icons.check_circle, tr('회화 2단계 이상 편 전부')),
+                  _row(Icons.check_circle, tr('L1~L3 회화 전체(무료는 L1 절반·L2·L3 다섯 편씩)')),
                   _row(Icons.check_circle, trf('문법 {0}스텝부터 · 언어감각 익히기 S{1}부터', [CurriculumStages.instance.freeSteps + 1, CurriculumStages.instance.freeSenseLevels + 1])),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
-                  _row(Icons.check_circle_outline, trf('무료: 커리큘럼·회화 1단계, 글자·발음·단어, 문법 1~{0}스텝, 언어감각 S1~S{1}', [CurriculumStages.instance.freeSteps, CurriculumStages.instance.freeSenseLevels]), muted: true),
+                  _row(Icons.check_circle_outline, trf('무료: L0 문장 전부, 글자·발음·단어, 문법 1~{0}스텝, 언어감각 S1~S{1}', [CurriculumStages.instance.freeSteps, CurriculumStages.instance.freeSenseLevels]), muted: true),
                   if (Purchase.loadState.value == 'failed' || (Purchase.loadState.value == 'ok' && Purchase.products.value.isEmpty))
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),

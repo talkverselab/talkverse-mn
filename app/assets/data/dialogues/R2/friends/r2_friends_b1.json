@@ -1,6 +1,7 @@
 {
  "id": "r2_friends_b1",
  "region": "R2",
+ "free": true,
  "island": "friends",
  "kind": "short",
  "draft": true,

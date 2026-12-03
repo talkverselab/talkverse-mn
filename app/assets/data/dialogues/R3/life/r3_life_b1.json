@@ -1,6 +1,7 @@
 {
  "id": "r3_life_b1",
  "region": "R3",
+ "free": true,
  "island": "life",
  "kind": "long",
  "draft": true,

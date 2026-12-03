@@ -1,6 +1,7 @@
 {
  "id": "r3_love_b1",
  "region": "R3",
+ "free": true,
  "island": "love",
  "kind": "short",
  "draft": true,

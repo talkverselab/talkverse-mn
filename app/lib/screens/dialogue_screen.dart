@@ -209,6 +209,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
   @override
   void initState() {
     super.initState();
+    if (Entitlement.dialogueLocked(d)) return; // 잠긴 편은 열람 기록을 남기지 않는다
     DialogueService.instance.setLastOpened(d.id);
     Usage.dialogue(d);
   }
@@ -223,6 +224,13 @@ class _DialogueScreenState extends State<DialogueScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (Entitlement.dialogueLocked(d)) {
+      return LockedEpisode(title: '${d.emoji} ${d.title}', onUnlocked: () {
+        DialogueService.instance.setLastOpened(d.id);
+        Usage.dialogue(d);
+        if (mounted) setState(() {});
+      });
+    }
     final wide = isWide(context);
     return Scaffold(
       backgroundColor: AppColors.washi,

@@ -462,7 +462,7 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
   @override
   void initState() {
     super.initState();
-    Usage.dialogue(d);
+    if (!Entitlement.dialogueLocked(d)) Usage.dialogue(d); // 잠긴 편은 열람 기록을 남기지 않는다
   }
 
   @override
@@ -507,6 +507,12 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (Entitlement.dialogueLocked(d)) {
+      return LockedEpisode(title: d.title, onUnlocked: () {
+        Usage.dialogue(d);
+        if (mounted) setState(() {});
+      });
+    }
     return Scaffold(
       backgroundColor: AppColors.cal,
       appBar: AppBar(

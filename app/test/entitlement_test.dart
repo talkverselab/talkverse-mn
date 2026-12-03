@@ -27,9 +27,19 @@ void main() {
     expect(Entitlement.grammarStepFree(2), isFalse);
     expect(Entitlement.senseLevelFree(4), isTrue);
     expect(Entitlement.senseLevelFree(5), isFalse);
-    final r1 = DialogueService.instance.list(region: 'R1').first, r2 = DialogueService.instance.list(region: 'R2').first;
-    expect(Entitlement.dialogueFree(r1), isTrue);
-    expect(Entitlement.dialogueFree(r2), isFalse);
+    // 무료 회화 = 편 파일의 free: L1 절반 · L2·L3 다섯 편씩(2026-12-03)
+    int free(String r) => DialogueService.instance.list(region: r).where(Entitlement.dialogueFree).length;
+    expect(free('R1'), DialogueService.instance.list(region: 'R1').length ~/ 2);
+    expect(free('R2'), 5);
+    expect(free('R3'), 5);
+    // 잠금은 편을 여는 화면에서: 무료 표시가 없는 편은 1단계에 들어 있어도 잠긴다. 이용권이 있으면 열린다.
+    final paid = DialogueService.instance.list(region: 'R1').firstWhere((d) => !d.free);
+    expect(svc.levelList('1').any((d) => !d.free), isTrue);
+    expect(Entitlement.dialogueLocked(paid), isTrue);
+    expect(Entitlement.dialogueLocked(DialogueService.instance.list(region: 'R1').firstWhere((d) => d.free)), isFalse);
+    Purchase.owned.value = {'lang_mn_life': 0};
+    expect(Entitlement.dialogueLocked(paid), isFalse);
+    Purchase.owned.value = const {};
   });
 
   test('이용권: 몽골어·종합은 열림, 다른 언어·기한 지난 구독은 안 열림', () {

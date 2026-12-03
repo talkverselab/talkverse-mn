@@ -80,6 +80,7 @@ class CustomScriptItem {
       m['region'] ??= level;
       m['island'] ??= domain;
       m['kind'] = 'custom';
+      m['free'] = true; // 맞춤 회화는 만들 때 이미 권한을 봤다 — 편 잠금 대상이 아님
       final d = Dialogue.fromJson(m);
       if (d.turns.isNotEmpty) {
         dialogue = d;
