@@ -174,3 +174,8 @@
 - 뜻풀이: `tools/i18n/extract_content.py` → `data/i18n/content_chunks/c1~c9` → `content_work/<코드>/` → `assemble_content.py <코드> <묶음>` → `pack_content.py --upload`(서버 `script/mn/i18n_content/<코드>.json`, 고른 언어만 받음). **영어만 끝남**(5,767문장, 절벽 단어 뜻은 단어장의 en 칸). 나머지 19개 언어는 아직.
 - 번역 에이전트는 동시에 2개까지(계정 한도 공용). 번역은 자동 검사만 거쳤고 원어민 확인은 없다. 지침에 「로마자로」라고 적으면 한국어 조사를 로마자로 적어 오는 일이 있었다 — 접사 풀이는 뜻으로.
 - 뜻풀이 가운데 Text 가 아닌 길로 그리는 화면(직접 만든 TextSpan 등)은 번역이 안 될 수 있다 — 폰에서 영어로 바꿔 확인하지 못했다.
+
+## 바꿔쓰기 학습셋 — 2026-12-03
+- 젬마로 회화를 바꿔 쓰면 `python3 tools/paraphrase_trainset_mn.py` 로 `data/train/paraphrase/mn.jsonl` 을 다시 만든다(M6 `~/talkverse/train/paraphrase/mn.jsonl` 로도 복사됨). 지금 240줄 = L2 11~30편.
+- 고쳐 썼거나 밑글을 쓴 줄(gc·d)은 버린 변형의 까닭을 `data/train/paraphrase/dropped_why_mn.tsv` 에 적어야 한다 — `--dump` 가 빠진 것을 찍는다.
+- 스크립트는 L2 폴더(`data/newtalk/l2`)만 읽는다. L3 를 젬마로 돌리면 폴더·level 을 받게 고쳐야 한다. L1·L2 1~10편은 젬마를 거치지 않아 들어 있지 않다.
