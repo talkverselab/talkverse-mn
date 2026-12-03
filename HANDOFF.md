@@ -4,6 +4,14 @@
 
 
 
+## 2026-12-03 — 새 L2 30편: Claude 밑글 → Gemma 바꿔 말하기 → Claude 검토 → Gemini 검수 (uk 공지 5821c62c·0428ae1a·3f9a82f5)
+- **이어서 할 일**: uk 의 「젬마 시작」을 기다린다(Gemma 줄 서기 — 베트남어 다음이 소수언어, 서로 한 편씩). 받으면 `python3 tools/gemma_para_l2_mn.py l2_talk_16 … l2_talk_30`(16편은 12줄 중 4줄만 와서 실패, 다시 보냄) → 다 받으면 uk 에 「젬마 끝」. 그 뒤 줄 고르기 → Gemini 검수 → 확정 → 커버률 → 진행률 아티팩트 → uk 에 한 줄(편 수·젬마 통과/버림·제미나이 지적 수·저장 위치, 구간별 커버률·아티팩트 주소).
+- **저장 위치**(`data/newtalk/l2/`): `plan.json`·`brief/`(뼈대 30장면, `tools/newtalk_plan_l2_mn.py`) · `gemini_out/`(새 프롬프트로 Gemini 가 쓴 1~10편 — 쓸지는 사용자 결정, 지우지 않음) · `draft/`(Claude 밑글 11~30편, `_src.txt` 가 원본) · `gemma/`(줄마다 변형 2개 JSON) · `pick/_src.txt`(줄마다 고른 문장과 출처 G·S·C·D) → `picked/`(`tools/newtalk_build_l2_mn.py`) · `gemini_check/`(Gemini 지적, `GEMINI_CDP_PORT=9235 zsh tools/gemini_check_l2_mn.sh <id>…`) · `final/`(확정본, `tools/newtalk_final_l2_mn.py` 의 FIX 표에 받아들인 지적을 적는다).
+- **지금까지**: 11~15편 확정(60줄 = 젬마 그대로 40·밑글과 같은 문장 4·젬마를 Claude 가 고침 16·밑글 0, Gemini 지적 20개 중 15개 반영). 16~30편은 밑글만.
+- 규칙: 버릴 변형도 뜻·문법이 멀쩡하면 Claude 가 고쳐 확정하고 Gemma 에 다시 보내지 않는다. 구간 낱말이 남은 변형을 고른다. **저장소 커밋까지만 — 앱·서버·리뷰 페이지·음성에는 넣지 않는다.**
+- **커버률**: `python3 tools/freq/talk_coverage_mn.py [--missing L1]` → `data/freq/talk_coverage_mn.json`. 12-03 값(앱 회화 170편 + 새 L2 30편): L0 26/26 · L1 199/225(88%) · L2 352/744(47%) · L3 244/1,114(21%). 구간 낱말은 기본형만(접사 토큰 뺌). L1 에서 빠진 낱말은 자막 말뭉치의 호칭·욕설·시사 낱말이 많다 — 사용자 12-02 「자연스러움이 더 중요해」에 따라 억지로 넣지 않는다.
+- 리뷰 페이지 아티팩트에는 내린 옛 L2 30편이 아직 올라 있다(사용자에게 알림, 비울지는 미정).
+
 ## 운영 사실 (2026-12-03 `app/CLAUDE.md` 를 지우며 옮김 — 사용자 mn 창 「지워」. 기준은 VI_STANDARD·NOTICES·이 파일)
 - **Zealot 앱 이름: 「몽골어유니버스」**(바꾸면 Zealot 에 다른 앱이 새로 생긴다). 설치 페이지 https://apps.talkverse.uk/xBHY8 .
 - **번들 ID**: Android `kr.mlab.mn` · iOS `com.talkverse.mongolianUniverse`. 저장소 `talkverselab/talkverse-mn`(공개 — 앱이 토큰 없이 APK 를 받는다).
