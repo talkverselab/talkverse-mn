@@ -208,3 +208,4 @@
 - 진행률 페이지: `tools/freq/cliff_artifact_mn.py` 의 TOP_CONV · TOP_BUILD · STATE · TODO 를 손으로 고치고 다시 게시(주소 그대로). 사용자 알림(PushNotification)은 보내지 않는다 — 진행률과 두 tsv 로 대신.
 - **공개 저장소에 올라갔던 것**: `data/train/paraphrase/`(5e53f95~)와 앱 자료의 written_by 칸(07078ad~4dc5fbc). 지금 판에서는 내렸지만 커밋 기록에 남아 있음 — 기록을 지울지는 사용자 결정. written_by 는 이제 `~/talkverse/train/written_by/mn.tsv` 에만 있다(편 파일에 넣지 않는다). 학습셋은 로컬 `data/train/`(gitignore)과 M6 공용 폴더.
 - 멈춘 채 둔 것: 메뉴 다시 옮기기 18개 언어(Fable 한도 12-08 09:00), 뜻풀이 번역, 음성. 다음 지시를 기다림.
+- **커밋하지 않고 남긴 파일(12-03 밤 확인)**: `app/`(android·ios 설정, .gitignore, .metadata, CLAUDE_UPDATES.md, analysis_options.yaml, audio/manifest.json)·`data/review/gemini/`·`scripts/_top262.txt`·`.wrangler/` 는 이번 일 전부터 바뀌어 있던 것. `data/i18n/work/<코드>*.json`·`review/`·`seed/`·`content_work/` 는 번역 중간 파일(최종본 `data/i18n/tr/` 는 커밋됨). `data/review/scenes/room/SCENE_RULES_mn.txt` 는 이번 일의 것이 아니라 손대지 않음.
