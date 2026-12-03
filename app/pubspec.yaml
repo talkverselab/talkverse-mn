@@ -60,6 +60,7 @@ flutter:
   assets:
     - assets/data/audio_manifest.json
     - assets/data/version.json
+    - assets/data/i18n/
     - assets/data/dialogues/
     - assets/data/dialogues/R1/chat/
     - assets/data/dialogues/R1/culture/

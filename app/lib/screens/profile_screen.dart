@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
+import 'ui_lang_select_screen.dart';
 
 import 'about_screen.dart';
 
@@ -109,9 +112,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             builder: (context, on, _) => _SettingsGroup(items: [
               _SettingItem(
                   icon: Icons.language,
-                  title: tr('언어 / Language'),
-                  subtitle: '${AppLangPrefs.lang.value.label}  →  ${AppLangPrefs.peekNext().label}',
-                  onTap: AppLangPrefs.next),
+                  title: tr('화면 언어'),
+                  subtitle: '${UiLang.nameOf(UiLang.code)} — ${tr('탭해서 변경')}',
+                  onTap: () => Navigator.of(context, rootNavigator: true)
+                      .push(MaterialPageRoute<void>(builder: (_) => const UiLangSelectScreen()))),
               _SettingItem(
                   icon: Icons.text_fields,
                   title: tr('한글 독음'),

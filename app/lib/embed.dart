@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
@@ -8,6 +9,7 @@ import 'data/db/app_database.dart';
 import 'data/db/seed_loader.dart';
 import 'data/purchase.dart';
 import 'screens/main_screen.dart';
+import 'screens/ui_lang_select_screen.dart';
 import 'screens/sync_screen.dart';
 import 'services/usage.dart';
 import 'services/achievement_service.dart';
@@ -38,7 +40,7 @@ Future<void> embedInit({bool standalone = false}) async {
   appDb = AppDatabase();
   await SeedLoader(appDb).seedIfNeeded();
   await KoReadingPrefs.load();
-  await AppLangPrefs.load();
+  await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다
   await LearnerPrefs.load(); // 학습자 이름·성별 — 화자 A 의 목소리·{name}
   await AchievementService.instance.load(); // 성과(편 완주·그림 카드)
   Account.load(); // Talkverse ID — 저장된 로그인 표시 + 뒤에서 토큰 갱신(기다리지 않음)
@@ -72,10 +74,10 @@ class GermanUniverseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
-    return ValueListenableBuilder<AppLang>(
-      valueListenable: AppLangPrefs.lang,
+    return ValueListenableBuilder<String>(
+      valueListenable: UiLang.notifier,
       builder: (context, lang, _) => MaterialApp(
-        key: ValueKey(lang),
+        key: ValueKey('app-$lang'),
         title: tr('몽골어유니버스'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
@@ -90,8 +92,22 @@ class GermanUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen(),
+        home: syncFirst ? const SyncScreen(next: _LangGate()) : const _LangGate(),
       ),
     );
   }
+}
+
+/// 처음 켰을 때 화면 언어부터 고른다(43개국 출시, 2026-12-03). 한 번 고르면 바로 홈.
+class _LangGate extends StatefulWidget {
+  const _LangGate();
+
+  @override
+  State<_LangGate> createState() => _LangGateState();
+}
+
+class _LangGateState extends State<_LangGate> {
+  @override
+  Widget build(BuildContext context) =>
+      UiLang.chosen ? const MainScreen() : UiLangSelectScreen(onDone: () => setState(() {}));
 }

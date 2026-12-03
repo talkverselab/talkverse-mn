@@ -30,7 +30,7 @@ PREFIX = 'script/mn'
 
 
 def current():
-    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + sorted(glob.glob(str(DATA / 'grammar/lesson*.json'))) + sorted(glob.glob(str(DATA / 'grammar/sense_course.json'))) + sorted(glob.glob(str(DATA / 'sentences/*.json')))
+    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + sorted(glob.glob(str(DATA / 'grammar/lesson*.json'))) + sorted(glob.glob(str(DATA / 'grammar/sense_course.json'))) + sorted(glob.glob(str(DATA / 'sentences/*.json'))) + sorted(glob.glob(str(DATA / 'i18n/*.json')))
     out = {}
     for p in paths:
         b = Path(p).read_bytes()
