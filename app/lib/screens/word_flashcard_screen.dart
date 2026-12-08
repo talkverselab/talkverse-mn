@@ -146,10 +146,17 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
     );
   }
 
+  /// 묶음 이름은 「그림글자 + 이름」 — 이름만 옮기고 그림글자는 그대로 둔다.
+  String _trDeck(String label) {
+    final i = label.indexOf(' ');
+    if (i <= 0 || tr(label) != label) return tr(label);
+    return '${label.substring(0, i)} ${tr(label.substring(i + 1))}';
+  }
+
   Widget _chip(String label, bool on, VoidCallback set) => Padding(
         padding: const EdgeInsets.only(right: 6),
         child: ChoiceChip(
-          label: Text(tr(label), style: const TextStyle(fontSize: 12)),
+          label: Text(_trDeck(label), style: const TextStyle(fontSize: 12)),
           selected: on,
           onSelected: (_) => setState(() {
             set();

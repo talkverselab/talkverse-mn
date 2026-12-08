@@ -91,7 +91,7 @@ void main() {
     await tab(t, '홈');
     await tapText(t, L('회화'), last: true);
     await tapText(t, L(island));
-    await tapText(t, title);
+    await tapText(t, L(title));
   }
 
   Future<void> run(WidgetTester t, String sfx, {bool full = true}) async {
@@ -128,7 +128,7 @@ void main() {
     });
     await back(t); await back(t); await back(t);
     if (full) {
-      await step(t, '08_new_episode_$sfx', () => openEpisode(t, '채팅', '승강기 앞 밤샘 이웃 인사'));
+      await step(t, '08_new_episode_$sfx', () => openEpisode(t, '채팅', '오늘 왔다고?'));
       await back(t); await back(t); await back(t);
     }
     await step(t, '09_word_list_$sfx', () async { await tab(t, '홈'); await tapText(t, L('절벽 단어')); });
@@ -136,6 +136,8 @@ void main() {
     await step(t, '09b_word_weekday_$sfx', () async {
       await tab(t, '홈'); await tapText(t, L('절벽 단어'));
       await t.enterText(find.byType(TextField).first, 'даваа'); // 월요일
+      await wait(t, 800);
+      FocusManager.instance.primaryFocus?.unfocus(); // 자판이 낱말을 가리지 않게
       await wait(t, 1500);
     });
     await back(t);
@@ -226,7 +228,7 @@ void main() {
     await step(t, '03_tab_progress_en', () => tab(t, '진행'));
     await step(t, '02c_topic_card_en', () async { await tab(t, '학습'); await tapText(t, L('주제별 회화')); });
     await back(t);
-    await step(t, '08_new_episode_en', () => openEpisode(t, '채팅', '승강기 앞 밤샘 이웃 인사'));
+    await step(t, '08_new_episode_en', () => openEpisode(t, '채팅', '오늘 왔다고?'));
     await back(t); await back(t); await back(t);
     await UiLang.set('ko');
   });
