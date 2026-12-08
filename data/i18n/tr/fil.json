@@ -693,7 +693,7 @@
 "탭하면 정답": "I-tap para sa sagot",
 "탭해서 변경": "I-tap para palitan",
 "탭해서 확인": "I-tap para suriin",
-"턴": "Turn",
+"턴": "turn",
 "테스트": "Test",
 "토크버스 커리큘럼": "Kurikulum ng Talkverse",
 "토크버스 커리큘럼 2단계 이상": "Kurikulum ng Talkverse, Hakbang 2 pataas",
@@ -809,7 +809,14 @@
 "🔥 {0}일째 매일 하고 있어요. 최고예요!": "🔥 Ika-{0} araw mo nang araw-araw na nag-aaral. Ang galing!",
 "😊 일주일 안에 돌아왔어요. 다시 온 게 제일 잘한 거예요!": "😊 Bumalik ka sa loob ng isang linggo. Ang pagbabalik ang pinakamagaling mong ginawa!",
 "🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요.": "🤗 Bumalik ka! Sapat na ang pagbabalik mo para masabing magaling ka.",
-"민 & 사라 스토리 {0}": "Kuwento nina Min at Sara {0}"
+"민 & 사라 스토리 {0}": "Kuwento nina Min at Sara {0}",
+"오늘도 시작해요": "Simulan natin ulit ngayong araw",
+"이전에 산 이용권을 이 기기에서 다시 엽니다": "Buksan muli sa device na ito ang mga pass na nabili mo dati",
+"회화 전체": "Lahat ng usapan",
+"문법 레슨 · 언어감각 익히기 전체": "Lahat ng aralin sa gramatika · Language Sense",
+"무료: 자주 쓰는 문장 전부, 글자·발음·단어, 회화 일부, 문법 레슨·언어감각 익히기 앞부분": "Libre: lahat ng madalas gamiting pangungusap, mga letra·bigkas·salita, bahagi ng usapan, at unang bahagi ng mga aralin sa gramatika · Language Sense",
+"주제별 회화": "Mga usapan ayon sa paksa",
+"채팅·친구·사랑·여행·문화 — 급별로 고르기": "Chat · Kaibigan · Pag-ibig · Paglalakbay · Kultura — pumili ayon sa level"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

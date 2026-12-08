@@ -6,6 +6,7 @@ import '../core/pane.dart';
 import '../core/theme.dart';
 import '../embed.dart';
 import '../widgets/spanish_decor.dart';
+import 'dialogue_screen.dart';
 import 'episode_screen.dart';
 import '../core/l10n.dart';
 
@@ -53,6 +54,17 @@ class _ConversationScreenState extends State<ConversationScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                // 주제별 회화(홈 메뉴 「회화」와 같은 곳)로 가는 길 — 이 탭에는 이야기 두 편만 있어서(uk 화면 리뷰 12-08)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 16),
+                  child: ListTile(
+                    onTap: () => openPane(context, (_) => const DialogueHomeScreen()),
+                    leading: const Text('💬', style: TextStyle(fontSize: 26)),
+                    title: Text(tr('주제별 회화'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text(tr('채팅·친구·사랑·여행·문화 — 급별로 고르기'), style: const TextStyle(fontSize: 12)),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
                 // 편이 없는 급은 숨김(2026-11-22 통합 앱 심사 — 빈 「준비 중」 줄을 보이지 않게)
                 for (final level in EpisodeCatalog.levels.where((l) => catalog.forLevel(l).isNotEmpty)) ...[
                   Row(
@@ -113,7 +125,7 @@ class _EpisodeTile extends StatelessWidget {
         onTap: onTap,
         leading: Text(meta.emoji, style: const TextStyle(fontSize: 26)),
         title: Text(
-          '${meta.id.toUpperCase()} · ${meta.title}',
+          meta.title,
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         subtitle: Column(
@@ -130,7 +142,7 @@ class _EpisodeTile extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text('$learned / $total turn', style: const TextStyle(fontSize: 11)),
+            Text('$learned / $total ${tr('턴')}', style: const TextStyle(fontSize: 11)),
           ],
         ),
         trailing: const Icon(Icons.chevron_right),

@@ -309,7 +309,7 @@ class _Point extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(8)),
-          child: Text('💡 ${point['tip']}', style: const TextStyle(fontSize: 13, color: AppColors.sumi, height: 1.45)),
+          child: Text('💡 ${tr('${point['tip']}')}', style: const TextStyle(fontSize: 13, color: AppColors.sumi, height: 1.45)),
         ),
         const SizedBox(height: 6),
         for (final s in sentences)
@@ -383,7 +383,7 @@ class _Memorize extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(10)),
-        child: Text('💡 ${lesson['note'] ?? ''}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.45)),
+        child: Text('💡 ${tr('${lesson['note'] ?? ''}')}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.45)),
       ),
       const SizedBox(height: 6),
       for (var i = 0; i < sentences.length; i++)

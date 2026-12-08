@@ -693,7 +693,7 @@
 "탭하면 정답": "Tocca per la risposta",
 "탭해서 변경": "Tocca per cambiare",
 "탭해서 확인": "Tocca per verificare",
-"턴": "Battuta",
+"턴": "turni",
 "테스트": "Test",
 "토크버스 커리큘럼": "Programma Talkverse",
 "토크버스 커리큘럼 2단계 이상": "Programma Talkverse dalla fase 2 in su",
@@ -809,7 +809,14 @@
 "🔥 {0}일째 매일 하고 있어요. 최고예요!": "🔥 Lo fai ogni giorno da {0} giorni. Fantastico!",
 "😊 일주일 안에 돌아왔어요. 다시 온 게 제일 잘한 거예요!": "😊 Sei tornato entro una settimana. Tornare è la cosa migliore che potessi fare!",
 "🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요.": "🤗 Bentornato! Essere tornato è già un ottimo risultato.",
-"민 & 사라 스토리 {0}": "Storia di Min & Sara {0}"
+"민 & 사라 스토리 {0}": "Storia di Min & Sara {0}",
+"오늘도 시작해요": "Si comincia anche oggi!",
+"이전에 산 이용권을 이 기기에서 다시 엽니다": "Riapre su questo dispositivo i pass acquistati in precedenza",
+"회화 전체": "Tutti i dialoghi",
+"문법 레슨 · 언어감각 익히기 전체": "Tutte le lezioni di grammatica · Senso della lingua",
+"무료: 자주 쓰는 문장 전부, 글자·발음·단어, 회화 일부, 문법 레슨·언어감각 익히기 앞부분": "Gratis: tutte le frasi frequenti, lettere, pronuncia, vocaboli, parte dei dialoghi e l'inizio delle lezioni di grammatica · Senso della lingua",
+"주제별 회화": "Dialoghi per argomento",
+"채팅·친구·사랑·여행·문화 — 급별로 고르기": "Chat · Amici · Amore · Viaggi · Cultura — scegli per livello"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

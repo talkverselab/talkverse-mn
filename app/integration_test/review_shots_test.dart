@@ -99,7 +99,19 @@ void main() {
     if (full) {
       await step(t, '02_tab_learn_$sfx', () => tab(t, '학습'));
       await step(t, '03_tab_progress_$sfx', () => tab(t, '진행'));
+      await step(t, '02b_curriculum_$sfx', () async { await tab(t, '홈'); await tapText(t, L('토크버스 커리큘럼')); });
+      await back(t);
       await step(t, '04_tab_profile_$sfx', () => tab(t, '프로필'));
+      await step(t, '04b_profile_bottom_$sfx', () async {
+        final s = find.byType(Scrollable);
+        for (var i = 0; i < 4; i++) { await t.drag(s.last, const Offset(0, -500)); await wait(t, 300); }
+      });
+      await step(t, '18b_paywall_from_profile_$sfx', () async {
+        final s = find.byType(Scrollable);
+        for (var i = 0; i < 6; i++) { await t.drag(s.last, const Offset(0, 500)); await wait(t, 200); }
+        await tapText(t, L('이용권'), scroll: false);
+      });
+      await back(t);
       await step(t, '05_l0_sentences_$sfx', () async { await tab(t, '홈'); await tapText(t, L('자주 쓰는 문장')); });
       await back(t);
     }
@@ -152,6 +164,7 @@ void main() {
     await UiLang.set('ko');
     await t.pumpWidget(embedApp());
     await wait(t, 3000);
+    if (find.textContaining('나중에').evaluate().isNotEmpty) await shot(t, '00_first_run_download_ko');
     // 그림 내려받기 화면(「나중에 — 앱 먼저 열기」)이 뜨면 넘긴다
     for (var i = 0; i < 20 && find.byType(NavigationBar).evaluate().isEmpty && find.byType(NavigationRail).evaluate().isEmpty; i++) {
       final later = find.textContaining('나중에');
@@ -161,7 +174,9 @@ void main() {
     await wait(t, 2000);
     await run(t, 'ko');
     await UiLang.set('en');
-    await wait(t, 15000); // 영어 뜻풀이 묶음을 받을 시간
+    await wait(t, 20000); // 영어 뜻풀이 묶음을 받을 시간
+    await UiLang.set('en'); // 받은 묶음은 다음에 읽을 때부터 쓰인다
+    await wait(t, 2000);
     await run(t, 'en', full: false);
     await UiLang.set('ko');
   });
