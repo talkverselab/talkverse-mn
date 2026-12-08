@@ -209,3 +209,11 @@
 - **공개 저장소에 올라갔던 것**: `data/train/paraphrase/`(5e53f95~)와 앱 자료의 written_by 칸(07078ad~4dc5fbc). 지금 판에서는 내렸지만 커밋 기록에 남아 있음 — 기록을 지울지는 사용자 결정. written_by 는 이제 `~/talkverse/train/written_by/mn.tsv` 에만 있다(편 파일에 넣지 않는다). 학습셋은 로컬 `data/train/`(gitignore)과 M6 공용 폴더.
 - 멈춘 채 둔 것: 메뉴 다시 옮기기 18개 언어(Fable 한도 12-08 09:00), 뜻풀이 번역, 음성. 다음 지시를 기다림.
 - **커밋하지 않고 남긴 파일(12-03 밤 확인)**: `app/`(android·ios 설정, .gitignore, .metadata, CLAUDE_UPDATES.md, analysis_options.yaml, audio/manifest.json)·`data/review/gemini/`·`scripts/_top262.txt`·`.wrangler/` 는 이번 일 전부터 바뀌어 있던 것. `data/i18n/work/<코드>*.json`·`review/`·`seed/`·`content_work/` 는 번역 중간 파일(최종본 `data/i18n/tr/` 는 커밋됨). `data/review/scenes/room/SCENE_RULES_mn.txt` 는 이번 일의 것이 아니라 손대지 않음.
+
+## 12-08 — 뜻풀이 20/20 · 화면 리뷰 · 공통 수정 8가지 · 빌드 48~52
+- **뜻풀이 번역 20개 언어 끝**(서버 `script/mn/i18n_content/<코드>.json`). 끝난 뒤 검사 두 가지: 낱말 풀이 짝 수(8개 언어 31곳 고침, `assemble_content.py` 에 검사 넣음) · 낱말 줄 표기(7개 언어 24곳 되돌림). 지금 둘 다 0.
+- **빌드**: 48(오타·평생 가격) → 50(uk 화면 리뷰 ③~⑧) → 51(1f0a7e6) → 52(c90bb9e). 기록 `~/talkverse/BUILD_DONE.tsv`. iOS 단독 TestFlight 는 uk 지시로 멈춤.
+- **공통 수정**(`~/talkverse/READY/_common_fixes.md` mn 줄): 낱말 뜻과 화면 문구가 글자가 같은 42개 — 몽골어는 낱말 뜻이 화면 문구를 덮고 있었다. `ui_lang.dart` 가 화면 문구를 먼저 쓰고 겹치는 낱말 뜻은 `_w` 표에 따로 둔다. 낱말을 보여 주는 곳은 `UiLang.trWord()`(절벽 단어·단어 카드·주제 단어·낱말 칩) — **새 낱말 화면을 만들면 tr 이 아니라 trWord 를 쓴다.**
+- 뜻풀이를 받은 뒤 떠 있는 화면이 다시 그려지게 `UiLang.contentRev`(홈 「오늘의 학습」이 듣는다). 자료 파일에서 오는 이름(단어 카드 묶음 「기초 명사 50」)은 dart 에 글자로 적어 둬야 `extract_ui.py` 가 번역 묶음에 싣는다.
+- **화면 찍기**: `app/integration_test/review_shots_test.dart` + `app/tools/pane_shots.py`(`SHOT_DISPLAY=1`). 시뮬레이터는 `~/talkverse/READY/shots/wait_turn.sh mn` 으로 줄을 서고 끝나면 `wait_turn.sh mn done`(직접 잠금 만들지 않는다). 찍기 전에 앱을 지워야 첫 실행 컷이 나온다. 결과 `~/talkverse/READY/shots/mn/`(컷·sheet·README).
+- 남은 것: 회화 편 화면 컷(줄 대기), 한국 배경 회화 두 편, 새 L2 1~10편 검수, 안 쓰는 `app/assets/data/dialogues/_meta.json`(다른 언어 틀, 화면에 안 나옴 — 지울지 미정).
