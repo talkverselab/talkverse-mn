@@ -153,7 +153,7 @@ class _IslandGrid extends StatelessWidget {
           rows.add(Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(children: [
-              SizedBox(width: 38, child: Text(tr(DialogueService.levelKo[r] ?? r), style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: AppColors.muted))),
+              SizedBox(width: 38, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(tr(DialogueService.levelKo[r] ?? r), maxLines: 1, softWrap: false, style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: AppColors.muted)))),
               Expanded(
                 child: Stack(children: [
                   Container(height: 7, decoration: BoxDecoration(color: AppColors.line, borderRadius: BorderRadius.circular(4))),
