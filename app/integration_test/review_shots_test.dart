@@ -43,7 +43,16 @@ void main() {
         await wait(t, 400);
       }
     }
-    if (f.evaluate().isEmpty) return false;
+    if (f.evaluate().isEmpty && scroll) {
+      final s = find.byType(Scrollable);
+      for (var i = 0; i < 24 && f.evaluate().isEmpty && s.evaluate().isNotEmpty; i++) {
+        try {
+          await t.drag(s.first, const Offset(0, 300));
+        } catch (_) {}
+        await wait(t, 300);
+      }
+    }
+    if (f.evaluate().isEmpty) throw StateError('화면에 「$text」 없음');
     await t.ensureVisible(f.first);
     await wait(t, 300);
     await t.tap(f.first, warnIfMissed: false);
@@ -78,7 +87,7 @@ void main() {
   BuildContext ctx(WidgetTester t) => t.element(find.byType(Scaffold).first);
 
   Future<void> openEpisode(WidgetTester t, String island, String title) async {
-    await tab(t, '학습');
+    await tab(t, '홈');
     await tapText(t, L('회화'));
     await tapText(t, L(island));
     await tapText(t, title);
@@ -91,10 +100,10 @@ void main() {
       await step(t, '02_tab_learn_$sfx', () => tab(t, '학습'));
       await step(t, '03_tab_progress_$sfx', () => tab(t, '진행'));
       await step(t, '04_tab_profile_$sfx', () => tab(t, '프로필'));
-      await step(t, '05_l0_sentences_$sfx', () async { await tab(t, '학습'); await tapText(t, L('자주 쓰는 문장')); });
+      await step(t, '05_l0_sentences_$sfx', () async { await tab(t, '홈'); await tapText(t, L('자주 쓰는 문장')); });
       await back(t);
     }
-    await step(t, '06_dialogue_list_$sfx', () async { await tab(t, '학습'); await tapText(t, L('회화')); });
+    await step(t, '06_dialogue_list_$sfx', () async { await tab(t, '홈'); await tapText(t, L('회화')); });
     await step(t, '06b_dialogue_topic_$sfx', () => tapText(t, L('문화')));
     await back(t); await back(t);
     await step(t, '07_old_episode_art_$sfx', () => openEpisode(t, '문화', '스무 명에게 새해 인사'));
@@ -103,22 +112,22 @@ void main() {
       await step(t, '08_new_episode_$sfx', () => openEpisode(t, '채팅', '승강기 앞 밤샘 이웃 인사'));
       await back(t); await back(t); await back(t);
     }
-    await step(t, '09_word_list_$sfx', () async { await tab(t, '학습'); await tapText(t, L('절벽 단어')); });
+    await step(t, '09_word_list_$sfx', () async { await tab(t, '홈'); await tapText(t, L('절벽 단어')); });
     await back(t);
-    await step(t, '10_word_card_$sfx', () async { await tab(t, '학습'); await tapText(t, L('단어 카드')); });
+    await step(t, '10_word_card_$sfx', () async { await tab(t, '홈'); await tapText(t, L('단어 카드')); });
     await back(t);
     if (full) {
-      await step(t, '11_letters_$sfx', () async { await tab(t, '학습'); await tapText(t, L('키릴 문자')); });
+      await step(t, '11_letters_$sfx', () async { await tab(t, '홈'); await tapText(t, L('키릴 문자')); });
       await back(t);
-      await step(t, '12_language_sense_$sfx', () async { await tab(t, '학습'); await tapText(t, L('언어감각 익히기')); });
+      await step(t, '12_language_sense_$sfx', () async { await tab(t, '홈'); await tapText(t, L('언어감각 익히기')); });
       await back(t);
-      await step(t, '13_grammar_$sfx', () async { await tab(t, '학습'); await tapText(t, L('문법 레슨')); });
+      await step(t, '13_grammar_$sfx', () async { await tab(t, '홈'); await tapText(t, L('문법 레슨')); });
       await back(t);
-      await step(t, '14_affix_$sfx', () async { await tab(t, '학습'); await tapText(t, L('접사')); });
+      await step(t, '14_affix_$sfx', () async { await tab(t, '홈'); await tapText(t, L('접사')); });
       await back(t);
-      await step(t, '15_verbs_$sfx', () async { await tab(t, '학습'); await tapText(t, L('동사')); });
+      await step(t, '15_verbs_$sfx', () async { await tab(t, '홈'); await tapText(t, L('동사')); });
       await back(t);
-      await step(t, '16_keyboard_$sfx', () async { await tab(t, '학습'); await tapText(t, L('키보드 연습')); });
+      await step(t, '16_keyboard_$sfx', () async { await tab(t, '홈'); await tapText(t, L('키보드 연습')); });
       await back(t);
       await step(t, '17_ui_language_$sfx', () async {
         Navigator.of(ctx(t)).push(MaterialPageRoute<void>(builder: (_) => const UiLangSelectScreen()));
