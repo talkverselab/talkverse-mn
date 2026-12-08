@@ -181,7 +181,7 @@
 "dialogues/R3/culture/r3_culture_b3.json": "8b5d4b9905f9",
 "dialogues/R3/friends/r3_friends_b1.json": "8a4c172d0d7d",
 "dialogues/R3/friends/r3_friends_b2.json": "fd70f52b6f0f",
-"dialogues/R3/friends/r3_friends_b3.json": "74bdafbd52ca",
+"dialogues/R3/friends/r3_friends_b3.json": "a481c106069b",
 "dialogues/R3/friends/r3_friends_b4.json": "79b9bfdc1ace",
 "dialogues/R3/life/r3_life_b1.json": "60aecd916a41",
 "dialogues/R3/life/r3_life_b2.json": "fa03181d01a1",
@@ -225,5 +225,5 @@
 "i18n/zh-Hant.json": "fdee70b5e87a",
 "sentences/mn_l0.json": "7d8c78aeea77"
 },
-"rev": 22
+"rev": 23
 }

@@ -25,12 +25,12 @@ class Plan {
   int get discountPct => discounted ? ((1 - krw / listKrw) * 100).round() : 0;
 }
 
-/// 몽골어앱 상품 — 상품 ID·가격 = ~/talkverse/PRICING.md(2026-11-09 사용자 확정). krw = 앱 할인가(스토어 등록가), listKrw = 앱 정가.
+/// 몽골어앱 상품 — 상품 ID·가격 = ~/talkverse/PRICING.md(2026-11-28 확정판). krw = 앱 할인가(스토어 등록가), listKrw = 앱 정가.
 const kMnPlans = [
   Plan('lang_mn_1m', 1, 3900, listKrw: 5500),
   Plan('lang_mn_3m', 3, 9000, listKrw: 12900),
   Plan('lang_mn_1y', 12, 19900, listKrw: 28500),
-  Plan('lang_mn_life', 0, 49000, listKrw: 69900),
+  Plan('lang_mn_life', 0, 65000, listKrw: 92900),
   Plan('all_1y', 12, 79000, listKrw: 112900, bundle: true),
   Plan('all_life', 0, 329000, listKrw: 469000, bundle: true),
 ];
