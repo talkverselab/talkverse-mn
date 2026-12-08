@@ -154,6 +154,12 @@ void main() {
       await back(t);
       await step(t, '16_keyboard_$sfx', () async { await tab(t, '홈'); await tapText(t, L('키보드 연습')); });
       await back(t);
+      await step(t, '16b_keyboard_guide_$sfx', () async {
+        await tab(t, '홈'); await tapText(t, L('키보드 연습'));
+        await t.tap(find.byTooltip(L('키보드 설정법')).first, warnIfMissed: false);
+        await wait(t, 1500);
+      });
+      await back(t); await back(t);
       await step(t, '17_ui_language_$sfx', () async {
         Navigator.of(ctx(t)).push(MaterialPageRoute<void>(builder: (_) => const UiLangSelectScreen()));
         await wait(t, 1500);
@@ -216,6 +222,8 @@ void main() {
       for (var i = 0; i < 4; i++) { await t.drag(s.last, const Offset(0, -500)); await wait(t, 300); }
     });
     await back(t);
+    await step(t, '02_tab_learn_en', () => tab(t, '학습'));
+    await step(t, '03_tab_progress_en', () => tab(t, '진행'));
     await step(t, '02c_topic_card_en', () async { await tab(t, '학습'); await tapText(t, L('주제별 회화')); });
     await back(t);
     await step(t, '08_new_episode_en', () => openEpisode(t, '채팅', '승강기 앞 밤샘 이웃 인사'));

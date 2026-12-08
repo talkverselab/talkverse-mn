@@ -48,7 +48,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final catalog = EpisodeCatalog.instance;
     return Scaffold(
       backgroundColor: AppColors.cal,
-      appBar: AppBar(title: Text(tr('회화 · Яриа'))),
+      appBar: AppBar(title: Text(tr('회화'))),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(

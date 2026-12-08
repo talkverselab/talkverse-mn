@@ -138,7 +138,7 @@ class _KeyboardScreenState extends State<KeyboardScreen> {
                         ]),
                         if ((w.cefr ?? '').isNotEmpty) KoReadingText(w.cefr!, style: TextStyle(color: Colors.white.withValues(alpha: 0.95), fontSize: 15)),
                         const SizedBox(height: 4),
-                        Text(w.meaningKo ?? '', textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 16)),
+                        Text(UiLang.trWord(w.meaningKo ?? ''), textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 16)),
                         const SizedBox(height: 4),
                         Text('#${w.rank} · ${_i % _words.length + 1}/${_words.length}', style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11)),
                       ]),
