@@ -95,13 +95,17 @@ class UiLang {
     _memo.clear();
     _s = const {};
     _t = const [];
+    _w = const {};
     if (code == 'ko') return;
     final s = <String, String>{};
     final t = <(RegExp, String)>[];
     // 화면 문구 묶음(앱 안 + 서버 원고) → 학습 자료 뜻풀이 묶음(기기에 받아 둔 것, 고른 언어 것만)
     final texts = <String>[];
+    final w = <String, String>{};
+    var uiCount = 0;
     try {
       texts.add(await ScriptSync.instance.load('i18n/$code.json'));
+      uiCount = 1;
     } catch (_) {}
     // 고른 언어의 뜻풀이가 아직 없으면 영어 뜻풀이라도 — 그 위에 고른 언어 것을 얹는다
     var content = false;
@@ -115,11 +119,26 @@ class UiLang {
       } catch (_) {}
     }
     _content = content;
-    for (final text in texts) {
+    final uiKeys = <String>{};
+    for (var ti = 0; ti < texts.length; ti++) {
+      final text = texts[ti];
+      final isUi = ti < uiCount;
       try {
         final j = json.decode(text) as Map<String, dynamic>;
         (j['s'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
-          if (v is String && v.isNotEmpty) s[k] = v;
+          if (v is! String) return;
+          if (isUi) {
+            // 빈 값도 표시해 둔다 — 화면 문구 키(「시」「이」처럼 일부러 비운 것 포함)는 낱말 뜻이 덮지 못하게
+            uiKeys.add(k);
+            if (v.isNotEmpty) s[k] = v;
+          } else if (v.isNotEmpty) {
+            // 낱말 뜻이 화면 문구와 같은 글자면(「나」「문화」「친구」) 화면 문구를 덮지 않고 낱말 전용 표에 둔다
+            if (uiKeys.contains(k)) {
+              w[k] = v;
+            } else {
+              s[k] = v;
+            }
+          }
         });
         for (final e in (j['t'] as List? ?? const [])) {
           final ko = e[0] as String, tr = e[1] as String;
@@ -138,6 +157,7 @@ class UiLang {
     }
     _s = s;
     _t = t;
+    _w = w;
     if (fetch) {
       if (code != 'en') _fetchContent('en').ignore();
       _fetchContent(code).ignore();
@@ -166,6 +186,11 @@ class UiLang {
       if (c == code || (c == 'en' && code != 'ko')) await _load0(fetch: false);
     } catch (_) {/* 없거나 끊기면 다음에 */}
   }
+
+  static Map<String, String> _w = const {};
+
+  /// 낱말 뜻 — 화면 문구와 글자가 같은 낱말(「나」「금」「회사」)은 낱말 전용 번역을 먼저 본다.
+  static String trWord(String ko) => code == 'ko' ? ko : (_w[ko] ?? tr(ko));
 
   static bool _content = false;
   static final _readingOnly = RegExp(r'''^[가-힣ㄱ-ㅎㅏ-ㅣ\s\d.,!?~…"'“”‘’()\-·/:]+$''');

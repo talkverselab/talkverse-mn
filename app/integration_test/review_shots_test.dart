@@ -171,8 +171,7 @@ void main() {
     await embedInit(standalone: true);
     await LearnerPrefs.setName('Alex');
     await LearnerPrefs.setGender('m');
-    await UiLang.set('ko');
-    await t.pumpWidget(embedApp());
+    await t.pumpWidget(embedApp()); // 새 설치(찍기 전에 앱을 지움) — 화면 언어를 미리 고르지 않는다
     await wait(t, 3000);
     if (find.textContaining('나중에').evaluate().isNotEmpty) await shot(t, '00_first_run_download_ko');
     // 그림 내려받기 화면(「나중에 — 앱 먼저 열기」)이 뜨면 넘긴다
@@ -182,12 +181,36 @@ void main() {
       await wait(t, 1500);
     }
     await wait(t, 2000);
+    // 첫 실행: 내려받기 → 화면 언어 → 홈 (공통 수정 7번 — 기기 언어와 같은 말을 골라도 넘어가는지)
+    if (find.byType(UiLangSelectScreen).evaluate().isNotEmpty) {
+      await shot(t, '00b_first_run_language_ko');
+      final ko = find.text('한국어');
+      if (ko.evaluate().isNotEmpty) await t.tap(ko.first, warnIfMissed: false);
+      await wait(t, 800);
+      final ok = find.textContaining('OK');
+      if (ok.evaluate().isNotEmpty) await t.tap(ok.first, warnIfMissed: false);
+      await wait(t, 3000);
+      // ignore: avoid_print
+      print(find.byType(NavigationBar).evaluate().isNotEmpty || find.byType(NavigationRail).evaluate().isNotEmpty ? 'FIRSTRUN:home' : 'SHOTFAIL:first_run 화면 언어에서 홈으로 넘어가지 않음');
+    } else {
+      // ignore: avoid_print
+      print('SHOTFAIL:first_run 화면 언어 고르기가 뜨지 않음');
+      await UiLang.set('ko');
+    }
     await run(t, 'ko');
     await UiLang.set('en');
     await wait(t, 20000); // 영어 뜻풀이 묶음을 받을 시간
     await UiLang.set('en'); // 받은 묶음은 다음에 읽을 때부터 쓰인다
     await wait(t, 2000);
     await run(t, 'en', full: false);
+    await step(t, '18b_paywall_from_profile_en', () async { await tab(t, '프로필'); await tapText(t, L('이용권'), scroll: false); });
+    await step(t, '18d_paywall_from_profile_bottom_en', () async {
+      final s = find.byType(Scrollable);
+      for (var i = 0; i < 4; i++) { await t.drag(s.last, const Offset(0, -500)); await wait(t, 300); }
+    });
+    await back(t);
+    await step(t, '08_new_episode_en', () => openEpisode(t, '채팅', '승강기 앞 밤샘 이웃 인사'));
+    await back(t); await back(t); await back(t);
     await UiLang.set('ko');
   });
 }
