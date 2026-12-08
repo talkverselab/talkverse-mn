@@ -99,6 +99,8 @@ void main() {
     if (full) {
       await step(t, '02_tab_learn_$sfx', () => tab(t, '학습'));
       await step(t, '03_tab_progress_$sfx', () => tab(t, '진행'));
+      await step(t, '02c_topic_card_$sfx', () async { await tab(t, '학습'); await tapText(t, L('주제별 회화')); });
+      await back(t);
       await step(t, '02b_curriculum_$sfx', () async { await tab(t, '홈'); await tapText(t, L('토크버스 커리큘럼')); });
       await back(t);
       await step(t, '04_tab_profile_$sfx', () => tab(t, '프로필'));
@@ -119,6 +121,10 @@ void main() {
     await step(t, '06b_dialogue_topic_$sfx', () => tapText(t, L('문화')));
     await back(t); await back(t);
     await step(t, '07_old_episode_art_$sfx', () => openEpisode(t, '문화', '스무 명에게 새해 인사'));
+    await step(t, '07b_episode_lines_$sfx', () async {
+      final s = find.byType(Scrollable);
+      for (var i = 0; i < 2; i++) { await t.drag(s.last, const Offset(0, -500)); await wait(t, 300); }
+    });
     await back(t); await back(t); await back(t);
     if (full) {
       await step(t, '08_new_episode_$sfx', () => openEpisode(t, '채팅', '승강기 앞 밤샘 이웃 인사'));
@@ -148,6 +154,10 @@ void main() {
       await back(t);
     }
     await step(t, '18_paywall_$sfx', () async { PaywallScreen.show(ctx(t)); await wait(t, 2000); });
+    await step(t, '18c_paywall_bottom_$sfx', () async {
+      final s = find.byType(Scrollable);
+      for (var i = 0; i < 4; i++) { await t.drag(s.last, const Offset(0, -500)); await wait(t, 300); }
+    });
     await back(t);
     if (full) {
       await step(t, '19_locked_episode_$sfx', () => openEpisode(t, '문화', '씨름 선수가 됐다'));
