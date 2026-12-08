@@ -21,6 +21,7 @@ for i, (row, v) in enumerate(zip(src, tr)):
     if not v: empty += 1
     elif HAN.search(PH.sub('', v)): bad.append((i, '한글 남음: ' + v[:50]))
     elif sorted(map(key, PH.findall(ko))) != sorted(map(key, PH.findall(v))): bad.append((i, '자리표 다름: ' + ko[:30] + ' → ' + v[:50]))
+    elif ko.count(' = ') and v.count('=') < ko.count(' = '): bad.append((i, '낱말 풀이 짝이 모자람(줄이 밀렸거나 짝이 빠짐): ' + ko[:40] + ' → ' + v[:50]))
     out[ko] = v
 for b in bad: print('✗', *b)
 if bad: sys.exit(f'{len(bad)}개 어긋남 — 고친 뒤 다시')
