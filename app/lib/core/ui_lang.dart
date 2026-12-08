@@ -183,9 +183,15 @@ class UiLang {
       await f.writeAsBytes(r.bodyBytes, flush: true);
       final tag = r.headers['etag'];
       if (tag != null) await p.setString(tagKey, tag);
-      if (c == code || (c == 'en' && code != 'ko')) await _load0(fetch: false);
+      if (c == code || (c == 'en' && code != 'ko')) {
+        await _load0(fetch: false);
+        contentRev.value++; // 이미 떠 있는 화면(홈의 오늘의 학습)이 새 뜻풀이로 다시 그리게
+      }
     } catch (_) {/* 없거나 끊기면 다음에 */}
   }
+
+  /// 뜻풀이 묶음을 새로 받아 읽을 때마다 오른다.
+  static final ValueNotifier<int> contentRev = ValueNotifier<int>(0);
 
   static Map<String, String> _w = const {};
 

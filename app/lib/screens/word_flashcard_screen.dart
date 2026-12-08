@@ -34,6 +34,9 @@ class WordFlashcardScreen extends StatefulWidget {
 }
 
 class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
+  // 묶음 이름은 자료 파일에서 온다 — 번역 묶음에 실리도록 여기에도 적어 둔다
+  // ignore: unused_field
+  static const _deckNames = ['기초 명사 50'];
   final List<_Word> _all = [];
   List<_Word> _deck = [];
   final List<String> _themes = [];
@@ -146,7 +149,7 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
   Widget _chip(String label, bool on, VoidCallback set) => Padding(
         padding: const EdgeInsets.only(right: 6),
         child: ChoiceChip(
-          label: Text(label, style: const TextStyle(fontSize: 12)),
+          label: Text(tr(label), style: const TextStyle(fontSize: 12)),
           selected: on,
           onSelected: (_) => setState(() {
             set();

@@ -296,7 +296,18 @@ class _TodayMissionState extends State<_TodayMission> {
   @override
   void initState() {
     super.initState();
+    UiLang.contentRev.addListener(_onContent);
     _load();
+  }
+
+  void _onContent() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    UiLang.contentRev.removeListener(_onContent);
+    super.dispose();
   }
 
   Future<void> _load() async {
