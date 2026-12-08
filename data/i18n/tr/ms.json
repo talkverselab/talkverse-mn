@@ -39,7 +39,6 @@
 "L0 · 하루 20문장": "L0 · 20 ayat sehari",
 "L0 자주 쓰는 문장": "L0 Ayat yang kerap digunakan",
 "L1~L3 회화 전체(무료는 L1 절반·L2·L3 다섯 편씩)": "Semua perbualan L1~L3 (percuma: separuh L1 · lima episod bagi setiap L2·L3)",
-"Minjun & Lucía 스토리 {0}": "Cerita Minjun & Lucía {0}",
 "Play 스토어에서 Gboard 설치(이미 있으면 건너뛰기)": "Pasang Gboard dari Play Store (langkau jika sudah ada)",
 "Talkverse 계정": "Akaun Talkverse",
 "Talkverse 계정 하나로 모든 앱에서 (선택)": "Satu akaun Talkverse untuk semua aplikasi (pilihan)",
@@ -809,7 +808,8 @@
 "🔥 {0}일 연속": "🔥 {0} hari berturut-turut",
 "🔥 {0}일째 매일 하고 있어요. 최고예요!": "🔥 Sudah {0} hari belajar setiap hari. Hebat!",
 "😊 일주일 안에 돌아왔어요. 다시 온 게 제일 잘한 거예요!": "😊 Kembali dalam masa seminggu. Datang semula ialah keputusan terbaik!",
-"🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요.": "🤗 Selamat kembali! Kembali sahaja sudah cukup bagus."
+"🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요.": "🤗 Selamat kembali! Kembali sahaja sudah cukup bagus.",
+"민 & 사라 스토리 {0}": "Cerita Min & Sara {0}"
 },
 "t": {
 "Achievement: load 실패 {0}": "",
