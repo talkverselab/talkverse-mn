@@ -6,7 +6,7 @@ import json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent.parent; D = R / 'data/newtalk/l2'
 EMO = set('neutral polite stiff cheerful amused teasing excited surprised shout tsukkomi annoyed sad worried flustered shy gentle'.split())
 EMOJI = {1: '🛗', 2: '👋', 3: '🚌', 4: '🤝', 5: '🚕', 6: '🎟️', 7: '⏰', 8: '🤧', 9: '🔋', 10: '🏡',
-         11: '📞', 12: '🙈', 13: '💸', 14: '💘', 15: '🍻', 16: '🎧', 17: '🎬', 18: '🏃', 19: '🏞️', 20: '🧶',
+         11: '📞', 12: '🙈', 13: '💸', 14: '💘', 15: '😏', 16: '🎧', 17: '🎬', 18: '🏃', 19: '🏞️', 20: '🧶',
          21: '🏖️', 22: '🌙', 23: '📚', 24: '🎤', 25: '🏠', 26: '👖', 27: '🧣', 28: '🍜', 29: '🥟', 30: '🧥'}
 DOM = {'만남': 'life', '연애': 'love', '친구': 'friends', '취미': 'life', '일·공부': 'work', '쇼핑·맛집': 'life'}
 FREE = 5

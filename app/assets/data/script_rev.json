@@ -124,7 +124,7 @@
 "dialogues/R2/chat/l2_talk_12.json": "95849d92e938",
 "dialogues/R2/chat/l2_talk_13.json": "cd319a68601d",
 "dialogues/R2/chat/l2_talk_14.json": "9f9d82e32f01",
-"dialogues/R2/chat/l2_talk_15.json": "903be9b877ed",
+"dialogues/R2/chat/l2_talk_15.json": "7eabc5e01e39",
 "dialogues/R2/chat/l2_talk_16.json": "7acc7fc42666",
 "dialogues/R2/chat/l2_talk_17.json": "669c71ca9a13",
 "dialogues/R2/chat/l2_talk_18.json": "f7f3660750c0",
@@ -225,5 +225,5 @@
 "i18n/zh-Hant.json": "1f3f44d3dd12",
 "sentences/mn_l0.json": "7d8c78aeea77"
 },
-"rev": 27
+"rev": 28
 }
