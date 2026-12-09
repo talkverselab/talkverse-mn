@@ -7,6 +7,7 @@ import 'learner_prefs.dart';
 import 'script_sync.dart';
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
+import '../core/ui_lang.dart';
 
 /// 회화 리더(일본어앱 시안 02 「만화책 읽기형」)용 회화 모델 — 2026-11-02, 일본어앱 `dialogue_service.dart` 를 옮김.
 ///
@@ -102,9 +103,23 @@ class Dialogue {
   /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 「나」).
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
-    if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
-    return raw.replaceAll(RegExp(r'[{}]'), '');
+    if (raw.contains('{name}')) return LearnerPrefs.displayName();
+    final n = raw.replaceAll(RegExp(r'[{}]'), '');
+    final s = _names[n];
+    if (s != null) return UiLang.code == 'ko' ? s.$1 : s.$2;
+    return n;
   }
+
+  /// 몽골 사람 이름 꼬리표 — 화면 언어 글자로(uk NOTICES 12-09 23:40). 대사 본문 속 이름은 몽골어 글자 그대로.
+  static const Map<String, (String, String)> _names = {
+    'Сараа': ('사라', 'Saraa'),
+    'Тэмүүлэн': ('테무렌', 'Temuulen'),
+    'Номин': ('노민', 'Nomin'),
+    'Бат': ('바트', 'Bat'),
+    'Тулга': ('툴가', 'Tulga'),
+    'Анужин': ('아누진', 'Anujin'),
+    'Болд': ('볼드', 'Bold'),
+  };
 
   /// 목소리 성별 — 옛 L1 은 화자 성별이 데이터에 정해져 있다(A 민 남 · B 사라 여). 편 파일은 학습자 설정을 따른다.
   String voiceGender(String sp) => genders[sp] ?? LearnerPrefs.voiceGender(sp);
