@@ -216,5 +216,7 @@
 - **공통 수정**(`~/talkverse/READY/_common_fixes.md` mn 줄): 낱말 뜻과 화면 문구가 글자가 같은 42개 — 몽골어는 낱말 뜻이 화면 문구를 덮고 있었다. `ui_lang.dart` 가 화면 문구를 먼저 쓰고 겹치는 낱말 뜻은 `_w` 표에 따로 둔다. 낱말을 보여 주는 곳은 `UiLang.trWord()`(절벽 단어·단어 카드·주제 단어·낱말 칩) — **새 낱말 화면을 만들면 tr 이 아니라 trWord 를 쓴다.**
 - 뜻풀이를 받은 뒤 떠 있는 화면이 다시 그려지게 `UiLang.contentRev`(홈 「오늘의 학습」이 듣는다). 자료 파일에서 오는 이름(단어 카드 묶음 「기초 명사 50」)은 dart 에 글자로 적어 둬야 `extract_ui.py` 가 번역 묶음에 싣는다.
 - **화면 찍기**: `app/integration_test/review_shots_test.dart` + `app/tools/pane_shots.py`(`SHOT_DISPLAY=1`). 시뮬레이터는 `~/talkverse/READY/shots/wait_turn.sh mn` 으로 줄을 서고 끝나면 `wait_turn.sh mn done`(직접 잠금 만들지 않는다). 찍기 전에 앱을 지워야 첫 실행 컷이 나온다. 결과 `~/talkverse/READY/shots/mn/`(컷·sheet·README).
-- 남은 것: 회화 편 화면 컷(줄 대기), 한국 배경 회화 두 편, 새 L2 1~10편 검수, 안 쓰는 `app/assets/data/dialogues/_meta.json`(다른 언어 틀, 화면에 안 나옴 — 지울지 미정).
+- **화면 리뷰 uk 통과(12-09)**. 최종 컷 47장(빌드 55 = a7a3bec 까지) `~/talkverse/READY/shots/mn/`. 빌드 55 Zealot https://apps.talkverse.uk/xBHY8/1178 .
+- 단어 카드 묶음 이름은 「그림글자 + 이름」이라 `_trDeck` 이 이름만 옮긴다. 진행 탭 급 이름은 FittedBox 로 한 줄.
+- 남은 것: 한국 배경 회화 두 편, 새 L2 1~10편 검수, 안 쓰는 `app/assets/data/dialogues/_meta.json`(다른 언어 틀, 화면에 안 나옴 — 지울지 미정).
 - 진행률 페이지: 원본(`tools/freq/cliff_artifact_mn.py`)은 12-08 21:00 상태(빌드 53·뜻풀이 20개 언어)로 고쳤으나 **게시는 못 함** — 페이지가 다른 계정(jhaha) 것이라 이 세션 계정에서는 안 보인다. 그 계정 세션에서 `python3 tools/freq/cliff_artifact_mn.py` 뒤 다시 게시하면 된다. 게시된 판은 아직 빌드 47 로 적혀 있다.
