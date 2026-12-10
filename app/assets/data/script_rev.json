@@ -87,7 +87,7 @@
 "dialogues/R1/love/r1_love_c8.json": "46d460ade56a",
 "dialogues/R1/love/r1_love_c9.json": "ca3935184722",
 "dialogues/R1/survival/r1_survival_a1.json": "86f46b313078",
-"dialogues/R1/survival/r1_survival_a2.json": "89c1956bf1a6",
+"dialogues/R1/survival/r1_survival_a2.json": "e53b9a26e7a5",
 "dialogues/R1/survival/r1_survival_a3.json": "f78f72db084a",
 "dialogues/R1/survival/r1_survival_a4.json": "d27999e9d2f9",
 "dialogues/R1/survival/r1_survival_a5.json": "9bb61d5af590",
@@ -170,7 +170,7 @@
 "dialogues/R2/travel/r2_travel_b4.json": "c63885d44024",
 "dialogues/R2/travel/r2_travel_b5.json": "86b227e052f8",
 "dialogues/R2/travel/r2_travel_b6.json": "f8a7a22141d0",
-"dialogues/R2/work/r2_work_b1.json": "7b2bf06746e7",
+"dialogues/R2/work/r2_work_b1.json": "f792ff99b702",
 "dialogues/R2/work/r2_work_b2.json": "d4b71e2c4745",
 "dialogues/R2/work/r2_work_b3.json": "ea9d770e4204",
 "dialogues/R2/work/r2_work_b4.json": "3f330634eb6c",
@@ -225,5 +225,5 @@
 "i18n/zh-Hant.json": "1f3f44d3dd12",
 "sentences/mn_l0.json": "7d8c78aeea77"
 },
-"rev": 28
+"rev": 29
 }
