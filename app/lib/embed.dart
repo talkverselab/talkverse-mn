@@ -92,7 +92,7 @@ class GermanUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: syncFirst ? const SyncScreen(next: _LangGate()) : const _LangGate(),
+        home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: _LangGate()) : const _LangGate(),
       ),
     );
   }

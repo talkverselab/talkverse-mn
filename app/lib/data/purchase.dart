@@ -100,20 +100,30 @@ class Purchase {
     }
   }
 
-  /// 상품 목록을 (다시) 받는다 — 결제 화면의 「다시 시도」도 이것. 12초 넘으면 실패로.
-  static Future<void> reload() async {
+  /// 상품 목록을 (다시) 받는다 — 결제 화면의 「다시 시도」도 이것. 스토어 확인까지 모두 10초 넘으면 실패로(uk 12-10 04:30).
+  static Future<void>? _loading;
+  static Future<void> reload() => _loading ??= _reload().whenComplete(() => _loading = null);
+
+  static Future<void> _reload() async {
     loadState.value = 'loading';
     try {
-      if (!await InAppPurchase.instance.isAvailable().timeout(const Duration(seconds: 8))) {
-        loadState.value = 'failed';
-        return;
-      }
-      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 12));
-      products.value = {for (final d in r.productDetails) d.id: d};
-      loadState.value = 'ok';
+      await () async {
+        if (!await InAppPurchase.instance.isAvailable()) {
+          loadState.value = 'failed';
+          return;
+        }
+        final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id});
+        products.value = {for (final d in r.productDetails) d.id: d};
+        loadState.value = 'ok';
+      }().timeout(const Duration(seconds: 10));
     } catch (_) {
       loadState.value = 'failed';
     }
+  }
+
+  /// 결제 창을 열 때 — 상품을 아직 못 받았으면 지금 받기 시작한다(받는 중이면 겹치지 않음).
+  static void ensureLoaded() {
+    if (products.value.isEmpty && _loading == null) reload();
   }
 
   /// 스토어 표시 가격(예 ₩3,900). 상품을 못 받았으면 null.
