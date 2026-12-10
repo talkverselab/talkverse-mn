@@ -1,10 +1,11 @@
 # HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-10 세션 닫음(uk 지시: 화면 리뷰 끝, 심사 낼 수 있는 세션은 닫음)
 
 ## 지금 상태(12-10) — 다시 열면 여기부터
-- **최종 빌드 56**(커밋 e6f0f67) Zealot https://apps.talkverse.uk/xBHY8/1198 , PC `D:\OneDrive\app project\mn_app\mn_app-latest.apk`·`mn_app-b56.apk`. 서명 SHA-1 9cc4bc93… 그대로. iOS 단독 TestFlight 는 uk 지시로 멈춘 채.
+- **최종 빌드 57**(커밋 ceaaac4) Zealot https://apps.talkverse.uk/xBHY8/1232 , PC `D:\OneDrive\app project\mn_app\mn_app-latest.apk`·`mn_app-b57.apk`. 서명 SHA-1 9cc4bc93… 그대로. iOS 단독 TestFlight 는 uk 지시로 멈춘 채.
 - **서버 원고 rev 28**(`app/assets/data/script_rev.json`). 뜻풀이 20개 언어 `script/mn/i18n_content/<코드>.json`(영어는 12-10 「Hold her arms like this.」 반영본).
 - **화면 리뷰 uk 통과**(12-09). 최종 컷 47장·README `~/talkverse/READY/shots/mn/`, uk 판정 `REVIEW.md`·`~/talkverse/READY/mn.md`. 공통 수정 8가지 mn 줄 `~/talkverse/READY/_common_fixes.md` 채움.
 - 12-10 마지막 반영: 몽골어 줄 학습자 이름 「Алекс」·한국어 뜻 「알렉스」(`LearnerPrefs.tlName/displayName`), 말한 사람 꼬리표 화면 언어 글자(`DialogueService._names`), 「8 turns」, 술잔 이모지 한 편 🍻→😏.
+- 12-10 닫기 전 재점검(uk): ① 번역 — 화면 문구 811개 중 일부러 비운 60개(정규식·접사 조각·개발 로그) 밖은 20개 언어 모두 있음, 틀 「{0}단계」 20개 언어 있음, 뜻풀이 6,252문장(회화·문법·언어감각·글자·커리큘럼·L0·낱말·여행) 20개 언어 빠짐 0, 영어로만 있는 설명 칸 없음 ② 로그인 동의 문구·약관·방침 20개 언어 있음 / 이용권 창 열 때 상품 받기·10초 제한(ceaaac4) / 아래 탭 이름 tr 직접 / 화면 언어 바꾼 뒤 내려받기 화면 다시 안 뜸(`SyncScreen.passed`, ceaaac4) / 홈 타일 제목 FittedBox 한 줄 / 언어감각 S1~S10 ③ 한글 독음(`KoReadingText`·대사 rd 줄)은 번역을 거치지 않음(ceaaac4).
 - **커밋 안 된 것**: 이번 일 전부터 바뀌어 있던 파일만(android·ios 설정, `.metadata`, `CLAUDE_UPDATES.md`, `analysis_options.yaml`, `audio/manifest.json`, `data/review/gemini/`, `scripts/_top262.txt`) + 번역 중간 파일(`data/i18n/content_work/`·`review/` — 최종본은 커밋됨). 지우거나 커밋하려면 사용자 확인.
 - **남은 작은 것**: ① 진행률 페이지(아티팩트 53rdcKrk…)는 다른 계정(jhaha) 것이라 이 계정에서 다시 게시 못 함 — 원본 `tools/freq/cliff_artifact_mn.py`·`data/freq/artifact/index.html` 은 빌드 53 상태로 고쳐 커밋됨, 게시된 판은 「빌드 47」 ② 한국 배경 회화(`r1_survival_a2`·`r2_work_b1` 등) 처리 결정 ③ 새 L2 1~10편 검수 모델 검수 안 됨·음성은 기기 TTS ④ 안 쓰는 `app/assets/data/dialogues/_meta.json`(다른 언어 틀) 지울지 ⑤ 사용자가 직접 넣은 이름(라틴 글자)은 몽골어 줄에도 라틴 글자 그대로 — 몽골어 글자로 옮기기는 안 함.
 - **다시 열면 할 일**: `~/talkverse/CHANGES.md`·`NOTICES.md` 에서 12-10 이후 공지 중 mn 에 해당하는 것 확인 → 고치면 커밋(skip ci 아니면 빌드 자동) → Zealot·PC 백업·`BUILD_DONE.tsv`. 화면 찍기는 `wait_turn.sh mn` → 찍기 → 시뮬레이터 끄기 → `wait_turn.sh mn done` 을 한 명령으로(25분 제한, `app/integration_test/review_shots_test.dart` + `app/tools/pane_shots.py`, 찍기 전 앱 지우기).
