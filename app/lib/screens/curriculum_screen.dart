@@ -182,7 +182,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tr(_svc.levelTitle(lv)), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.tinta)),
+                  Text(_stageTitle(_svc.levelTitle(lv)), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.tinta)),
                   if (_svc.levelDesc(lv).isNotEmpty) Text(_svc.levelDesc(lv), style: const TextStyle(fontSize: 12, color: AppColors.tintaLight)),
                   Text(
                     trf('{0}편 · 통과 {1}', [_svc.levelList(lv).length, _svc.levelList(lv).where((d) => _st.passedDialogues.contains(d.id)).length]),
@@ -766,4 +766,10 @@ class _CurriculumHomeCardState extends State<CurriculumHomeCard> {
       ]),
     );
   }
+}
+
+/// 「N단계」는 화면 문구 틀 「{0}단계」로 옮긴다 — 뜻풀이 표의 「Step N」과 섞이지 않게(uk EN_SCREEN_CHECK: 커리큘럼은 Stage).
+String _stageTitle(String t) {
+  final m = RegExp(r'^(\d+)단계$').firstMatch(t);
+  return m != null ? trf('{0}단계', [m[1]]) : tr(t);
 }

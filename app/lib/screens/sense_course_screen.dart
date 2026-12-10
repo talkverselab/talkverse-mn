@@ -183,7 +183,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 child: Row(children: [
                   SizedBox(
-                    width: 44,
+                    width: UiLang.code == 'ko' ? 44 : 84, // 「Session 1」「Reference」가 낱말 중간에서 끊기지 않게
                     child: Text(isRef(ls) ? tr('참고') : trf('{0}회', [n]),
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.ai)),
                   ),
