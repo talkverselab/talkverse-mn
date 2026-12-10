@@ -74,7 +74,7 @@ class _AffixRow extends StatelessWidget {
             subtitle: Text(a.variants.map((f) => '-$f').join(' / '),
                 style: TextStyle(fontSize: 13, color: a.kind.color, fontWeight: FontWeight.w700)),
             trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Container(
+              if (UiLang.code == 'ko') Container( // 한국어 조사 알약은 한국어 화면에서만
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(border: Border.all(color: a.kind.color, width: 1.2), borderRadius: BorderRadius.circular(8)),
                 child: Text(a.ko.split(' / ').first, style: TextStyle(fontSize: 11.5, color: a.kind.color, fontWeight: FontWeight.w700)),
@@ -190,7 +190,7 @@ class _AffixQuizScreenState extends State<AffixQuizScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(border: Border.all(color: c, width: 1.2), borderRadius: BorderRadius.circular(8)),
-                  child: Text('${tr(a.name)} · ${a.ko}', style: TextStyle(fontSize: 13, color: c, fontWeight: FontWeight.w700)),
+                  child: Text(UiLang.code == 'ko' ? '${tr(a.name)} · ${a.ko}' : tr(a.name), style: TextStyle(fontSize: 13, color: c, fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(height: 12),
                 Text(q.ko, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),

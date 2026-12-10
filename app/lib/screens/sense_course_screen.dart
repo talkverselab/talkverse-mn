@@ -140,7 +140,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
         child: Row(children: [
           Expanded(
-            child: Text('${senseLabel('${lv['id']}')}  ${lv['title']}',
+            child: Text('${senseLabel('${lv['id']}')}  ${tr('${lv['title']}')}',
                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
           ),
           if (!Entitlement.premium && !Entitlement.senseLevelFree((d['levels'] as List).indexOf(lv))) const LockBadge(),
@@ -266,7 +266,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${senseLabel('${lv['id']}')} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
+        title: Text('${senseLabel('${lv['id']}')} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${tr(ls['title'] as String)}', overflow: TextOverflow.ellipsis),
         actions: const [KoReadingToggleAction()],
       ),
       body: ListView(
@@ -379,7 +379,13 @@ class _Memorize extends StatelessWidget {
     const jaStyle = TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.45);
     const koStyle = TextStyle(fontSize: 14, color: AppColors.sumi, height: 1.45);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (video.isNotEmpty) ...[LessonVideo(url: video), const SizedBox(height: 12)],
+      if (video.isNotEmpty) ...[
+        LessonVideo(url: video),
+        // 영상은 한국어판뿐 — 다른 화면 언어에서는 한 줄로 알린다(uk EN_SCREEN_CHECK, it 본보기)
+        if (UiLang.code != 'ko')
+          Padding(padding: const EdgeInsets.only(top: 6), child: Text(tr('영상은 한국어로 나옵니다'), style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight))),
+        const SizedBox(height: 12),
+      ],
       Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(10)),
@@ -396,7 +402,7 @@ class _Memorize extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                if (sentences[i]['who'] != null) Text(sentences[i]['who'] as String, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
+                if (sentences[i]['who'] != null) Text(_who(sentences[i]['who'] as String), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
                 Text.rich(TextSpan(style: jaStyle, children: markedSpans(sentences[i]['tl'] as String, jaStyle))),
                 if (sentences[i]['rd'] != null)
                   KoReadingText(sentences[i]['rd'] as String, style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight)),
@@ -418,7 +424,7 @@ class _Memorize extends StatelessWidget {
         for (final f in (lesson['footnotes'] as List).cast<String>())
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Text('· $f', style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight, height: 1.45)),
+            child: Text('· ${tr(f)}', style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight, height: 1.45)),
           ),
       ],
     ]);
@@ -445,3 +451,7 @@ class LessonVideo extends StatelessWidget {
         ),
       );
 }
+
+/// 말한 사람 꼬리표 — 몽골 사람 이름은 한국어 화면이 아니면 로마자로(번역 표의 같은 글자 낱말 뜻과 겹치지 않게).
+const _whoLatin = {'바트': 'Bat', '사라': 'Saraa', '노민': 'Nomin', '테뮬렌': 'Temuulen', '테무렌': 'Temuulen', '툴가': 'Tulga', '아누진': 'Anujin', '볼드': 'Bold'};
+String _who(String w) => UiLang.code == 'ko' ? w : (_whoLatin[w] ?? tr(w));

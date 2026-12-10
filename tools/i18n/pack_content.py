@@ -34,9 +34,12 @@ def main():
         only = next((a.split('=',1)[1].split(',') for a in sys.argv if a.startswith('--only=')), None)
         if only and d.name not in only: continue
         s, t, empty, han, ph = {}, [], 0, 0, 0
+        # 화면 문구 표에 그 언어 번역이 실제로 있는 키만 뺀다 — 이름처럼 화면 문구에서 일부러 비운 키는 뜻풀이가 쓰인다
+        trp = ROOT / f'data/i18n/tr/{d.name}.json'
+        has = json.loads(trp.read_text(encoding='utf-8')).get('s', {}) if trp.exists() else {}
         for p in sorted(d.glob('*.json')):
             for ko, tr in json.loads(p.read_text(encoding='utf-8')).items():
-                if ko in ui: continue
+                if ko in ui and has.get(ko): continue
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
                 if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): ph += 1; continue

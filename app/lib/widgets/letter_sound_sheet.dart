@@ -85,7 +85,7 @@ class _LetterSheetState extends State<_LetterSheet> {
               InkWell(
                 onTap: () => TtsService.instance.speak(l.example),
                 borderRadius: BorderRadius.circular(10),
-                child: _box(c, tr('🔊 예시 단어 — 누르면 듣기'), '${l.example} — ${l.exampleKo}'),
+                child: _box(c, tr('🔊 예시 단어 — 누르면 듣기'), '${l.example} — ${UiLang.trWord(l.exampleKo)}'),
               ),
               const SizedBox(height: 14),
             ],
@@ -111,7 +111,10 @@ class _LetterSheetState extends State<_LetterSheet> {
                 ),
               ),
             const SizedBox(height: 14),
-            _box(c, tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [l.korSim, l.korDiff])),
+            // 한국어 화면이 아니면 한글 소리(비슷한 소리)는 빼고 설명만(uk NOTICES 12-10 10:45·EN_SCREEN_CHECK)
+            UiLang.code == 'ko'
+                ? _box(c, tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [l.korSim, l.korDiff]))
+                : _box(c, tr('🔊 소리 비교'), tr(l.korDiff)),
           ],
         ),
       ),

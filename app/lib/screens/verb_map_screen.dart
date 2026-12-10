@@ -134,7 +134,7 @@ class _FormCard extends StatelessWidget {
           Row(children: [
             Text(tr(affix.name), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: c)),
             const SizedBox(width: 6),
-            Expanded(child: Text(affix.ko, style: const TextStyle(fontSize: 11.5, color: AppColors.muted), overflow: TextOverflow.ellipsis)),
+            Expanded(child: UiLang.code != 'ko' ? const SizedBox() : Text(affix.ko, style: const TextStyle(fontSize: 11.5, color: AppColors.muted), overflow: TextOverflow.ellipsis)),
             if (!real)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),

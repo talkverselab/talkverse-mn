@@ -41,7 +41,7 @@ class AffixBlock extends StatelessWidget {
             child: Text('-${hit.suffix}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: c)),
           ),
         ]),
-        if (showKo)
+        if (showKo && UiLang.code == 'ko') // 한국어 조사 힌트는 한국어 화면에서만(uk EN_SCREEN_CHECK)
           Container(
             margin: const EdgeInsets.only(top: 3),
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
@@ -88,7 +88,7 @@ class AffixSheet extends StatelessWidget {
               Expanded(child: Text(tr(affix.name), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.sumi))),
             ]),
             const SizedBox(height: 6),
-            Container(
+            if (UiLang.code == 'ko') Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(border: Border.all(color: c, width: 1.4), borderRadius: BorderRadius.circular(10)),
               child: Text(trf('한국어로는 {0}', [affix.ko]), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: c)),
