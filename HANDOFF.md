@@ -1,6 +1,16 @@
-# HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-10 세션 닫음(uk 지시: 화면 리뷰 끝, 심사 낼 수 있는 세션은 닫음)
+# HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-13 외부 리뷰 고침·L0 지도 끝(빌드 62), uk 보고 뒤 대기
 
-## 지금 상태(12-10) — 다시 열면 여기부터
+## 12-13 외부 앱 리뷰 고침 + L0 동네 지도 (uk RELAY_from_uk_20261213, 사용자 지시) — 다시 열면 여기부터
+- **최종 빌드 62**(커밋 dd36d53) Zealot https://apps.talkverse.uk/xBHY8/1412 , PC `mn_app-b62.apk`. 서명 SHA-1 9cc4bc93… 그대로. iOS 업로드 안 함(지시). 60(4980167) = 지도 그림 바뀌기 전, 61(2cba159) = 핀 이름표 겹침 고치기 전.
+- **고친 것(리뷰 3·4·5장 mn high·mid)**: 구매 시작 오류 처리 · 복원 20초 제한·오류 · 안드로이드 구독 바꾸기(ChangeSubscriptionParam, `in_app_purchase_android`) · 기한 지난 복원 구독 안 셈 · 영수증 400 밖 응답은 다시 보냄 · 종합 이용권 저장 칸 합침(긴 쪽) · 결제 창 닫기(X)·상품 없는 묶음 숨김 · 해지 안내 문구(ko 와 같음) · 환불 줄 「스토어 정책」 · 「심사용 데모 계정 로그인」 · `usage_log.dart` 공용 원본 + 로그아웃·탈퇴 때 `UsageLog.clear()` · 로그인·탈퇴 요청 15초 · 탈퇴 창 「스토어 구독은 따로 해지」 · 시작 원고 확인 10초+try · 뒤로 갈 때 소리·음성 인식 멈춤 · 두 화면 기기 여백(`avoidDisplayFeatures`, ko 판) · 음성 인식 실패 기억 안 함 · iOS 등 몽골어 인식 없는 기기는 말하기 화면이 미리 알림(A10 — iOS 음성 인식 목록에 몽골어 없음) · 소리 없는 낱말 누르면 알림 띠 · 안드로이드: REQUEST_INSTALL_PACKAGES·FileProvider·자체 업데이트 코드 뺌, RECORD_AUDIO + RecognitionService queries, Gradle 9.3.1·AGP 9.1.1·Kotlin 2.4.0(ko d4d621a 와 같음), CI Flutter 3.50.1 · 아이콘 원본(`assets/icon`)을 지금 아이콘으로 · `docs/store/review_notes.md` 몽골어앱판 새로(데모 계정 주소 뺌) · `data_safety.md` 이용 기록·마이크 반영 · `ios/Runner/PrivacyInfo.xcprivacy` 새로.
+- **해당 없음 2**: 홈 연속 학습 칩(`streakShown` 은 어제·오늘만 셈, 늘 1 아님) · 뒤로 가기 별도 처리(창 구조라 기본 뒤로 가기로 안전히 닫힘).
+- **남김 6**: 구독 기한 서버 확인(서버 구조) · 키 없을 때 디버그 키 서명(새 키 금지) · 내려받기 자동 시작(사용자 11-04 설계) · Azure 키 앱 안(서버 합성으로 바꿔야) · 앱 ID kr.mlab.mn(출시 전 결정) · 빠진 낱말 음성 미리 만들기(새 음성).
+- ⚠ PrivacyInfo.xcprivacy 는 파일만 넣었다 — `project.pbxproj` 가 이전부터 커밋 안 된 상태라 Runner 리소스 등록은 안 함(iOS 낼 때 Xcode 에서 추가하거나 uk 통합 빌드에서).
+- **L0 동네 지도**: `lib/widgets/l0_map.dart`(ko 본보기, 핀 44 이상·이름표 두 줄) · 그림 `assets/images/map/l0_town.jpg`(서버 art/map/mn, 12-13 학교 깃발 지운 새 판) · 장소 `assets/data/map_places.json`(ko ix·iy 그대로, 편의점→상점·지하철역→지하도) · 묶음 `assets/data/sentences/mn_l0_bundles.json` 17개(12문장×16+8, 200문장 한 번씩). 하루 20문장 차례는 그대로 두고 지도 핀 → 장소 묶음 시트 → 묶음 문장(`L0SetScreen`). 끝낸 묶음 = 묶음 문장 전부 「말할 수 있음」(옛 기록 그대로 이어짐). 열람 기록 `l0/set_<id>`(`tools/usage_catalog.py` 반영, 화면 251개 — uk 에 알릴 것). 장소 이름·묶음 제목은 `extract_ui.py` 가 앱 안 번역 묶음에 넣음, 새 문구 20개 언어(km·lo·my·kk·uz 원어민 확인 없음).
+- 확인 컷 `~/talkverse/READY/shots/mn/l0_map_20261213/` 4장(ko·en 지도·장소 시트, 빌드 62 코드). 첫 컷에서 「우리 집」이 학교 핀에 가리고 「Underpass」가 끊겨 동그라미를 줄이고 이름표 한 줄로 고침. 시뮬레이터는 임시 MN-iPhone 을 만들어 찍고 지움.
+- ⚠ Flutter 3.50 의 `flutter drive` 는 기기 print 를 넘기지 않아 `tools/pane_shots.py`(SHOT: 줄 방식)가 컷을 못 찍는다 → `binding.takeScreenshot` + `test_driver/shots_driver.dart`(SHOT_OUT 폴더)로 찍는다(`integration_test/l0_map_shot_test.dart` 본보기). 옛 `review_shots_test`·`en_check_test` 는 아직 옛 방식.
+
+## 지금 상태(12-10)
 - **최종 빌드 59**(커밋 c94df67) Zealot https://apps.talkverse.uk/xBHY8/1321 , PC `mn_app-b59.apk`. 서명 SHA-1 9cc4bc93… 그대로.
 - **서버 원고 rev 29**(`app/assets/data/script_rev.json`). 뜻풀이 20개 언어 `script/mn/i18n_content/<코드>.json`(영어는 12-10 「Hold her arms like this.」 반영본).
 - **화면 리뷰 uk 통과**(12-09). 최종 컷 47장·README `~/talkverse/READY/shots/mn/`, uk 판정 `REVIEW.md`·`~/talkverse/READY/mn.md`. 공통 수정 8가지 mn 줄 `~/talkverse/READY/_common_fixes.md` 채움.
