@@ -10,9 +10,10 @@ void main() {
   test('DialogueService 가 L1 + R* 편을 모두 읽는다', () async {
     final svc = DialogueService.instance;
     await svc.ensureLoaded();
-    expect(svc.all.length, 172);
+    expect(svc.all.length, 177); // + 토크버스 필수 회화 5편(12-14)
     expect(svc.count('L1'), 2);
-    expect(svc.count('R1') + svc.count('R2') + svc.count('R3'), 170);
+    expect(svc.count('R1') + svc.count('R2') + svc.count('R3'), 175);
+    expect(svc.essentials.length, 5);
     expect(svc.regions, ['R1', 'R2', 'R3', 'L1']);
     final d = svc.byId('r1_culture_a1')!;
     expect(d.island, 'culture');
@@ -20,6 +21,6 @@ void main() {
     expect(d.turns.first.tl, isNotEmpty);
     expect(svc.byId('L1_mn_d01')?.turns.first.tl, isNotEmpty);
     // 편 id 가 겹치지 않는다
-    expect(svc.all.map((d) => d.id).toSet().length, 172);
+    expect(svc.all.map((d) => d.id).toSet().length, 177);
   });
 }

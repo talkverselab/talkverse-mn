@@ -856,7 +856,9 @@
 "지하도": "Terowongan",
 "집에서·연락하기": "Di rumah & tetap berhubungan",
 "하루 20문장 차례": "Urutan 20 kalimat per hari",
-"이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.": "Pengenalan suara perangkat ini tidak mendukung bahasa Mongolia. Coba ikuti ucapan di mendengarkan percakapan."
+"이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.": "Pengenalan suara perangkat ini tidak mendukung bahasa Mongolia. Coba ikuti ucapan di mendengarkan percakapan.",
+"필수": "Wajib",
+"토크버스 필수 회화": "Percakapan Wajib Talkverse"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

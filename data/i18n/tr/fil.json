@@ -856,7 +856,9 @@
 "지하도": "Underpass",
 "집에서·연락하기": "Sa bahay at pakikipag-ugnayan",
 "하루 20문장 차례": "Ayos ng 20 pangungusap bawat araw",
-"이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.": "Hindi sinusuportahan ng speech recognition ng device na ito ang Mongolian. Subukang ulitin ang mga sinasabi sa pakikinig sa usapan."
+"이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.": "Hindi sinusuportahan ng speech recognition ng device na ito ang Mongolian. Subukang ulitin ang mga sinasabi sa pakikinig sa usapan.",
+"필수": "Kailangan",
+"토크버스 필수 회화": "Mga Mahahalagang Usapan ng Talkverse"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

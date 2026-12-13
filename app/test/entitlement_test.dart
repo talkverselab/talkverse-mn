@@ -28,8 +28,11 @@ void main() {
     expect(Entitlement.senseLevelFree(4), isTrue);
     expect(Entitlement.senseLevelFree(5), isFalse);
     // 무료 회화 = 편 파일의 free: L1 절반 · L2·L3 다섯 편씩(2026-12-03)
-    int free(String r) => DialogueService.instance.list(region: r).where(Entitlement.dialogueFree).length;
-    expect(free('R1'), DialogueService.instance.list(region: 'R1').length ~/ 2);
+    // 토크버스 필수 회화(series, 12-14)는 이 규칙 밖 — 모두 무료
+    List<Dialogue> regular(String r) => DialogueService.instance.list(region: r).where((d) => !d.essential).toList();
+    int free(String r) => regular(r).where(Entitlement.dialogueFree).length;
+    expect(free('R1'), regular('R1').length ~/ 2);
+    expect(DialogueService.instance.essentials.every(Entitlement.dialogueFree), isTrue);
     expect(free('R2'), 5);
     expect(free('R3'), 5);
     // 잠금은 편을 여는 화면에서: 무료 표시가 없는 편은 1단계에 들어 있어도 잠긴다. 이용권이 있으면 열린다.

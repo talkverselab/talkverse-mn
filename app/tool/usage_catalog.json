@@ -221,6 +221,16 @@
    "title": "비밀 하나"
   },
   {
+   "page": "tv_01",
+   "tier": "free",
+   "title": "숫자 필수 회화 · 번호 좀 주세요"
+  },
+  {
+   "page": "tv_02",
+   "tier": "free",
+   "title": "시간 필수 회화 · 5분만!"
+  },
+  {
    "page": "r1_life_a1",
    "tier": "free",
    "title": "아무거나요"
@@ -309,6 +319,11 @@
    "page": "r1_life_c6",
    "tier": "pro",
    "title": "이 패딩에 뭐가 있길래"
+  },
+  {
+   "page": "tv_05",
+   "tier": "free",
+   "title": "큰 숫자 필수 회화 · 167년 뒤에 봬요"
   },
   {
    "page": "r1_love_a1",
@@ -431,6 +446,11 @@
    "title": "하나 부족한 것"
   },
   {
+   "page": "tv_03",
+   "tier": "free",
+   "title": "요일 필수 회화 · 언제 시간 돼요?"
+  },
+  {
    "page": "r1_survival_a1",
    "tier": "free",
    "title": "네, 네, 네"
@@ -459,6 +479,11 @@
    "page": "r1_survival_a6",
    "tier": "pro",
    "title": "비밀번호는 커피 두 잔"
+  },
+  {
+   "page": "tv_04",
+   "tier": "free",
+   "title": "돈 필수 회화 · 깎아 주세요"
   },
   {
    "page": "r1_travel_a1",

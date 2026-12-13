@@ -55,6 +55,7 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
               children: [
                 const _TodayCut(),
                 const SizedBox(height: 10),
+                if (svc.essentials.isNotEmpty) _EssentialRow(eps: svc.essentials),
                 for (final lv in svc.regions)
                   if (svc.count(lv) > 0) ...[
                     _LevelHeader(lv: lv, count: svc.count(lv)),
@@ -110,6 +111,44 @@ class _TodayCut extends StatelessWidget {
           : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [cut, const SizedBox(height: 10), info]),
     );
   }
+}
+
+/// 맨 위 「⭐ 토크버스 필수 회화」 줄 — 서버 원고의 `series` 가 붙은 편만(빌드 없이 더하고 뺄 수 있다). 본보기 ko 68c3d3e.
+class _EssentialRow extends StatelessWidget {
+  final List<Dialogue> eps;
+  const _EssentialRow({required this.eps});
+  @override
+  Widget build(BuildContext context) => Container(
+        key: const ValueKey('essential-row'),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+        decoration: BoxDecoration(color: AppColors.washiDeep, border: Border.all(color: AppColors.beni.withValues(alpha: 0.5)), borderRadius: BorderRadius.circular(16)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('⭐  ${tr('토크버스 필수 회화')}  ·  ${trf('{0}편', [eps.length])}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: AppColors.sumi)),
+          const SizedBox(height: 6),
+          for (final d in eps)
+            InkWell(
+              key: ValueKey('essential-${d.id}'),
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => Entitlement.guard(context, Entitlement.dialogueFree(d), () => openPane(context, (_) => DialogueScreen(dialogue: d))),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                child: Row(children: [
+                  Text(d.emoji, style: const TextStyle(fontSize: 22)),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(tr(d.title), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, height: 1.25, fontWeight: FontWeight.w800, color: AppColors.sumi))),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(color: const Color(0xFFC44536), borderRadius: BorderRadius.circular(10)),
+                    child: Text('★ ${tr('필수')}', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
+                  ),
+                  if (!Entitlement.dialogueFree(d) && !Entitlement.premium) ...[const SizedBox(width: 6), const LockBadge()],
+                ]),
+              ),
+            ),
+        ]),
+      );
 }
 
 class _LevelHeader extends StatelessWidget {

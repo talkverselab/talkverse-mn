@@ -856,7 +856,9 @@
 "지하도": "Sottopassaggio",
 "집에서·연락하기": "A casa e restare in contatto",
 "하루 20문장 차례": "Ordine delle 20 frasi al giorno",
-"이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.": "Il riconoscimento vocale di questo dispositivo non supporta il mongolo. Prova a ripetere nell'ascolto delle conversazioni."
+"이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.": "Il riconoscimento vocale di questo dispositivo non supporta il mongolo. Prova a ripetere nell'ascolto delle conversazioni.",
+"필수": "Obbligatorio",
+"토크버스 필수 회화": "Dialoghi essenziali Talkverse"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

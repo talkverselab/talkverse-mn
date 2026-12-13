@@ -85,6 +85,10 @@ class Dialogue {
 
   /// 이용권 없이 열리는 편(편 파일의 `free` — tools/free_mark_mn.py 가 붙인다, 서버 원고로 바꿀 수 있다).
   final bool free;
+
+  /// 묶음 이름(편 파일의 `series`, 서버 원고로 붙이고 뗀다) — 「토크버스 필수 회화」 편은 회화 첫 화면 맨 위 줄에 「★ 필수」와 함께(uk 12-14).
+  final String series;
+  bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
     required this.region,
@@ -98,6 +102,7 @@ class Dialogue {
     required this.turns,
     this.art,
     this.free = false,
+    this.series = '',
   });
 
   /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 「나」).
@@ -128,6 +133,7 @@ class Dialogue {
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
         free: j['free'] == true,
+        series: j['series'] as String? ?? '',
         region: j['region'] as String? ?? 'R1',
         island: j['island'] as String? ?? '',
         title: j['title'] as String? ?? '',
@@ -267,6 +273,12 @@ class DialogueService {
       ..addAll(next.where((d) => !eps.any((e) => e.id == d.id)));
   }
 
+  /// 테스트용 — 서버 원고를 읽은 결과를 흉내 낸다.
+  @visibleForTesting
+  void debugSetAll(List<Dialogue> list) => _all
+    ..clear()
+    ..addAll(list);
+
   Dialogue? byId(String id) => _all.where((d) => d.id == id).firstOrNull;
   List<Dialogue> get all => List.unmodifiable(_all);
   List<String> get regions {
@@ -274,11 +286,15 @@ class DialogueService {
     return [...levels.where(has.contains), ...has.where((r) => !levels.contains(r))];
   }
 
+  /// 주제 줄의 편 — 필수 회화는 맨 위 줄로 가므로 주제 줄에서는 뺀다.
   List<Dialogue> list({String? region, String? island}) =>
-      _all.where((d) => (region == null || d.region == region) && (island == null || d.island == island)).toList();
+      _all.where((d) => (region == null || d.region == region) && (island == null || (d.island == island && !d.essential))).toList();
+
+  /// 「토크버스 필수 회화」 편(서버 원고의 `series` 가 있는 편) — 편 id 순. 편 id 를 코드에 두지 않는다.
+  List<Dialogue> get essentials => _all.where((d) => d.essential).toList()..sort((a, b) => a.id.compareTo(b.id));
 
   List<String> islandsOf(String region) {
-    final has = _all.where((d) => d.region == region).map((d) => d.island).toSet();
+    final has = _all.where((d) => d.region == region && !d.essential).map((d) => d.island).toSet();
     return islands.where(has.contains).toList();
   }
 
