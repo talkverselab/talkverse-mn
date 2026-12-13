@@ -74,7 +74,8 @@ void main() {
       }
       expect(t.takeException(), isNull);
       // 핀은 44 이상(외부 리뷰)
-      expect(t.getSize(find.byKey(const ValueKey('l0-pin-store'))).width, greaterThanOrEqualTo(44));
+      final size = t.getSize(find.byKey(const ValueKey('l0-pin-store')));
+      expect(size.width >= 44 && size.height >= 44, isTrue, reason: '$size');
       await t.tap(find.byKey(const ValueKey('l0-pin-store')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('l0-set-shop')));

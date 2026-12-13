@@ -26,7 +26,7 @@ class L0Place {
 }
 
 /// L0 상황 지도 — 몽골 동네 그림(assets/images/map/l0_town.jpg, 서버 art/map/mn) 위에 장소 핀. 핀을 누르면 [onTap].
-/// 핀은 44 이상, 이름표는 핀 사이 너비 안에서 두 줄까지(외부 리뷰: 핀이 작고 이름이 가려짐).
+/// 누르는 칸은 44 이상, 이름표는 핀 사이 너비 안에서 한 줄(외부 리뷰: 핀이 작고 이름이 가려짐).
 class L0PlaceMap extends StatelessWidget {
   final List<L0Place> places;
   final Map<String, int> done; // 장소별 끝낸 묶음 수
@@ -41,9 +41,10 @@ class L0PlaceMap extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.line), color: const Color(0xFFEAF4E4)),
           child: LayoutBuilder(builder: (context, c) {
-            final pin = (c.maxWidth / 9).clamp(44.0, 60.0);
+            // 동그라미는 작게, 누르는 칸(동그라미+이름표, 이름표 너비)은 44 이상 — 위아래 핀(집↔학교 0.22)과 겹치지 않게(12-13 컷)
+            final pin = (c.maxWidth / 12).clamp(30.0, 52.0);
             // 가장 가까운 두 핀의 가로 간격(0.19)보다 조금 좁게 — 이름표끼리 닿지 않는다
-            final label = (c.maxWidth * 0.18).clamp(pin, 130.0);
+            final label = (c.maxWidth * 0.18).clamp(44.0, 130.0);
             return Stack(children: [
               Positioned.fill(
                 child: Image.asset(assetPath('assets/images/map/l0_town.jpg'), fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()),
@@ -107,11 +108,11 @@ class _Pin extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
             decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(8)),
-            child: Text(tr(place.name),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: (size * 0.22).clamp(10.0, 12.5), height: 1.15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+            // 한 줄, 길면 글자를 줄인다(「Underpas/s」처럼 낱말이 끊기지 않게)
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(tr(place.name), maxLines: 1, softWrap: false, style: TextStyle(fontSize: (size * 0.3).clamp(10.0, 12.5), height: 1.15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+            ),
           ),
         ]),
       ),
