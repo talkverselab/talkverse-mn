@@ -21,6 +21,9 @@ class TtsService {
   static const String locale = 'mn-MN';
   static final TtsService instance = TtsService._();
 
+  /// 눌렀는데 낼 소리가 없을 때 하나씩 늘어난다 — 앱 틀이 듣고 「아직 음성이 없어요」를 알린다(외부 리뷰 12-13).
+  static final noAudio = ValueNotifier<int>(0);
+
   // --- 설정 (빌드 시 --dart-define 으로 주입) ---
   static const _azureKey = String.fromEnvironment('AZURE_SPEECH_KEY');
   static const _azureRegion =
@@ -101,10 +104,13 @@ class TtsService {
         await _player.play(DeviceFileSource(path));
         if (playbackRate != 1.0) await _player.setPlaybackRate(playbackRate);
         if (done != null) await done;
+        return;
       } catch (_) {
-        // 오프라인 등 → 무음
+        // 오프라인 등 → 아래에서 알림
       }
     }
+    // 낼 소리가 없다 — 사람이 눌렀을 때만 알린다(연속 재생 중에는 조용히)
+    if (delay > Duration.zero && my == _seq) noAudio.value++;
   }
 
   Future<void> stop() async {

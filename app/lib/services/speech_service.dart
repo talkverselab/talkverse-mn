@@ -31,7 +31,7 @@ class SpeechService {
 
   /// 1회 초기화 (마이크 권한 요청 포함). 실패 시 false.
   Future<bool> init() async {
-    if (_available != null) return _available!;
+    if (_available == true) return true; // 실패는 기억하지 않는다 — 설정에서 권한을 켜고 오면 다시 시도(외부 리뷰 12-13)
     try {
       final ok = await _stt.initialize(
         onError: (SpeechRecognitionError e) => _lastError = e.errorMsg,
@@ -46,26 +46,38 @@ class SpeechService {
     } catch (_) {
       _available = false;
     }
-    return _available!;
+    final ok = _available!;
+    if (!ok) _available = null;
+    return ok;
   }
+
+  /// 기기 음성 인식에 몽골어가 있는가 — iOS 음성 인식은 몽골어를 지원하지 않는다(외부 리뷰 12-13 A10).
+  /// 없으면 다른 언어로 듣게 되어 늘 틀리므로 말하기 화면이 미리 알린다.
+  bool hasLocale = true;
 
   Future<void> _pickLocale() async {
     try {
       final locales = await _stt.locales();
+      hasLocale = false;
       final want = TtsService.locale; // 'mn-MN'
       final lang = want.split('-').first.toLowerCase(); // 'de'
       final prefer = [want.replaceAll('-', '_'), want];
       for (final p in prefer) {
         if (locales.any((l) => l.localeId == p)) {
           _localeId = p;
+          hasLocale = true;
           return;
         }
       }
       final any =
           locales.where((l) => l.localeId.toLowerCase().startsWith(lang));
-      if (any.isNotEmpty) _localeId = any.first.localeId;
+      if (any.isNotEmpty) {
+        _localeId = any.first.localeId;
+        hasLocale = true;
+      }
     } catch (_) {
-      // 목록 실패 → 기본값 유지
+      // 목록 실패 → 기본값 유지(되는지 모르니 막지 않는다)
+      hasLocale = true;
     }
   }
 

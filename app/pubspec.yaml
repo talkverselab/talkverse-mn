@@ -40,6 +40,7 @@ dependencies:
   in_app_purchase: ^3.3.1
   url_launcher: ^6.3.3
   in_app_purchase_storekit: ^0.4.16
+  in_app_purchase_android: ^0.5.5
 
 dev_dependencies:
   integration_test:
@@ -82,13 +83,16 @@ flutter:
     - assets/data/dialogues/R3/work/
     - assets/data/script_rev.json
     - assets/data/curriculum_mn.json
+    - assets/data/map_places.json
     - assets/data/freq/
     - assets/data/grammar/
     - assets/data/sentences/
     - assets/data/vocab/
     - assets/images/ipa/
+    - assets/images/map/
     - assets/audio/
 
+# 아이콘 원본 = 지금 앱 아이콘(2026-12-13 외부 리뷰: 옛 「Mt」 원본을 바꿔 둠). 새로 만들 때는 ~/talkverse/branding/make_icon.py 가 기본.
 flutter_launcher_icons:
   android: true
   ios: true

@@ -438,7 +438,7 @@
   {
    "page": "r1_survival_a2",
    "tier": "pro",
-   "title": "수원에서 5년"
+   "title": "기사님도 처음이에요"
   },
   {
    "page": "r1_survival_a3",
@@ -1169,6 +1169,91 @@
    "page": "l0/day10",
    "tier": "free",
    "title": "자주 쓰는 문장 10일차 이어서 말하기"
+  },
+  {
+   "page": "l0/set_greet",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 첫 인사"
+  },
+  {
+   "page": "l0/set_answer",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 짧은 대답"
+  },
+  {
+   "page": "l0/set_intro",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 나를 소개하기"
+  },
+  {
+   "page": "l0/set_learn",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 몽골어 배우기"
+  },
+  {
+   "page": "l0/set_what",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 이게 뭐예요?"
+  },
+  {
+   "page": "l0/set_shop",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 상점에서"
+  },
+  {
+   "page": "l0/set_eat",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 식당에서"
+  },
+  {
+   "page": "l0/set_way",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 길 찾기"
+  },
+  {
+   "page": "l0/set_go",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 오갈 때"
+  },
+  {
+   "page": "l0/set_plan",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 약속 잡기"
+  },
+  {
+   "page": "l0/set_call",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 집에서·연락하기"
+  },
+  {
+   "page": "l0/set_work",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 회사에서"
+  },
+  {
+   "page": "l0/set_ask",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 부탁하기"
+  },
+  {
+   "page": "l0/set_feel",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 아프고 힘들 때"
+  },
+  {
+   "page": "l0/set_heart",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 마음 전하기"
+  },
+  {
+   "page": "l0/set_think",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 생각 말하기"
+  },
+  {
+   "page": "l0/set_tell",
+   "tier": "free",
+   "title": "자주 쓰는 문장 지도 · 들은 말 전하기"
   }
  ]
 }

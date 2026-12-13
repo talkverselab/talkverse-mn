@@ -93,6 +93,10 @@ def main():
                     nonlocal k; k += 1; return '{%d}' % (k - 1)
                 tpl = re.sub('\0', rep, text)
                 if HAN.search(re.sub(r'\{\d+\}', '', tpl)): T.setdefault(tpl, Path(p).name)
+    # 화면에 tr() 로 띄우는 자료 이름 — 지도 장소 이름·L0 상황 묶음 제목(12-13). 앱 안 번역 묶음으로 간다.
+    for name in [x['name'] for x in json.loads((ROOT / 'assets/data/map_places.json').read_text(encoding='utf-8'))['places']] + \
+            [x['title'] for x in json.loads((ROOT / 'assets/data/sentences/mn_l0_bundles.json').read_text(encoding='utf-8'))['sets']]:
+        S.setdefault(name, 'map_places.json')
     out = REPO / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

@@ -262,6 +262,14 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
       });
       return;
     }
+    if (!SpeechService.instance.hasLocale) {
+      // iPhone 등 몽골어 음성 인식이 없는 기기 — 다른 언어로 들어 늘 틀리게 두지 않는다(외부 리뷰 12-13)
+      setState(() {
+        _phase = _Phase.error;
+        _error = tr('이 기기의 음성 인식은 몽골어를 지원하지 않습니다. 회화 듣기에서 따라 말해 보세요.');
+      });
+      return;
+    }
     _startTurn();
   }
 

@@ -3,11 +3,14 @@ import 'package:flutter/material.dart' hide Text;
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
+import 'core/platform.dart';
 import 'core/theme.dart';
+import 'core/tr_text.dart';
 import 'data/account.dart';
 import 'data/db/app_database.dart';
 import 'data/db/seed_loader.dart';
 import 'data/purchase.dart';
+import 'services/tts_service.dart';
 import 'screens/main_screen.dart';
 import 'screens/ui_lang_select_screen.dart';
 import 'screens/sync_screen.dart';
@@ -56,13 +59,30 @@ Future<void> embedInit({bool standalone = false}) async {
   // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(2026-11-04)
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
-  _syncFirst = await ContentSync.instance.init(large: wide);
+  // 그림 목록 확인은 10초까지만 — 느린 망·오류에서 시작 화면에 멈추지 않게(외부 리뷰 12-13, kk 와 같게)
+  try {
+    _syncFirst = await ContentSync.instance.init(large: wide).timeout(const Duration(seconds: 10));
+  } catch (_) {
+    _syncFirst = false;
+  }
+}
+
+/// 앱 전체 알림 띠 — 눌렀는데 소리가 없을 때 알린다(외부 리뷰 12-13).
+final _messenger = GlobalKey<ScaffoldMessengerState>();
+bool _noAudioHooked = false;
+void _hookNoAudio() {
+  if (_noAudioHooked) return;
+  _noAudioHooked = true;
+  TtsService.noAudio.addListener(() => _messenger.currentState
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(tr('아직 음성이 없는 낱말·문장입니다.')), duration: const Duration(seconds: 2))));
 }
 
 /// runApp 에 넘기는 위젯. [onSwitchLanguage] 가 있으면 프로필 설정 맨 위에 「다른 언어 배우기」.
 /// [onOrientation] = 단독 앱이 화면 방향을 다시 계산할 때(통합 앱은 넘기지 않는다).
 Widget embedApp({VoidCallback? onSwitchLanguage, void Function(double shortest)? onOrientation}) {
   switchLanguage = onSwitchLanguage;
+  _hookNoAudio();
   return GermanUniverseApp(syncFirst: _syncFirst, onOrientation: onOrientation);
 }
 
@@ -77,6 +97,7 @@ class GermanUniverseApp extends StatelessWidget {
     return ValueListenableBuilder<String>(
       valueListenable: UiLang.notifier,
       builder: (context, lang, _) => MaterialApp(
+        scaffoldMessengerKey: _messenger,
         key: ValueKey('app-$lang'),
         title: tr('몽골어유니버스'),
         debugShowCheckedModeBanner: false,
@@ -89,7 +110,7 @@ class GermanUniverseApp extends StatelessWidget {
           if (onOrientation != null) WidgetsBinding.instance.addPostFrameCallback((_) => onOrientation!(mq.size.shortestSide));
           return MediaQuery(
             data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-            child: child ?? const SizedBox.shrink(),
+            child: Builder(builder: (c) => avoidDisplayFeatures(c, child ?? const SizedBox.shrink())), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart, 외부 리뷰 12-13)
           );
         },
         home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: _LangGate()) : const _LangGate(),

@@ -5,6 +5,8 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart' show ReplacementMode;
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'account.dart';
@@ -137,15 +139,46 @@ class Purchase {
     }
     status.value = 'pending';
     // 자동 갱신 구독도 이 호출로 산다(in_app_purchase 는 구독·비소모성을 같은 경로로 처리).
-    return InAppPurchase.instance.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: d));
+    try {
+      final ok = await InAppPurchase.instance.buyNonConsumable(purchaseParam: _param(id, d));
+      if (!ok) status.value = 'error';
+      return ok;
+    } catch (_) {
+      status.value = 'error'; // 스토어 호출 예외 — 'pending' 에 멈추지 않게(외부 리뷰 12-13)
+      return false;
+    }
   }
+
+  /// 안드로이드에서 다른 몽골어 구독(1개월↔3개월↔1년)으로 바꿀 때는 지금 구독을 넘겨야 Play 가 「바꾸기」로 처리한다(외부 리뷰 12-13).
+  /// 지금 구독은 앱을 켤 때 조용히 하는 복원·구매 스트림에서 본 것([_androidSubs]).
+  static PurchaseParam _param(String id, ProductDetails d) {
+    if (!kIsWeb && Platform.isAndroid && (plan(id)?.months ?? 0) > 0 && !(plan(id)?.bundle ?? false)) {
+      final old = _androidSubs.entries.where((e) => e.key != id && e.key.startsWith('lang_${lang}_')).map((e) => e.value).firstOrNull;
+      if (old != null) {
+        return GooglePlayPurchaseParam(
+          productDetails: d,
+          changeSubscriptionParam: ChangeSubscriptionParam(oldPurchaseDetails: old, replacementMode: ReplacementMode.withTimeProration),
+        );
+      }
+    }
+    return PurchaseParam(productDetails: d);
+  }
+
+  /// 안드로이드에서 지금 살아 있는 몽골어 구독(상품 ID → 구매 정보) — 구독 바꾸기에 넘긴다.
+  static final Map<String, GooglePlayPurchaseDetails> _androidSubs = {};
 
   /// 구매 복원(스토어 심사 요구). 결과는 [status] 로: 'restored' 또는 'nothing'.
   static Future<void> restore() async {
     _restoring = true;
     _restoredAny = false;
     status.value = 'pending';
-    await InAppPurchase.instance.restorePurchases();
+    try {
+      await InAppPurchase.instance.restorePurchases().timeout(const Duration(seconds: 20));
+    } catch (_) {
+      _restoring = false;
+      status.value = _restoredAny ? 'restored' : 'error'; // 예외·시간 초과 — 'pending' 에 멈추지 않게(외부 리뷰 12-13)
+      return;
+    }
     // 복원할 것이 없으면 스트림에 아무것도 안 오는 플랫폼이 있다 — 잠시 뒤 결과를 정한다
     Future.delayed(const Duration(seconds: 4), () {
       if (_restoring) {
@@ -174,7 +207,14 @@ class Purchase {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (id != null) {
+            if (pd is GooglePlayPurchaseDetails && (plan(id)?.months ?? 0) > 0) _androidSubs[id] = pd;
             await _grant(id, pd);
+            final exp = owned.value[id] ?? 0;
+            if (pd.status == PurchaseStatus.restored && exp != 0 && exp <= DateTime.now().millisecondsSinceEpoch) {
+              // 기한 지난 구독은 「복원됨」으로 세지 않는다(외부 리뷰 12-13)
+              if (ownStream && pd.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(pd);
+              continue;
+            }
             _restoredAny = true;
             status.value = pd.status == PurchaseStatus.restored ? 'restored' : 'done';
             if (_restoring) _restoring = false;
@@ -199,8 +239,21 @@ class Purchase {
     final p = await Prefs.getInstance();
     await p.setString('iap_owned2', jsonEncode(owned.value));
     await p.setString('entitlement_v1', jsonEncode(owned.value));
+    // 종합 이용권은 모든 언어 앱이 같이 쓰는 칸 — 덮어쓰지 않고 다른 앱이 적은 값과 합친다(긴 기한·평생이 이김, 외부 리뷰 12-13)
     final all = {for (final e in owned.value.entries) if (e.key.startsWith('all_')) e.key: e.value};
-    if (all.isNotEmpty) await (await SharedPreferences.getInstance()).setString('all_entitlement_v1', jsonEncode(all));
+    if (all.isNotEmpty) {
+      final sp = await SharedPreferences.getInstance();
+      final merged = <String, int>{};
+      try {
+        final raw = sp.getString('all_entitlement_v1');
+        if (raw != null) merged.addAll((jsonDecode(raw) as Map).map((k, v) => MapEntry('$k', (v as num).toInt())));
+      } catch (_) {}
+      for (final e in all.entries) {
+        final c = merged[e.key];
+        if (c == null || (c != 0 && (e.value == 0 || e.value > c))) merged[e.key] = e.value;
+      }
+      await sp.setString('all_entitlement_v1', jsonEncode(merged));
+    }
     // 서버로 보낼 영수증 — 로그인 전이면 쌓아 두었다가 로그인 때 보낸다
     final rec = {
       'platform': Platform.isIOS ? 'ios' : 'android',
@@ -230,9 +283,9 @@ class Purchase {
             body: jsonEncode({...jsonDecode(s) as Map<String, dynamic>, 'client_id': Account.clientId})).timeout(const Duration(seconds: 15));
         if (r.statusCode == 200) {
           sent = true;
-        } else if (r.statusCode >= 500 || r.statusCode == 401) {
-          left.add(s); // 서버 준비 전·일시 오류 → 다시
-        } // 400(잘못된 영수증)은 버린다
+        } else if (r.statusCode != 400) {
+          left.add(s); // 401·403·404·409·429·5xx 등 → 남겨 두고 다시(외부 리뷰 12-13)
+        } // 400(잘못된 영수증)만 버린다
       } catch (_) {
         left.add(s);
       }
