@@ -1,6 +1,15 @@
-# HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-13 외부 리뷰 고침·L0 지도 끝(빌드 62), uk 보고 뒤 대기
+# HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-14 필수 회화 빌드 63, Fable 재작성 대기(한도 12-19)
 
-## 12-13 외부 앱 리뷰 고침 + L0 동네 지도 (uk RELAY_from_uk_20261213, 사용자 지시) — 다시 열면 여기부터
+## 12-14 토크버스 필수 회화(uk TV_ESSENTIAL_ROLLOUT_20261214) — ⏸ Fable 재작성 대기, 다시 열면 여기부터
+- **빌드 63**(커밋 dd59bef) Zealot https://apps.talkverse.uk/xBHY8/1449 , PC `mn_app-b63.apk`. iOS 안 올림.
+- 앱: `Dialogue.series`(편 파일 `series`) → 회화 첫 화면 맨 위 `_EssentialRow`(「⭐ 토크버스 필수 회화」, 줄마다 「★ 필수」), 주제 줄에서는 뺌(`DialogueService.list`·`islandsOf`·`essentials`). 편 id 를 코드에 두지 않음 — 서버 원고에서 series 를 붙이고 떼면 된다(`test/essential_series_test.dart`). 뱃지 두 문구는 vi 묶음에서 복사(vi 화면은 vi 묶음에 없어 한국어로 남음).
+- 원고: Opus(이 세션)가 쓴 5편 `data/newdlg/TV/tv_01~05.json` = 앱 `assets/data/dialogues/R1/<주제>/tv_0N.json`(숫자 「번호 좀 주세요」·시간 「5분만!」·요일 「언제 시간 돼요?」·돈 「깎아 주세요」·큰 숫자 「167년 뒤에 봬요」), 서버 원고 rev 30 에 올라가 있음. 검토 = Opus 하위 에이전트 1회(제미나이는 mn 전용 프로필 `~/chrome-grok-mn` 이 M4 에 없어 못 함 — 사용자 로그인 필요).
+- **사용자 12-14 지시: 필수 회화 원고는 Fable 하위 에이전트가 쓴다, Opus 로 쓴 것은 다시** → Fable 에이전트가 한도(429, 12-19 13:00 KST 풀림)로 바로 멈춤, 쓴 것 0. Opus 로 대신 쓰지 않음, uk 에 「Fable 호출 실패」 알림(숨길지 답 기다림). 다시: Agent model fable 로 5편(브리프는 이 세션 기록의 Fable 프롬프트와 같게, 산출 scratchpad → 검토(Opus) → 앱·`data/newdlg/TV` 교체 → `tools/script_publish.py --publish`(빌드 불필요) → 그림 요청서 새로(첫 줄 「Fable 작성 원고」) → uk 「mn 필수 회화 Fable 재작성 끝」).
+- 그림 요청서 `~/talkverse/READY/mn_tv_scene_request_20261214.md` 는 Opus 원고 기준이라 첫 줄에 「보류」 표시 — uk 에 아직 안 알림.
+- 번역: 5편 제목·장면·뜻 20개 언어 **번역 남음**(사용자 12-14 번역 정지) — 영어 화면에서는 필수 줄 제목이 비어 보임(컷 `~/talkverse/READY/shots/mn/essential_20261214/01_essential_row_en.png`), 한국어 화면은 정상.
+- 컷 찍기: `integration_test/essential_shot_test.dart` + `test_driver/shots_driver.dart`(SHOT_OUT).
+
+## 12-13 외부 앱 리뷰 고침 + L0 동네 지도 (uk RELAY_from_uk_20261213, 사용자 지시) 
 - **최종 빌드 62**(커밋 dd36d53) Zealot https://apps.talkverse.uk/xBHY8/1412 , PC `mn_app-b62.apk`. 서명 SHA-1 9cc4bc93… 그대로. iOS 업로드 안 함(지시). 60(4980167) = 지도 그림 바뀌기 전, 61(2cba159) = 핀 이름표 겹침 고치기 전.
 - **고친 것(리뷰 3·4·5장 mn high·mid)**: 구매 시작 오류 처리 · 복원 20초 제한·오류 · 안드로이드 구독 바꾸기(ChangeSubscriptionParam, `in_app_purchase_android`) · 기한 지난 복원 구독 안 셈 · 영수증 400 밖 응답은 다시 보냄 · 종합 이용권 저장 칸 합침(긴 쪽) · 결제 창 닫기(X)·상품 없는 묶음 숨김 · 해지 안내 문구(ko 와 같음) · 환불 줄 「스토어 정책」 · 「심사용 데모 계정 로그인」 · `usage_log.dart` 공용 원본 + 로그아웃·탈퇴 때 `UsageLog.clear()` · 로그인·탈퇴 요청 15초 · 탈퇴 창 「스토어 구독은 따로 해지」 · 시작 원고 확인 10초+try · 뒤로 갈 때 소리·음성 인식 멈춤 · 두 화면 기기 여백(`avoidDisplayFeatures`, ko 판) · 음성 인식 실패 기억 안 함 · iOS 등 몽골어 인식 없는 기기는 말하기 화면이 미리 알림(A10 — iOS 음성 인식 목록에 몽골어 없음) · 소리 없는 낱말 누르면 알림 띠 · 안드로이드: REQUEST_INSTALL_PACKAGES·FileProvider·자체 업데이트 코드 뺌, RECORD_AUDIO + RecognitionService queries, Gradle 9.3.1·AGP 9.1.1·Kotlin 2.4.0(ko d4d621a 와 같음), CI Flutter 3.50.1 · 아이콘 원본(`assets/icon`)을 지금 아이콘으로 · `docs/store/review_notes.md` 몽골어앱판 새로(데모 계정 주소 뺌) · `data_safety.md` 이용 기록·마이크 반영 · `ios/Runner/PrivacyInfo.xcprivacy` 새로.
 - **해당 없음 2**: 홈 연속 학습 칩(`streakShown` 은 어제·오늘만 셈, 늘 1 아님) · 뒤로 가기 별도 처리(창 구조라 기본 뒤로 가기로 안전히 닫힘).
