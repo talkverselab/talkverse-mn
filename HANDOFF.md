@@ -1,5 +1,13 @@
 # HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-14 필수 회화 빌드 63, Fable 재작성 대기(한도 12-19)
 
+## 12-21 필수 회화 tv_01~10 Fable 판 (원고만 — 서버·빌드·번역·음성·그림 없음)
+- `data/newdlg/TV/tv_01~10.json` 전부 Fable 하위 에이전트가 씀(01~05 는 Opus 판을 다시 씀, 06~10 새로: 이름(아버지 이름+-ийн)·호칭(ах/эгч/та)·나이와 띠·격 어미·시제). 견줌 메모 `data/newdlg/TV/NOTES.md`.
+- **앱 자산(`app/assets/data/dialogues/R1/*/tv_0*.json`)과 서버 원고 rev 30 은 아직 Opus 판 5편 그대로** — 사용자가 말하면 그때 앱 파일 바꿈·`script_publish.py --publish`·그림 요청서(`READY/mn_tv_scene_request_20261214.md` 는 옛 판 기준, 다시 써야 함).
+- 아티팩트 「몽골어 필수 회화」 https://claude.ai/artifact/LdUf1UR4jH9rRcrYA5JTcj (만드는 법 `tools/tv_artifact.py <out.html>` → 같은 slug 9ef57415… 로 다시 올림).
+- 제미나이 검수 못 함(mn 크롬 프로필 없음). 원어민 확인이 필요한 줄·투그릭 값은 Fable 보고에 있음: мянга 뺀 값 말투(tv_04), банкнаас/банкаас(tv_09), 띠 궁합 말(tv_08), rd 의 ө 표기.
+- 12-21 회화 장면 그림 계획 115편은 `~/talkverse/grammar-anim/anim/conv_new/plans_1221/mn.json` 에 냄(그림이 오면 uk 가 대사 대조 검수를 부탁).
+- 규칙 바뀜(12-21): 하위 에이전트는 전부 Fable · 빌드는 사용자가 「빌드」라고 할 때만.
+
 ## 12-14 토크버스 필수 회화(uk TV_ESSENTIAL_ROLLOUT_20261214) — ⏸ Fable 재작성 대기, 다시 열면 여기부터
 - **빌드 63**(커밋 dd59bef) Zealot https://apps.talkverse.uk/xBHY8/1449 , PC `mn_app-b63.apk`. iOS 안 올림.
 - 앱: `Dialogue.series`(편 파일 `series`) → 회화 첫 화면 맨 위 `_EssentialRow`(「⭐ 토크버스 필수 회화」, 줄마다 「★ 필수」), 주제 줄에서는 뺌(`DialogueService.list`·`islandsOf`·`essentials`). 편 id 를 코드에 두지 않음 — 서버 원고에서 series 를 붙이고 떼면 된다(`test/essential_series_test.dart`). 뱃지 두 문구는 vi 묶음에서 복사(vi 화면은 vi 묶음에 없어 한국어로 남음).
