@@ -37,8 +37,15 @@ class _SyncScreenState extends State<SyncScreen> {
 
   @override
   void dispose() {
-    if (_started && !_left) _sync.cancel(); // 뒤로 가기로 닫아도 몰래 이어 받지 않는다
+    _stop();
     super.dispose();
+  }
+
+  /// 뒤로 가기로 닫아도 몰래 이어 받지 않는다. 나가는 순간 한 번만 멈춘다 —
+  /// 치워질 때(dispose)는 그 뒤라, 그때 멈추면 새로 연 화면의 받기를 끊는다.
+  void _stop() {
+    if (_started && !_left) _sync.cancel();
+    _left = true;
   }
 
   void _list() {
@@ -53,8 +60,12 @@ class _SyncScreenState extends State<SyncScreen> {
       _started = true;
       _failed = 0;
     });
-    await _sync.download();
+    final ended = await _sync.download();
     if (!mounted || _left) return;
+    if (!ended) {
+      setState(() => _started = false); // 다른 데서 멈춘 것 — 「받지 못했어요」가 아니다
+      return;
+    }
     final left = _sync.left;
     if (left > 0) {
       setState(() => _failed = left);
@@ -144,7 +155,11 @@ class _SyncScreenState extends State<SyncScreen> {
       ];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _stop();
+      },
+      child: Scaffold(
         backgroundColor: AppColors.washi,
         body: SafeArea(
           child: Center(
@@ -168,5 +183,5 @@ class _SyncScreenState extends State<SyncScreen> {
             ),
           ),
         ),
-      );
+      ));
 }

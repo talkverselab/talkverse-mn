@@ -45,6 +45,7 @@ class ContentSync {
   String? _wantedVersion;
   bool _large = false;
   bool _cancel = false;
+  int _stops = 0; // 멈춘 횟수 — 기다렸다 받는 사이에 또 멈췄는지 안다
   HttpClient? _client; // 받는 중인 연결 — 멈출 때 끊는다
   Map<String, Map<int, String>> sceneIndex = {}; // 편id → {컷 → 키(?v 포함)} — ArtService 가 네트워크 전에 본다
   String get base => _base;
@@ -154,11 +155,15 @@ class ContentSync {
 
   /// 모자란 파일을 내려받는다(여러 번 불러도 한 번만 돈다). 끝나면 버전을 저장.
   Future<void>? _running;
-  Future<void> download() async {
+  /// 끝까지 돌았으면 true(못 받은 그림이 있을 수는 있다), 도중에 멈췄으면 false.
+  Future<bool> download() async {
+    final at = _stops;
     while (_cancel && _running != null) {
       await _running; // 막 멈춘 것이 정리될 때까지 기다렸다 새로 받는다
     }
+    if (at != _stops) return false; // 기다리는 사이에 또 멈췄다
     await (_running ??= _download().whenComplete(() => _running = null));
+    return at == _stops;
   }
 
   Future<void> _download() async {
@@ -202,6 +207,7 @@ class ContentSync {
 
   /// 「나중에」·「그만 받기」 — 받던 파일도 끊고 멈춘다. 받은 것은 남아서 다음에 이어 받는다.
   void cancel() {
+    _stops++;
     if (_running == null) return;
     _cancel = true;
     _client?.close(force: true);

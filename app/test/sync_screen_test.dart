@@ -150,6 +150,34 @@ void main() {
     await settle();
     expect(sync.progress.value.running, isFalse);
 
+    // 받기→멈춤→받기→멈춤을 빨리 눌러도 멈춘 채로 있다
+    await t.runAsync(() async {
+      final a = sync.download();
+      sync.cancel();
+      final b = sync.download(); // 앞의 것이 정리되길 기다리는 중
+      sync.cancel();
+      final n = s.files.length;
+      expect(await a, isFalse);
+      expect(await b.timeout(const Duration(seconds: 3), onTimeout: () => true), isFalse);
+      expect(s.files.length, n);
+      expect(sync.progress.value.running, isFalse);
+    });
+
+    // 뒤로 나온 화면이 늦게 치워져도 새로 연 화면의 받기를 끊지 않는다
+    nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()));
+    await settle();
+    await tap('지금 받기');
+    nav.currentState!.pop();
+    nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()));
+    await t.pump();
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+    await t.pump(const Duration(milliseconds: 20));
+    t.widgetList<FilledButton>(find.byType(FilledButton)).last.onPressed!();
+    await settle(); // 앞 화면은 이 사이에 치워진다
+    expect(sync.progress.value.running, isTrue);
+    expect(find.textContaining('받지 못했어요'), findsNothing);
+    await tap('그만 받기');
+
     // 이어 받아 끝낸다
     s.gate = null;
     nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()));
