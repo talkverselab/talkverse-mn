@@ -1,5 +1,14 @@
 # HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-14 필수 회화 빌드 63, Fable 재작성 대기(한도 12-19)
 
+## 12-25 빌드 64 — 안드로이드 끝, 아이폰은 uk 알림 기다림
+- **빌드 64**(커밋 53fcc3f) Zealot https://apps.talkverse.uk/xBHY8/1528 . 서명 SHA-1 9cc4bc93… 그대로(올리기 도구가 확인), 앱 안 원고 = rev 34·필수 회화 10편. 폰에서 열어 보는 확인은 안 함. PC 백업은 PC 재개 뒤.
+- 담은 것: 필수 회화 Fable 판 10편 · 조연 이름을 화면 언어로 · 첫 실행 내려받기 화면을 기기 언어로 · 안드로이드 구독 바꾸기 고침(실제 스토어 결제로는 안 해 봄).
+- **다음 = 아이폰(TestFlight)**: 사용자 12-25 「안드로이드 먼저, 이어서 아이폰」. uk 가 알리면 같은 커밋 53fcc3f 로, `~/talkverse/READY/build_turn.sh mn …` 로 줄 서서.
+- 빌드 방법(맥): 커밋 안 된 남의 변경이 안 섞이게 `git worktree add --detach <임시 폴더> HEAD` → 서명 파일 둘(`app/android/key.properties`·`app/android/app/signing-key.jks`) 복사 → `flutter build apk --release --build-number=<번호>` → `bash tools/zealot_push.sh "<한 줄>"` → worktree 지우기(키 사본이 있음).
+- 빌드 번호: CI 마지막 실행이 63 이라 다음 CI 도 64 가 됨 — 다음은 맥에서 65부터, CI 를 쓰려면 번호부터 맞출 것.
+- 소리: 이 빌드에는 실시간 합성 키가 없어 필수 회화 10편과 `READY/rerecord/mn.tsv` 줄은 무음으로 보임(기기 확인 안 함).
+- 남은 것: 새 낱말 그림 10+22개(uk, 12-29 뒤) · 다시 녹음(PC 재개 뒤 uk) · 필수 회화 장면 그림 요청서 새로 쓰기(시킬 때).
+
 ## 12-25 문화 점검과 고침 — rev 34 (빌드 없음)
 - **녹음**: 고친 줄 가운데 27편 59줄에 서버 녹음이 있었음(올리기 전에 확인 못 함). 앱은 녹음 글 ≠ 대사면 녹음을 안 쓰므로 어긋난 소리는 없고, 그 줄은 실시간 합성(빌드에 키가 있을 때) 또는 무음. 사용자가 「새 대사 그대로 두기」로 정함(12-25). 다시 녹음할 줄 67개(전부터 다르던 r1_survival_a2·r2_work_b1 의 8줄 포함) = `~/talkverse/READY/rerecord/mn.tsv`. **대사를 고쳐 올리기 전에는 `auth.talkverse.uk/art/mn/audio/manifest` 와 먼저 맞춰 볼 것.**
 - 점검 목록 `~/talkverse/READY/culture/mn.md`(상 4·중 17·하 39, Opus 5.6, 몽골 사람 확인 없음). 사용자가 고르는 창에서 넷 다 추천안으로 정함.
