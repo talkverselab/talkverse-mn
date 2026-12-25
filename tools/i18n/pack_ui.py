@@ -36,9 +36,18 @@ def main():
                 bad += 1; continue
             t.append([k, v])
         t.sort(key=lambda x: -len(PH.sub('', x[0])))
+        # 이름이 든 회화 문장의 틀도 함께 싣는다 — 빌드 64 이하는 영어 뜻풀이의 틀을 고른 언어보다 먼저 써서,
+        # 화면 문구 묶음(맨 먼저 읽힘)에 있어야 고른 언어로 나온다(uk 12-26).
+        names = {}
+        if code != 'en':
+            for q in sorted(glob.glob(str(REPO / f'data/i18n/content_tr/{code}/*.json'))):
+                for k, v in json.loads(Path(q).read_text(encoding='utf-8')).items():
+                    if '{name}' in k and v and k.count('{name}') == v.count('{name}') and not HAN.search(v):
+                        names[k.replace('{name}', '{0}')] = v.replace('{name}', '{0}')
+        t += [[k, v] for k, v in names.items()]
         han = sum(1 for k, v in d.get('s', {}).items() if k in S and v and HAN.search(v))
         (out_dir / f'{code}.json').write_text(json.dumps({'s': s, 't': t}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-        print(f'{code}: 문장 {len(s)}/{len(S)} · 틀 {len(t)}/{len(T)} · 뺀 틀 {bad} · 한글 남아 뺀 문장 {han}')
+        print(f'{code}: 문장 {len(s)}/{len(S)} · 틀 {len(t) - len(names)}/{len(T)} · 이름 틀 {len(names)} · 뺀 틀 {bad} · 한글 남아 뺀 문장 {han}')
 
 
 if __name__ == '__main__':

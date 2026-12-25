@@ -116,7 +116,7 @@ class UiLang {
     // 화면 문구 묶음(앱 안 + 서버 원고) → 학습 자료 뜻풀이 묶음(기기에 받아 둔 것, 고른 언어 것만)
     final texts = <String>[];
     final w = <String, String>{};
-    var uiCount = 0;
+    var uiCount = 0, uiT = 0;
     try {
       texts.add(await ScriptSync.instance.load('i18n/$lang.json'));
       uiCount = 1;
@@ -136,6 +136,7 @@ class UiLang {
     for (var ti = 0; ti < texts.length; ti++) {
       final text = texts[ti];
       final isUi = ti < uiCount;
+      final own = <(RegExp, String)>[]; // 이 묶음의 틀
       try {
         final j = json.decode(text) as Map<String, dynamic>;
         (j['s'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
@@ -164,8 +165,11 @@ class UiLang {
           for (var i = 0; i < order.length; i++) {
             out = out.replaceAll('{${order[i]}}', '\u0001$i\u0002');
           }
-          t.add((re, out));
+          own.add((re, out));
         }
+        // 틀은 먼저 맞는 것을 쓴다 → 화면 문구 → 고른 언어 → 영어 차례. 묶음은 영어가 먼저 읽히므로 그 앞에 끼운다.
+        t.insertAll(isUi ? 0 : uiT, own);
+        if (isUi) uiT = own.length;
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
     }
     if (code != lang) return; // 읽는 사이에 언어를 바꿨으면 그쪽이 읽은 것을 쓴다
