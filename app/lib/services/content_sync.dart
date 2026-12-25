@@ -46,6 +46,9 @@ class ContentSync {
   Map<String, Map<int, String>> sceneIndex = {}; // 편id → {컷 → 키(?v 포함)} — ArtService 가 네트워크 전에 본다
   String get base => _base;
 
+  /// 그림을 한 번 다 받은 적이 있는지(첫 설치가 아닌지).
+  Future<bool> syncedBefore() async => (await Prefs.getInstance()).getString(_prefVersion) != null;
+
   /// 시작 때 한 번. 색인을 읽고 매니페스트를 받아 "받을 게 있는지"를 돌려준다(오프라인이면 false).
   Future<bool> init({bool large = false}) async {
     _large = large;
@@ -77,8 +80,7 @@ class ContentSync {
 
   Future<bool> _fetchManifests(Prefs prefs) async {
     try {
-      final w = await _get(wordsManifestUrl);
-      final s = await _get(sceneManifestUrl);
+      final (w, s) = await (_get(wordsManifestUrl), _get(sceneManifestUrl)).wait; // 함께 받는다
       if (w == null || s == null) return false;
       _wanted.clear();
       final wj = json.decode(w) as Map<String, dynamic>;
@@ -136,10 +138,11 @@ class ContentSync {
     progress.value = SyncProgress('download', done, _wanted.length, true);
     final q = List.of(todo);
     var since = 0;
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10); // 파일마다 새로 연결하지 않는다
     Future<void> worker() async {
       while (q.isNotEmpty && !_cancel) {
         final e = q.removeAt(0);
-        if (await _fetchFile(e.key, e.value)) {
+        if (await _fetchFile(client, e.key, e.value)) {
           _index[e.key] = e.value;
           since++;
         }
@@ -151,7 +154,11 @@ class ContentSync {
         }
       }
     }
-    await Future.wait([for (var i = 0; i < _concurrency; i++) worker()]);
+    try {
+      await Future.wait([for (var i = 0; i < _concurrency; i++) worker()]);
+    } finally {
+      client.close(force: true);
+    }
     await _saveIndex();
     final left = _wanted.entries.where((e) => _index[e.key] != e.value).length;
     if (left == 0 && _wantedVersion != null) {
@@ -162,24 +169,22 @@ class ContentSync {
 
   void cancel() => _cancel = true;
 
-  Future<bool> _fetchFile(String key, String v) async {
+  Future<bool> _fetchFile(HttpClient client, String key, String v) async {
     try {
       final f = File('${_dir!.path}/$key');
       await f.parent.create(recursive: true);
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
-      try {
-        final req = await client.getUrl(Uri.parse('$_base/$key${v == '0' ? '' : '?v=$v'}'));
-        req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-mn/0.1');
-        final res = await req.close().timeout(const Duration(seconds: 40));
-        if (res.statusCode != 200) return false;
-        final tmp = File('${f.path}.part');
-        final sink = tmp.openWrite();
-        await res.pipe(sink);
-        await tmp.rename(f.path);
-        return true;
-      } finally {
-        client.close(force: true);
+      final req = await client.getUrl(Uri.parse('$_base/$key${v == '0' ? '' : '?v=$v'}'));
+      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-mn/0.1');
+      final res = await req.close().timeout(const Duration(seconds: 40));
+      if (res.statusCode != 200) {
+        await res.drain<void>();
+        return false;
       }
+      final tmp = File('${f.path}.part');
+      final sink = tmp.openWrite();
+      await res.pipe(sink);
+      await tmp.rename(f.path);
+      return true;
     } catch (e) {
       debugPrint('ContentSync: 받기 실패 $key $e');
       return false;

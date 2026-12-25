@@ -1,5 +1,5 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Text;
-
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
@@ -29,19 +29,21 @@ export 'core/embed_env.dart' show embedded;
 
 late final AppDatabase appDb;
 bool _inited = false;
-bool _syncFirst = false;
+
+/// 켤 때 시간이 걸리는 일(낱말 넣기·서버 원고·그림 목록)의 결과 — null 이면 하는 중([StartingScreen]), 끝나면 내려받기 화면을 띄울지.
+final ValueNotifier<bool?> _startup = ValueNotifier(null);
 
 /// 「다른 언어 배우기」 — 통합 앱이 넘긴 콜백(없으면 메뉴를 안 보인다).
 VoidCallback? switchLanguage;
 
-/// 초기화 전부(화면 방향·runApp 제외). 여러 번 불러도 한 번만 한다.
+/// 초기화(화면 방향·runApp 제외). 여러 번 불러도 한 번만 한다.
+/// 기기 안 설정만 읽고 바로 돌아온다 — 오래 걸리는 일은 [_startupWork] 가 첫 화면을 그린 뒤에 한다(uk 12-25: 인터넷이 느리면 25초까지 로고만 보였다).
 Future<void> embedInit({bool standalone = false}) async {
   if (_inited) return;
   _inited = true;
   embedded = !standalone;
   WidgetsFlutterBinding.ensureInitialized();
   appDb = AppDatabase();
-  await SeedLoader(appDb).seedIfNeeded();
   await KoReadingPrefs.load();
   await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다
   await LearnerPrefs.load(); // 학습자 이름·성별 — 화자 A 의 목소리·{name}
@@ -51,20 +53,44 @@ Future<void> embedInit({bool standalone = false}) async {
   // 통합 앱이면 스토어 구매 스트림은 공용 결제가 듣고 이 언어 상품만 Purchase.onPurchaseUpdates 로 넘긴다
   Purchase.ownStream = standalone;
   Purchase.configure('mn', kMnPlans); // 상품 ID·가격 = ~/talkverse/PRICING.md(2026-11-09 사용자 확정)
-  // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림 내려받기(선택·「나중에」)와 따로(일본어앱 빌드 114, 사용자 지시 2026-11-17).
-  // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록을 다시 읽는다).
-  try {
-    await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
-  } catch (_) {}
-  // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(2026-11-04)
-  final v = WidgetsBinding.instance.platformDispatcher.views.first;
-  final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
-  // 그림 목록 확인은 10초까지만 — 느린 망·오류에서 시작 화면에 멈추지 않게(외부 리뷰 12-13, kk 와 같게)
-  try {
-    _syncFirst = await ContentSync.instance.init(large: wide).timeout(const Duration(seconds: 10));
-  } catch (_) {
-    _syncFirst = false;
+  _startupWork().then((v) => _startup.value = v); // 기다리지 않는다
+}
+
+/// 첫 화면을 그린 뒤 셋을 함께 한다. 하나가 실패해도 앱은 열린다.
+Future<bool> _startupWork() async {
+  Future<void> seed() async {
+    try {
+      await SeedLoader(appDb).seedIfNeeded();
+    } catch (e) {
+      debugPrint('SeedLoader: $e'); // 번호를 저장하지 않았으니 다음에 켤 때 다시 넣는다
+    }
   }
+
+  // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림 내려받기(선택·「나중에」)와 따로(일본어앱 빌드 114, 사용자 지시 2026-11-17).
+  // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록과 번역 묶음을 다시 읽는다).
+  Future<void> script() async {
+    try {
+      await ScriptSync.instance.refresh().then((changed) async {
+        if (changed) await UiLang.reload();
+      }).timeout(ScriptSync.startupWait);
+    } catch (_) {}
+  }
+
+  // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(2026-11-04).
+  // 목록은 첫 설치 때만 10초까지 기다리고(내려받기 화면을 띄울지 정해야 한다), 한 번 받은 뒤로는 원고와 같은 시간까지만.
+  Future<bool> art() async {
+    try {
+      final v = WidgetsBinding.instance.platformDispatcher.views.first;
+      final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
+      final wait = await ContentSync.instance.syncedBefore() ? ScriptSync.startupWait : const Duration(seconds: 10);
+      return await ContentSync.instance.init(large: wide).timeout(wait);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  final (_, _, syncFirst) = await (seed(), script(), art()).wait;
+  return syncFirst;
 }
 
 /// 앱 전체 알림 띠 — 눌렀는데 소리가 없을 때 알린다(외부 리뷰 12-13).
@@ -83,13 +109,14 @@ void _hookNoAudio() {
 Widget embedApp({VoidCallback? onSwitchLanguage, void Function(double shortest)? onOrientation}) {
   switchLanguage = onSwitchLanguage;
   _hookNoAudio();
-  return GermanUniverseApp(syncFirst: _syncFirst, onOrientation: onOrientation);
+  return GermanUniverseApp(startup: _startup, onOrientation: onOrientation);
 }
 
 class GermanUniverseApp extends StatelessWidget {
-  final bool syncFirst;
+  /// 켤 때 할 일의 결과(null = 하는 중).
+  final ValueListenable<bool?> startup;
   final void Function(double shortest)? onOrientation;
-  const GermanUniverseApp({super.key, this.syncFirst = false, this.onOrientation});
+  const GermanUniverseApp({super.key, required this.startup, this.onOrientation});
 
   @override
   Widget build(BuildContext context) {
@@ -113,10 +140,37 @@ class GermanUniverseApp extends StatelessWidget {
             child: Builder(builder: (c) => avoidDisplayFeatures(c, child ?? const SizedBox.shrink())), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart, 외부 리뷰 12-13)
           );
         },
-        home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: _LangGate()) : const _LangGate(),
+        home: ValueListenableBuilder<bool?>(
+          valueListenable: startup,
+          builder: (_, syncFirst, _) => switch (syncFirst) {
+            null => const StartingScreen(),
+            true when !SyncScreen.passed => const SyncScreen(next: _LangGate()),
+            _ => const _LangGate(),
+          },
+        ),
       ),
     );
   }
+}
+
+/// 켤 때 할 일을 하는 동안 바로 보이는 시작 화면 — 이어지는 내려받기 화면과 같은 바탕·이름.
+class StartingScreen extends StatelessWidget {
+  const StartingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: AppColors.washi,
+        body: Center(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ShaderMask(
+              shaderCallback: (r) => AppColors.wordmark.createShader(r),
+              child: Text(tr('몽골어유니버스'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Colors.white)),
+            ),
+            const SizedBox(height: 28),
+            const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.beni)),
+          ]),
+        ),
+      );
 }
 
 /// 처음 켰을 때 화면 언어부터 고른다(43개국 출시, 2026-12-03). 한 번 고르면 바로 홈.
