@@ -1,8 +1,9 @@
 # HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-14 필수 회화 빌드 63, Fable 재작성 대기(한도 12-19)
 
-## 12-25 남은 번역 — Opus 5.6 호출 불가로 멈춤
+## 12-25 남은 번역 — vi 뱃지 2개 끝(rev 31), 필수 회화 10편은 검수 전이라 보류
 - 사용자 12-25: 남은 번역을 Opus 5.6 으로 지금(NOTICES 12-25). 남은 것 = 필수 회화 Fable 판 tv_01~10 300문장×20개 언어(묶음 `data/i18n/content_chunks/c12.json`, 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 검사 `assemble_content.py <코드> c12`) + vi 화면 문구 「필수」「토크버스 필수 회화」(tr/vi.json 에 없음). 그 밖의 화면 문구·뜻풀이는 빠진 것 없음(이름·정규식 12개, ★ 빈 값 59~61개는 일부러).
 - Agent 의 model "opus" 가 claude-opus-5-5 로 떠서 번역 0건, uk 에 알림(다른 모델로 대신하지 않음). 5.6 방법이 정해지면 언어 5개씩 차례로.
+- 12-25 uk 덧붙임: 5.6 은 `CLAUDE_CONFIG_DIR=$HOME/.claude-debug ~/.local/bin/claude -p --model claude-opus-5-6 --output-format json < 프롬프트 > 결과` 로 돌림(결과 modelUsage 확인). vi 「필수」=Cần thiết · 「토크버스 필수 회화」=Hội thoại thiết yếu Talkverse → 서버 화면 문구 rev 31(672da1b). 필수 회화 Fable 판 10편은 검수 전 밑글이라 덧붙임 2 ③ 대로 번역 보류(c12 묶음은 준비돼 있음).
 - 지금 앱·서버의 Opus 판 5편 124문장은 Fable 판으로 바뀔 것이라 따로 옮기지 않기로 함.
 
 ## 12-21 필수 회화 tv_01~10 Fable 판 (원고만 — 서버·빌드·번역·음성·그림 없음)
