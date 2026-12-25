@@ -131,6 +131,16 @@
    "title": "한 곡 더!"
   },
   {
+   "page": "tv_06",
+   "tier": "free",
+   "title": "이름 필수 회화 · 도르지가 누구야?"
+  },
+  {
+   "page": "tv_08",
+   "tier": "free",
+   "title": "나이 필수 회화 · 무슨 띠야?"
+  },
+  {
    "page": "r1_friends_a1",
    "tier": "free",
    "title": "밖에 5분"
@@ -223,12 +233,17 @@
   {
    "page": "tv_01",
    "tier": "free",
-   "title": "숫자 필수 회화 · 번호 좀 주세요"
+   "title": "숫자 필수 회화 · 한 명이 모자라요"
   },
   {
    "page": "tv_02",
    "tier": "free",
-   "title": "시간 필수 회화 · 5분만!"
+   "title": "시간 필수 회화 · 일곱 시라며!"
+  },
+  {
+   "page": "tv_07",
+   "tier": "free",
+   "title": "호칭 필수 회화 · 「에그치」 커피는 두 배"
   },
   {
    "page": "r1_life_a1",
@@ -323,7 +338,12 @@
   {
    "page": "tv_05",
    "tier": "free",
-   "title": "큰 숫자 필수 회화 · 167년 뒤에 봬요"
+   "title": "큰 숫자 필수 회화 · 0이 몇 개야?"
+  },
+  {
+   "page": "tv_10",
+   "tier": "free",
+   "title": "시제 필수 회화 · 부즈는 어디 갔어요?"
   },
   {
    "page": "r1_love_a1",
@@ -448,7 +468,7 @@
   {
    "page": "tv_03",
    "tier": "free",
-   "title": "요일 필수 회화 · 언제 시간 돼요?"
+   "title": "요일 필수 회화 · 셋째 날이 수요일?"
   },
   {
    "page": "r1_survival_a1",
@@ -483,7 +503,12 @@
   {
    "page": "tv_04",
    "tier": "free",
-   "title": "돈 필수 회화 · 깎아 주세요"
+   "title": "돈 필수 회화 · 삼 투그릭이요?"
+  },
+  {
+   "page": "tv_09",
+   "tier": "free",
+   "title": "격 어미 필수 회화 · 어디서 어디로?"
   },
   {
    "page": "r1_travel_a1",

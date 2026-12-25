@@ -1,5 +1,12 @@
 # HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-14 필수 회화 빌드 63, Fable 재작성 대기(한도 12-19)
 
+## 12-25 필수 회화 tv_01~10 Fable 판을 서버에 올림 — rev 32 (빌드 없음)
+- 원고 Fable → 제미나이 검수(M6 9226 `READY/gemini_turn.py`, 프롬프트·받아들임 판단 Opus 5.6) → 12줄 안팎 고침 → 20개 언어 번역(Opus 5.6, `tools/i18n/tr56_c12.py`) → 서버. 01~05 바꿈, 06~10 새로. 사용자 승인 12-25(uk 창 「응」 두 번).
+- **되돌리기**: 옛 판(rev 31) 사본 `data/newdlg/TV/server_backup_rev31/` → 앱 자산에 되돌려 놓고(06~10 은 지우고) `script_publish.py --publish`.
+- 검수 답 `data/newdlg/TV/gemini_review_20261225_1·2.txt`, 고친 줄과 안 받은 까닭 `gemini_fix_20261225.json`. 원어민 사람 확인은 없음.
+- 화자 이름표: 앱 이름표에 없는 도르지·할머니·호쇼르 아주머니는 「사라 아버지」·「할머니」·「상인」으로(이미 번역된 말). `why`·`review`·`by` 는 서버판에서 뺌(원본 `data/newdlg/TV` 에만).
+- 남은 것: 그림(옛 요청서는 못 씀, 10편 기준으로 새로)·음성(새 대사 녹음 0줄)·화면에서 눈으로 확인(다음 일괄 빌드 때).
+
 ## 12-25 남은 번역 — vi 뱃지 2개 끝(rev 31), 필수 회화 10편은 검수 전이라 보류
 - 사용자 12-25: 남은 번역을 Opus 5.6 으로 지금(NOTICES 12-25). 남은 것 = 필수 회화 Fable 판 tv_01~10 300문장×20개 언어(묶음 `data/i18n/content_chunks/c12.json`, 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 검사 `assemble_content.py <코드> c12`) + vi 화면 문구 「필수」「토크버스 필수 회화」(tr/vi.json 에 없음). 그 밖의 화면 문구·뜻풀이는 빠진 것 없음(이름·정규식 12개, ★ 빈 값 59~61개는 일부러).
 - Agent 의 model "opus" 가 claude-opus-5-5 로 떠서 번역 0건, uk 에 알림(다른 모델로 대신하지 않음). 5.6 방법이 정해지면 언어 5개씩 차례로.

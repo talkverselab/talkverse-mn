@@ -11,7 +11,7 @@
  "speakers": {
   "A": "{name}",
   "B": "Сараа",
-  "C": "Эмээ"
+  "C": "할머니"
  },
  "register": "polite",
  "twist": 14,
@@ -188,5 +188,6 @@
    "emotion": "flustered",
    "note": ""
   }
- ]
+ ],
+ "review": "gemini 2026-12-25 (1차, 받아들임 판단 Opus 5.6)"
 }

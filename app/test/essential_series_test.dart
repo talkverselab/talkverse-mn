@@ -6,11 +6,11 @@ import 'package:mn_app/services/dialogue_service.dart';
 
 /// 토크버스 필수 회화(uk 12-14) — 편 파일의 `series` 만 보고 맨 위 줄로 올린다. 서버 원고에서 `series` 를 빼면 주제 줄로 내려간다.
 void main() {
-  final files = Directory('assets/data/dialogues/R1').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'tv_0\d\.json$').hasMatch(f.path)).toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files = Directory('assets/data/dialogues/R1').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'tv_\d\d\.json$').hasMatch(f.path)).toList()
+    ..sort((a, b) => a.path.split('/').last.compareTo(b.path.split('/').last));
 
-  test('필수 5편: 태그·무료·14줄 안팎·몽골어 줄', () {
-    expect(files.length, 5);
+  test('필수 10편: 태그·무료·14줄 안팎·몽골어 줄', () {
+    expect(files.length, 10);
     for (final f in files) {
       final j = json.decode(f.readAsStringSync()) as Map<String, dynamic>;
       expect(j['series'], '토크버스 필수 회화', reason: f.path);
@@ -28,7 +28,7 @@ void main() {
     final svc = DialogueService.instance;
     Map<String, dynamic> raw(File f) => json.decode(f.readAsStringSync()) as Map<String, dynamic>;
     svc.debugSetAll([for (final f in files) Dialogue.fromJson(raw(f))]);
-    expect(svc.essentials.map((d) => d.id), ['tv_01', 'tv_02', 'tv_03', 'tv_04', 'tv_05']);
+    expect(svc.essentials.map((d) => d.id), [for (var i = 1; i <= 10; i++) 'tv_${i.toString().padLeft(2, '0')}']);
     expect(svc.list(region: 'R1', island: 'friends'), isEmpty);
     // 서버 원고에서 tv_02 의 series 를 뺀 판
     svc.debugSetAll([for (final f in files) Dialogue.fromJson(raw(f)..update('series', (v) => raw(f)['id'] == 'tv_02' ? '' : v))]);
