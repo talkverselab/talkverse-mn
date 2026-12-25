@@ -63,8 +63,14 @@ EXC = {
     'сөүл': '서울', 'сөүлээс': '서울에스', 'сөүлд': '서울드',
     'говь': '고비', 'болд': '볼드', 'сараа': '사라', 'мөнх': '뭉흐',
     'кофе': '코페', 'кафе': '카페',
+    'кино': '키노', 'пиво': '피보', 'кило': '킬로', 'раковина': '라코비나', 'шоколад': '쇼콜라드',
+    'сошиал': '소셜', 'лайк': '라이크', 'чат': '챗',
+    'юу': '유',  # 긴 [유] 한 소리(「유오」 아님)
     'улаанбаатар': '울란바토르', 'мин': '민', 'минжүн': '민준',
 }
+
+# ш·щ + 모음 = sh 소리라 ㅑ·ㅕ·ㅛ·ㅠ·ㅖ 로 적는다(шар 샤르, шүд 슈드). ө(으)는 짝이 없어 그대로(шөнө 승).
+SH_JUNG = {0: 2, 4: 6, 5: 7, 8: 12, 13: 17}
 
 # 어말 단모음 탈락(구어) 대상: 2음절 이상에서 어말 а/э/о/ө 는 떨어짐 (байна 벵, ирнэ 이릉).
 DROP_FINAL = {'а', 'э', 'о', 'ө'}
@@ -115,17 +121,17 @@ def _syllabify(word):
             # 구어 이중모음 단모음화: ай/эй → 에 (сайн 셍, байна 베나)
             if c in ('а', 'э') and nxt == 'й':
                 cho = CONS[pending][0] if pending else 'ㅇ'
-                out.append([cho, 5, ''])  # ㅔ
+                out.append([cho, SH_JUNG[5] if pending in ('ш', 'щ') else 5, ''])  # ㅔ
                 pending = None
                 skip_next = True
                 continue
             # 장모음(같은 모음 연속) → 1회로 축약: уу→오, өө→으, ээ→에 …
             if (pending is None and prev in VOWELS and JUNG.get(prev) == JUNG[c]
                     and out and isinstance(out[-1], list) and out[-1][2] == ''
-                    and out[-1][1] == JUNG[c]):
+                    and out[-1][1] in (JUNG[c], SH_JUNG.get(JUNG[c]))):
                 continue
             cho = CONS[pending][0] if pending else 'ㅇ'
-            out.append([cho, JUNG[c], ''])
+            out.append([cho, SH_JUNG.get(JUNG[c], JUNG[c]) if pending in ('ш', 'щ') else JUNG[c], ''])
             pending = None
         elif c in CONS:
             if pending is not None:

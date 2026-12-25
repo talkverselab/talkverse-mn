@@ -14,7 +14,7 @@ rank,word,reading,ko,en,pos,level,picturable
 13,юм,윰,~인 것이다(첨사),it is (particle),part,R1,N
 14,бид,비드,우리,we,pron,R1,N
 15,хүн,훙,사람,person,noun,R1,Y
-16,юу,유오,무엇,what,pron,R1,N
+16,юу,유,무엇,what,pron,R1,N
 17,их,이흐,많이/매우,much,adv,R1,N
 18,сайн,셍,좋은,good,adj,R1,N
 19,авах,아바흐,받다/사다,take,verb,R1,Y
@@ -35,7 +35,7 @@ rank,word,reading,ko,en,pos,level,picturable
 34,биш,비시,아니다,not,part,R1,N
 35,үү,우,"~까?(의문, 여성 모음)",question particle,part,R1,N
 36,вэ,베,~가?(의문사 의문),question particle,part,R1,N
-37,цаг,착,시간/시계,clock,noun,R1,Y
+37,цаг,착,시간/시계,time/hour/clock,noun,R1,Y
 38,өдөр,으드르,날/낮,day,noun,R1,Y
 39,бодох,버더흐,생각하다,think,verb,R1,N
 40,хэрэгтэй,헤레그테,필요하다,need,pred,R1,N
@@ -51,7 +51,7 @@ rank,word,reading,ko,en,pos,level,picturable
 50,талаар,타라르,~에 관해,regarding,postp,R2,N
 51,өөр,으르,다른,other,adj,R2,N
 52,бүх,부흐,모든,all,adj,R2,N
-53,гэр,게르,집/게르,ger,noun,R2,Y
+53,гэр,게르,집/게르,home/ger,noun,R2,Y
 54,дараа,다라,뒤에/다음,after,postp,R2,N
 55,үнэхээр,우네헤르,정말,really,adv,R2,N
 56,дотор,더터르,안에,inside,postp,R2,N
@@ -214,7 +214,7 @@ rank,word,reading,ko,en,pos,level,picturable
 213,хонь,헝,양,sheep,noun,R4,Y
 214,наадам,나담,나담 축제,naadam festival,noun,R4,Y
 215,хөлс,흘스,땀/삯,sweat,noun,R4,Y
-216,шувуу,소보,새,bird,noun,R4,Y
+216,шувуу,쇼보,새,bird,noun,R4,Y
 217,гал,갈,불,fire,noun,R4,Y
 218,баяр,바야르,명절/기쁨,festival,noun,R4,Y
 219,загас,자가스,물고기,fish,noun,R4,Y
@@ -244,7 +244,7 @@ rank,word,reading,ko,en,pos,level,picturable
 243,мөрөөдөл,므르들,꿈,dream,noun,R4,N
 244,ногоон,너겅,초록,green,adj,R4,Y
 245,хөх,흐흐,파란,blue,adj,R4,Y
-246,шар,사르,노란,yellow,adj,R4,Y
+246,шар,샤르,노란,yellow,adj,R4,Y
 247,ганцаардал,강차르달,외로움,loneliness,noun,R4,N
 248,дурлал,도르랄,사랑에 빠짐,falling in love,noun,R4,N
 249,цуг,촉,함께,together,adv,R4,N
@@ -288,18 +288,18 @@ rank,word,reading,ko,en,pos,level,picturable
 287,гүйх,구이흐,달리다,run,verb,R4,Y
 288,эмнэлэг,엠네렉,병원,hospital,noun,R4,Y
 289,толгой,털거이,머리,head,noun,R4,Y
-290,нүд,누드,눈,eye,noun,R4,Y
+290,нүд,누드,눈(신체),eye,noun,R4,Y
 291,хэр,헤르,얼마나,how (much),adv,R4,N
 292,бие,비예,몸,body,noun,R4,Y
 293,ам,암,입,mouth,noun,R4,Y
 294,хувцас,홉차스,옷,clothes,noun,R4,Y
 295,чих,치흐,귀,ear,noun,R4,Y
-296,хаашаа,하사,어디로,where to,adv,R4,N
+296,хаашаа,하샤,어디로,where to,adv,R4,N
 297,хөл,흘,다리/발,leg,noun,R4,Y
 298,хамар,하마르,코,nose,noun,R4,Y
 299,тэгвэл,테그벨,그러면,then,conj,R4,N
 300,зүрх,주르흐,심장,heart,noun,R4,Y
-301,шүд,수드,이,tooth,noun,R4,Y
+301,шүд,슈드,이,tooth,noun,R4,Y
 302,үс,우스,머리카락,hair,noun,R4,Y
 303,гэж,게즈,~라고,quotative,part,R4,N
 304,баярлалаа,바야르라라,고마워요,thank you,interj,R4,N
@@ -323,7 +323,7 @@ rank,word,reading,ko,en,pos,level,picturable
 322,залгах,잘가흐,전화하다,call (phone),verb,R4,Y
 323,аялах,아야라흐,여행하다,travel,verb,R4,Y
 324,хуванцар,호방차르,플라스틱,plastic,noun,R4,Y
-325,даавуу,다보,천,cloth,noun,R4,Y
+325,даавуу,다보,천(옷감),cloth,noun,R4,Y
 326,нисэх,니세흐,날다,fly,verb,R4,Y
 327,хайх,헤흐,찾다(검색),search,verb,R4,Y
 328,худалдах,호달다흐,팔다,sell,verb,R4,Y
@@ -357,7 +357,7 @@ rank,word,reading,ko,en,pos,level,picturable
 356,мэдээлэл,메데렐,정보,information,noun,R4,N
 357,цоож,처즈,자물쇠,lock,noun,R4,Y
 358,хэтэвч,헤텝치,지갑,wallet,noun,R4,Y
-359,шүхэр,수헤르,우산,umbrella,noun,R4,Y
+359,шүхэр,슈헤르,우산,umbrella,noun,R4,Y
 360,хамаатан,하마탕,친척,relative,noun,R4,N
 361,хайрт,헤르트,사랑하는 이,beloved,noun,R4,N
 362,найз охин,네즈 어힝,여자친구,girlfriend,noun,R4,Y
@@ -365,7 +365,7 @@ rank,word,reading,ko,en,pos,level,picturable
 364,өрөө,으르,방,room,noun,R4,Y
 365,баллуур,발로르,지우개,eraser,noun,R4,Y
 366,хана,항,벽,wall,noun,R4,Y
-367,шал,살,바닥,floor,noun,R4,Y
+367,шал,샬,바닥,floor,noun,R4,Y
 368,нүүр,누르,얼굴,face,noun,R4,Y
 369,ор,어르,침대,bed,noun,R4,Y
 370,цавуу,차보,풀(접착제),glue,noun,R4,Y
@@ -374,7 +374,7 @@ rank,word,reading,ko,en,pos,level,picturable
 373,тоглоом,터그럼,게임/놀이,game,noun,R4,Y
 374,буудал,보달,역/정류장,station,noun,R4,Y
 375,онгоц,엉거츠,비행기,airplane,noun,R4,Y
-376,кино,킹,영화,movie,noun,R4,Y
+376,кино,키노,영화,movie,noun,R4,Y
 377,хөгжим,흐그짐,음악,music,noun,R4,Y
 378,түлхүүр,툴후르,열쇠,key,noun,R4,Y
 379,спорт,스퍼르트,운동,sport,noun,R4,Y
@@ -443,8 +443,8 @@ rank,word,reading,ko,en,pos,level,picturable
 442,малчин,말칭,목동,herder,noun,R4,Y
 443,цэс,체스,메뉴,menu,noun,R4,Y
 444,бусад,보사드,그 밖의,other,adj,R4,N
-445,шүүс,수스,주스,juice,noun,R4,Y
-446,пиво,핍,맥주,beer,noun,R4,Y
+445,шүүс,슈스,주스,juice,noun,R4,Y
+446,пиво,피보,맥주,beer,noun,R4,Y
 447,цадах,차다흐,배부르다,be full,verb,R4,N
 448,цангах,창가흐,목마르다,be thirsty,verb,R4,N
 449,бор,버르,갈색,brown,adj,R4,Y
@@ -459,7 +459,7 @@ rank,word,reading,ko,en,pos,level,picturable
 458,гурил,고릴,밀가루,flour,noun,R4,Y
 459,банк,방크,은행,bank,noun,R4,Y
 460,хайртай,헤르테,사랑하는,in love,adj,R4,Y
-461,шуудан,소당,우체국,post office,noun,R4,Y
+461,шуудан,쇼당,우체국,post office,noun,R4,Y
 462,байцаа,베차,양배추,cabbage,noun,R4,Y
 463,гадил,가딜,바나나,banana,noun,R4,Y
 464,тарвас,타르바스,수박,watermelon,noun,R4,Y
@@ -492,7 +492,7 @@ rank,word,reading,ko,en,pos,level,picturable
 491,гал тогоо,갈 터거,부엌,kitchen,noun,R4,Y
 492,дөч,드치,마흔,forty,num,R4,N
 493,талбай,탈베,광장,square,noun,R4,Y
-494,шат,사트,계단,stairs,noun,R4,Y
+494,шат,샤트,계단,stairs,noun,R4,Y
 495,тавь,탑,쉰,fifty,num,R4,N
 496,жар,자르,예순,sixty,num,R4,N
 497,дал,달,일흔,seventy,num,R4,N
@@ -565,7 +565,7 @@ rank,word,reading,ko,en,pos,level,picturable
 564,хэцүү,헤추,어려운,difficult,adj,R5,N
 565,одоо болтол,어더 벌털,지금까지,until now,adv,R5,N
 566,гэнэт,게네트,갑자기,suddenly,adv,R5,N
-567,шалтгаан,살트강,이유,reason,noun,R5,N
+567,шалтгаан,샬트강,이유,reason,noun,R5,N
 568,цамц,참츠,셔츠,shirt,noun,R5,Y
 569,аажмаар,아즈마르,천천히,gradually,adv,R5,N
 570,өмд,음드,바지,pants,noun,R5,Y
@@ -574,7 +574,7 @@ rank,word,reading,ko,en,pos,level,picturable
 573,асуудал,아소달,문제,problem,noun,R5,N
 574,өвдөх,읍드흐,아프다,hurt,verb,R5,Y
 575,хангалттай,항갈트테,충분한,enough,adj,R5,N
-576,арьс,아르스,가죽,leather,noun,R5,Y
+576,арьс,아르스,피부/가죽,skin/leather,noun,R5,Y
 577,бүтэн,부텡,온전한,whole,adj,R5,N
 578,сайжрах,세즈라흐,좋아지다,improve,verb,R5,N
 579,хурдан,호르당,빠른/빨리,fast,adj,R5,Y
@@ -646,7 +646,7 @@ rank,word,reading,ko,en,pos,level,picturable
 645,ичимхий,이침히,수줍은,shy,adj,R5,Y
 646,зоригтой,저리그터이,용감한,brave,adj,R5,N
 647,тогоо,터거,솥,pot,noun,R5,Y
-648,шашин,사싱,종교,religion,noun,R5,N
+648,шашин,샤싱,종교,religion,noun,R5,N
 649,бурхан,보르항,부처/신,Buddha/god,noun,R5,Y
 650,театр,톄아트르,극장,theater,noun,R5,Y
 651,яаж,야아즈,어떻게,how,adv,R5,N
@@ -683,11 +683,11 @@ rank,word,reading,ko,en,pos,level,picturable
 682,бариул,바리올,손잡이,handle,noun,R5,Y
 683,кран,크랑,수도꼭지,faucet,noun,R5,Y
 684,ойр,어이르,가까운,near,adj,R5,N
-685,раковина,라커빙,세면대,sink,noun,R5,Y
+685,раковина,라코비나,세면대,sink,noun,R5,Y
 686,хол,헐,먼,far,adj,R5,N
 687,хөтөч,흐트치,가이드,guide,noun,R5,Y
 688,ванн,방느,욕조,bathtub,noun,R5,Y
-689,орчуулагч,어르초라그치,통역사,translator,noun,R5,Y
+689,орчуулагч,어르초라그치,번역가/통역사,translator/interpreter,noun,R5,Y
 690,ажилгүй,아질구이,일 없는,unemployed,adj,R5,N
 691,душ,도시,샤워,shower,noun,R5,Y
 692,зугаалах,조가라흐,산책하다/놀러 가다,stroll,verb,R5,Y
@@ -697,7 +697,7 @@ rank,word,reading,ko,en,pos,level,picturable
 696,оймс,어임스,양말,socks,noun,R5,Y
 697,амттай,암트테,맛있는,delicious,adj,R5,Y
 698,бээлий,베리,장갑,gloves,noun,R5,Y
-699,гашуун,가송,쓴,bitter,adj,R5,N
+699,гашуун,가숑,쓴,bitter,adj,R5,N
 700,давстай,답스테,짠,salty,adj,R5,N
 701,самбар,삼바르,칠판,board,noun,R5,Y
 702,чихэрлэг,치헤르렉,달콤한,sweet,adj,R5,N
@@ -715,7 +715,7 @@ rank,word,reading,ko,en,pos,level,picturable
 714,дугаар,도가르,번호,number,noun,R5,N
 715,тайлах,테라흐,벗다,take off,verb,R5,Y
 716,хүсэл,후셀,소원,wish,noun,R5,N
-717,цахим шуудан,차힘 소당,이메일,email,noun,R5,N
+717,цахим шуудан,차힘 쇼당,이메일,email,noun,R5,N
 718,юбка,유브카,치마,skirt,noun,R5,Y
 719,даашинз,다싱즈,원피스,dress,noun,R5,Y
 720,дуулах,도라흐,노래하다,sing,verb,R5,Y
@@ -728,7 +728,7 @@ rank,word,reading,ko,en,pos,level,picturable
 727,данс,당스,계좌,account,noun,R5,N
 728,програм,프러그람,프로그램,program,noun,R5,N
 729,тоглогч,터그러그치,선수/플레이어,player,noun,R5,Y
-730,шууд,소드,곧장,straight,adv,R5,N
+730,шууд,쇼드,곧장,straight,adv,R5,N
 731,хожигдох,허지그더흐,지다,lose,verb,R5,N
 732,тэмцээн,템쳉,대회,competition,noun,R5,Y
 733,бэлтгэл,벨트겔,준비/훈련,preparation,noun,R5,N
@@ -792,7 +792,7 @@ rank,word,reading,ko,en,pos,level,picturable
 791,сонирхох,서니르허흐,관심 갖다,be interested,verb,R5,N
 792,зүүд,주드,꿈(잠),dream,noun,R5,Y
 793,зүүдлэх,주드레흐,꿈꾸다,dream,verb,R5,N
-794,шүү,수,~야(강조),emphatic particle,part,R5,N
+794,шүү,슈,~야(강조),emphatic particle,part,R5,N
 795,зөвлөгөө,즙르그,조언,advice,noun,R5,N
 796,даатгал,다트갈,보험,insurance,noun,R5,N
 797,итгэлтэй,이트겔테,확신하는,confident,adj,R5,N
@@ -801,7 +801,7 @@ rank,word,reading,ko,en,pos,level,picturable
 800,боломжгүй,버럼즈구이,불가능한,impossible,adj,R5,N
 801,байгууллага,베골락,기관,organization,noun,R5,N
 802,эвдрэх,엡드레흐,부서지다,break,verb,R5,Y
-803,тушаал,토살,명령,order,noun,R5,N
+803,тушаал,토샬,명령,order,noun,R5,N
 804,чимээгүй,치메구이,조용한,quiet,adj,R5,N
 805,бүтэлгүйтэл,부텔구이텔,실패,failure,noun,R5,N
 806,гэрэлтэй,게렐테,밝은,bright,adj,R5,N
@@ -817,7 +817,7 @@ rank,word,reading,ko,en,pos,level,picturable
 816,нөлөө,느르,영향,influence,noun,R5,N
 817,километр,키러몌트르,킬로미터,kilometer,noun,R5,N
 818,өөрчлөлт,으르치를트,변화,change,noun,R5,N
-819,кило,킬,킬로그램,kilogram,noun,R5,N
+819,кило,킬로,킬로그램,kilogram,noun,R5,N
 820,хөгжил,흐그질,발전,development,noun,R5,N
 821,дэвшил,뎁실,진보,progress,noun,R5,N
 822,литр,리트르,리터,liter,noun,R5,N
@@ -826,14 +826,14 @@ rank,word,reading,ko,en,pos,level,picturable
 825,градус,그라도스,도(온도),degree,noun,R5,N
 826,зодолдох,저덜더흐,싸우다,fight,verb,R5,Y
 827,ухралт,오흐랄트,후퇴,retreat,noun,R5,N
-828,шалгах,살가흐,확인하다,check,verb,R5,N
+828,шалгах,샬가흐,확인하다,check,verb,R5,N
 829,солих,서리흐,바꾸다/교환하다,exchange,verb,R5,N
 830,цаг агаар,착 아가르,날씨,weather,noun,R5,Y
 831,шийдэл,시델,해결책,solution,noun,R5,N
 832,санал,사날,의견/제안,opinion,noun,R5,N
 833,тайван,테방,평온한,calm,adj,R5,N
 834,тохиролцоо,터히럴처,합의,agreement,noun,R5,N
-835,шуурга,소르가,폭풍,storm,noun,R5,Y
+835,шуурга,쇼르가,폭풍,storm,noun,R5,Y
 836,маргаан,마르강,논쟁,dispute,noun,R5,N
 837,утаа,오타,연기,smoke,noun,R5,Y
 838,солонго,서렁거,무지개,rainbow,noun,R5,Y
@@ -849,7 +849,7 @@ rank,word,reading,ko,en,pos,level,picturable
 848,арал,아랄,섬,island,noun,R5,Y
 849,баталгаа,바탈가,보증,guarantee,noun,R5,N
 850,туршилт,토르실트,실험,experiment,noun,R5,N
-851,шороо,서러,흙/먼지,dirt,noun,R5,Y
+851,шороо,셔러,흙/먼지,dirt,noun,R5,Y
 852,дүгнэлт,두그넬트,결론,conclusion,noun,R5,N
 853,ой,어이,숲,forest,noun,R5,Y
 854,навч,납치,잎,leaf,noun,R5,Y
@@ -861,7 +861,7 @@ rank,word,reading,ko,en,pos,level,picturable
 860,судлах,소드라흐,연구하다,study,verb,R5,N
 861,хөндий,흥디,골짜기,valley,noun,R5,Y
 862,толь,털,거울,mirror,noun,R5,Y
-863,шүүгээ,수게,옷장,wardrobe,noun,R5,Y
+863,шүүгээ,슈게,옷장,wardrobe,noun,R5,Y
 864,байдал,베달,상태,situation,noun,R5,N
 865,шинжлэх,싱즈레흐,분석하다,analyze,verb,R5,N
 866,дүгнэх,두그네흐,결론짓다,conclude,verb,R5,N
@@ -912,7 +912,7 @@ rank,word,reading,ko,en,pos,level,picturable
 911,хөдөлгөөнтэй,흐들긍테,활발한,active,adj,R5,N
 912,дархан,다르항,다르항,Darkhan,noun,R5,N
 913,урлаг,오르락,예술,art,noun,R5,N
-914,шүлэг,수렉,시,poem,noun,R5,N
+914,шүлэг,슈렉,시,poem,noun,R5,N
 915,эрдэнэт,에르데네트,에르데네트,Erdenet,noun,R5,N
 916,ухаалаг,오하락,똑똑한,smart,adj,R5,N
 917,хархорин,하르허링,하라호링,Kharkhorin,noun,R5,Y
@@ -946,7 +946,7 @@ rank,word,reading,ko,en,pos,level,picturable
 945,нимгэн,님겡,얇은,thin,adj,R5,Y
 946,уртын дуу,오르팅 도,오르팅 도,long song,noun,R5,N
 947,бичиг,비칙,문자/글,script,noun,R5,N
-948,шугам,소감,선,line,noun,R5,Y
+948,шугам,쇼감,선,line,noun,R5,Y
 949,монгол бичиг,몽골 비칙,몽골 문자,Mongolian script,noun,R5,Y
 950,ажилчин,아질칭,노동자,worker,noun,R5,Y
 951,кирилл,키릴르,키릴 문자,Cyrillic,noun,R5,N
@@ -961,7 +961,7 @@ rank,word,reading,ko,en,pos,level,picturable
 960,цээжлэх,체즈레흐,외우다,memorize,verb,R5,N
 961,заах,자흐,가르치다,teach,verb,R5,Y
 962,амтгүй,암트구이,맛없는,tasteless,adj,R5,N
-963,жишээ,지세,예,example,noun,R5,N
+963,жишээ,지셰,예,example,noun,R5,N
 964,гадаад,가다드,외국,foreign,adj,R5,N
 965,дотоод,더터드,국내의,domestic,adj,R5,N
 966,мэргэжил,메르게질,전공/직업,profession,noun,R5,N
@@ -977,9 +977,9 @@ rank,word,reading,ko,en,pos,level,picturable
 976,эсгий,에스기,펠트,felt,noun,R5,Y
 977,авдар,압다르,궤짝,chest,noun,R5,Y
 978,тоосго,터스거,벽돌,brick,noun,R5,Y
-979,хашаа,하사,울타리/마당,fence/yard,noun,R5,Y
+979,хашаа,하샤,울타리/마당,fence/yard,noun,R5,Y
 980,худаг,호닥,우물,well,noun,R5,Y
-981,шуугиантай,소기앙테,시끄러운,noisy,adj,R5,N
+981,шуугиантай,쇼기앙테,시끄러운,noisy,adj,R5,N
 982,бэлчээр,벨체르,목초지,pasture,noun,R5,Y
 983,нүүх,누흐,이동하다(유목),move,verb,R5,Y
 984,татгалзах,타트갈자흐,거절하다,refuse,verb,R5,N
@@ -990,7 +990,7 @@ rank,word,reading,ko,en,pos,level,picturable
 989,ноолуур,너로르,캐시미어,cashmere,noun,R5,Y
 990,алдартай,알다르테,유명한,famous,adj,R5,N
 991,эмээл,에멜,안장,saddle,noun,R5,Y
-992,ташуур,타소르,채찍,whip,noun,R5,Y
+992,ташуур,타쇼르,채찍,whip,noun,R5,Y
 993,уурга,오르가,올가미 막대,lasso pole,noun,R5,Y
 994,төвөгтэй,트브그테,번거로운,troublesome,adj,R5,N
 995,унага,오낙,망아지,foal,noun,R5,Y
@@ -1011,13 +1011,13 @@ rank,word,reading,ko,en,pos,level,picturable
 1010,хэрээ,헤레,까마귀,crow,noun,R5,Y
 1011,сонгох,성거흐,고르다,choose,verb,R5,N
 1012,хамааралтай,하마랄테,관련 있는,related,adj,R5,N
-1013,шонхор,성허르,매,falcon,noun,R5,Y
+1013,шонхор,셩허르,매,falcon,noun,R5,Y
 1014,тогоруу,터거로,두루미,crane,noun,R5,Y
 1015,тусгай,토스게,특별한,special,adj,R5,N
 1016,эрвээхэй,에르베헤,나비,butterfly,noun,R5,Y
 1017,ялаа,야라,파리,fly,noun,R5,Y
-1018,шумуул,소몰,모기,mosquito,noun,R5,Y
-1019,шоргоолж,서르걸즈,개미,ant,noun,R5,Y
+1018,шумуул,쇼몰,모기,mosquito,noun,R5,Y
+1019,шоргоолж,셔르걸즈,개미,ant,noun,R5,Y
 1020,оролцох,어럴처흐,참가하다,participate,verb,R5,N
 1021,зөгий,즈기,벌,bee,noun,R5,Y
 1022,мэлхий,멜히,개구리,frog,noun,R5,Y
@@ -1039,10 +1039,10 @@ rank,word,reading,ko,en,pos,level,picturable
 1038,санамсаргүй,사남사르구이,무심코,accidentally,adv,R5,N
 1039,зориудаар,저리오다르,일부러,on purpose,adv,R5,N
 1040,цуглуулах,초그로라흐,모으다,collect,verb,R5,N
-1041,шатар,사타르,체스,chess,noun,R5,Y
+1041,шатар,샤타르,체스,chess,noun,R5,Y
 1042,зөвшөөрөх,즙스르흐,허락하다,allow,verb,R5,N
 1043,хурал,호랄,회의,meeting,noun,R5,Y
-1044,шагай,사게,샤가이(복사뼈 놀이),knucklebones,noun,R5,Y
+1044,шагай,샤게,샤가이(복사뼈 놀이),knucklebones,noun,R5,Y
 1045,урих,오리흐,초대하다,invite,verb,R5,N
 1046,шийдвэр,시드베르,결정,decision,noun,R5,N
 1047,байнга,벵가,항상,constantly,adv,R5,N
@@ -1053,13 +1053,13 @@ rank,word,reading,ko,en,pos,level,picturable
 1052,будах,보다흐,칠하다,paint,verb,R5,Y
 1053,хичээл,히첼,수업,lesson,noun,R5,Y
 1054,оёх,어요흐,바느질하다,sew,verb,R5,Y
-1055,шалгалт,살갈트,시험,exam,noun,R5,Y
+1055,шалгалт,샬갈트,시험,exam,noun,R5,Y
 1056,даалгавар,달가바르,과제,assignment,noun,R5,N
 1057,хатгамал,하트가말,자수,embroidery,noun,R5,Y
 1058,нэхэх,네헤흐,짜다,knit,verb,R5,Y
 1059,чанах,차나흐,삶다,boil,verb,R5,Y
 1060,ашиг,아식,이익,profit,noun,R5,N
-1061,шарах,사라흐,굽다/튀기다,fry,verb,R5,Y
+1061,шарах,샤라흐,굽다/튀기다,fry,verb,R5,Y
 1062,жигнэх,지그네흐,찌다,steam,verb,R5,Y
 1063,сандрах,상드라흐,당황하다,panic,verb,R5,Y
 1064,хэрчих,헤르치흐,썰다,cut,verb,R5,Y
@@ -1180,7 +1180,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1179,хөгжих,흐그지흐,발전하다,develop,verb,R5,N
 1180,өөрчлөх,으르치르흐,바꾸다,change,verb,R5,N
 1181,өөрчлөгдөх,으르치르그드흐,바뀌다,be changed,verb,R5,N
-1182,шаардлага,사르드락,요구,requirement,noun,R5,N
+1182,шаардлага,샤르드락,요구,requirement,noun,R5,N
 1183,тохирох,터히러흐,맞다,fit,verb,R5,N
 1184,бүтээх,부테흐,만들다/창조하다,create,verb,R5,N
 1185,тохиролцох,터히럴처흐,합의하다,agree,verb,R5,N
@@ -1191,7 +1191,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1190,хадгалах,하드가라흐,보관하다,keep,verb,R5,N
 1191,зохиох,저히어흐,짓다,compose,verb,R5,N
 1192,магтах,마그타흐,칭찬하다,praise,verb,R5,N
-1193,шүүмжлэх,숨즈레흐,비판하다,criticize,verb,R5,N
+1193,шүүмжлэх,슘즈레흐,비판하다,criticize,verb,R5,N
 1194,удирдагч,오디르다그치,지도자,leader,noun,R5,N
 1195,захирах,자히라흐,지휘하다,command,verb,R5,N
 1196,аав ээж,압 에즈,부모,parents,noun,R5,Y
@@ -1242,21 +1242,21 @@ rank,word,reading,ko,en,pos,level,picturable
 1241,гэрэл зураг,게렐 조락,사진,photograph,noun,R5,Y
 1242,тараах,타라흐,나눠 주다,hand out,verb,R5,N
 1243,сэлфи,셀피,셀카,selfie,noun,R5,Y
-1244,сошиал,서시알,소셜미디어,social media,noun,R5,N
+1244,сошиал,소셜,소셜미디어,social media,noun,R5,N
 1245,пост,퍼스트,게시물,post,noun,R5,N
 1246,ялгах,얄가흐,구별하다,distinguish,verb,R5,N
 1247,үнэнч,우넹치,진실한,faithful,adj,R5,N
-1248,лайк,렉,좋아요,like (SNS),noun,R5,N
+1248,лайк,라이크,좋아요,like (SNS),noun,R5,N
 1249,дагагч,다가그치,팔로워,follower,noun,R5,N
 1250,сорих,서리흐,시험하다,test,verb,R5,N
-1251,чат,차트,채팅,chat,noun,R5,Y
+1251,чат,챗,채팅,chat,noun,R5,Y
 1252,видео,비뎨어,동영상,video,noun,R5,Y
 1253,хэмжих,헴지흐,재다,measure,verb,R5,N
 1254,тооцоолох,터처러흐,계산하다,calculate,verb,R5,N
 1255,хариу,하리오,답장,reply,noun,R5,N
 1256,гомдоох,검더흐,상처 주다,hurt (feelings),verb,R5,N
 1257,сэтгэл санаа,세트겔 사나,마음/기분,mood,noun,R5,N
-1258,шаардах,사르다흐,요구하다,demand,verb,R5,N
+1258,шаардах,샤르다흐,요구하다,demand,verb,R5,N
 1259,ааш,아시,성미,temper,noun,R5,N
 1260,бэлтгэх,벨트게흐,준비하다,prepare,verb,R5,N
 1261,зан,장,성격,character,noun,R5,N
@@ -1289,7 +1289,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1288,ярилцлага,야릴츠락,인터뷰,interview,noun,R5,N
 1289,дуу хоолой,도 허러이,목소리,voice,noun,R5,N
 1290,чимээ,치메,소리/소음,sound,noun,R5,N
-1291,шуугиан,소기앙,소음,noise,noun,R5,N
+1291,шуугиан,쇼기앙,소음,noise,noun,R5,N
 1292,амрах,암라흐,쉬다,rest,verb,R5,Y
 1293,нам гүм,남 굼,고요한,silent,adj,R5,N
 1294,туршлага,토르시락,경험,experience,noun,R5,N
@@ -1299,7 +1299,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1298,хэрэглэх,헤레그레흐,사용하다,use,verb,R5,N
 1299,ашиглах,아시그라흐,이용하다,utilize,verb,R5,N
 1300,хашхирах,하시히라흐,소리치다,shout,verb,R5,Y
-1301,хор,허르,해,harm,noun,R5,N
+1301,хор,허르,독/해,poison/harm,noun,R5,N
 1302,тангараглах,탕가라그라흐,맹세하다,swear,verb,R5,N
 1303,тустай,토스테,유익한,useful,adj,R5,N
 1304,хэрэггүй,헤레그구이,필요 없는,unnecessary,adj,R5,N
@@ -1333,12 +1333,12 @@ rank,word,reading,ko,en,pos,level,picturable
 1332,хүргэлт,후르겔트,배달,delivery,noun,R5,N
 1333,ачих,아치흐,싣다,load,verb,R5,Y
 1334,эмийн сан,에밍 상,약국,pharmacy,noun,R5,Y
-1335,буулгах,볼가흐,내리다,unload,verb,R5,N
+1335,буулгах,볼가흐,내리다(짐),unload,verb,R5,N
 1336,гутрах,고트라흐,낙담하다,get depressed,verb,R5,N
 1337,дамжуулах,담조라흐,전달하다,pass on,verb,R5,N
 1338,батлах,바트라흐,확정하다,confirm,verb,R5,N
 1339,нотлох,너트러흐,증명하다,prove,verb,R5,N
-1340,аянга,아양가,천둥,thunder,noun,R5,Y
+1340,аянга,아양가,벼락/천둥,thunderbolt/thunder,noun,R5,Y
 1341,манан,마낭,안개,fog,noun,R5,Y
 1342,тусгаарлах,토스가르라흐,격리하다,isolate,verb,R5,N
 1343,хэрэгжүүлэх,헤레그주레흐,실행하다,implement,verb,R5,N
@@ -1381,11 +1381,11 @@ rank,word,reading,ko,en,pos,level,picturable
 1380,сертификат,셰르티피카트,증명서,certificate,noun,R5,N
 1381,диплом,디프럼,졸업장,diploma,noun,R5,N
 1382,зүүх,주흐,차다/걸다,put on (accessory),verb,R5,Y
-1383,шалгаруулах,살가로라흐,선발하다,select,verb,R5,N
+1383,шалгаруулах,샬가로라흐,선발하다,select,verb,R5,N
 1384,самнах,삼나흐,빗다,comb,verb,R5,Y
 1385,хусах,호사흐,면도하다,shave,verb,R5,Y
 1386,сурвалжлагч,소르발즈라그치,기자,reporter,noun,R5,Y
-1387,шүршүүр,수르수르,샤워기,shower,noun,R5,Y
+1387,шүршүүр,슈르슈르,샤워기,shower,noun,R5,Y
 1388,ариун цэврийн өрөө,아리옹 쳅링 으르,화장실,toilet,noun,R5,Y
 1389,редактор,례다크터르,편집자,editor,noun,R5,N
 1390,найруулагч,네로라그치,감독,director,noun,R5,Y
@@ -1394,13 +1394,13 @@ rank,word,reading,ko,en,pos,level,picturable
 1393,үзэгч,우제그치,관객,viewer,noun,R5,N
 1394,дэрлэх,데르레흐,베다,use as pillow,verb,R5,N
 1395,сонсогч,성서그치,청취자,listener,noun,R5,N
-1396,гишүүн,기숭,회원,member,noun,R5,N
+1396,гишүүн,기슝,회원,member,noun,R5,N
 1397,дэр,데르,베개,pillow,noun,R5,Y
 1398,тэргүүн,테르궁,대표,head,noun,R5,N
 1399,хөнжил,흥질,이불,blanket,noun,R5,Y
 1400,орлогч,어르러그치,부(副),deputy,noun,R5,N
 1401,мэргэжилтэн,메르게질텡,전문가,expert,noun,R5,N
-1402,цахилгаан шат,차힐강 사트,엘리베이터,elevator,noun,R5,Y
+1402,цахилгаан шат,차힐강 샤트,엘리베이터,elevator,noun,R5,Y
 1403,цонхны хөшиг,청흐니 흐식,커튼,curtain,noun,R5,Y
 1404,эрдэмтэн,에르뎀텡,학자,scientist,noun,R5,Y
 1405,хивс,힙스,카펫,carpet,noun,R5,Y
@@ -1413,7 +1413,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1412,сармис,사르미스,마늘,garlic,noun,R5,Y
 1413,авьяас,아뱌아스,재능,talent,noun,R5,N
 1414,бүрэн,부렝,완전한,complete,adj,R5,N
-1415,шуу,소,팔뚝,forearm,noun,R5,Y
+1415,шуу,쇼,팔뚝,forearm,noun,R5,Y
 1416,алга,알가,손바닥/없다,palm/absent,noun,R5,N
 1417,саад,사드,방해,obstacle,noun,R5,N
 1418,тохой,터허이,팔꿈치,elbow,noun,R5,Y
@@ -1423,7 +1423,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1422,гүзээлзгэнэ,구젤즈겡,딸기,strawberry,noun,R5,Y
 1423,хөмсөг,흠슥,눈썹,eyebrow,noun,R5,Y
 1424,сахал,사할,수염,beard,noun,R5,Y
-1425,шоколад,서커라드,초콜릿,chocolate,noun,R5,Y
+1425,шоколад,쇼콜라드,초콜릿,chocolate,noun,R5,Y
 1426,самар,사마르,잣/견과,nut,noun,R5,Y
 1427,бялуу,뱌로,케이크,cake,noun,R5,Y
 1428,уруул,오롤,입술,lip,noun,R5,Y
@@ -1454,7 +1454,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1453,дэвсгэр,뎁스게르,깔개,mat,noun,R5,Y
 1454,хүндэтгэл,훙데트겔,존경,respect,noun,R5,N
 1455,баатар,바타르,영웅,hero,noun,R5,Y
-1456,шүдэнз,수뎅즈,성냥,match,noun,R5,Y
+1456,шүдэнз,슈뎅즈,성냥,match,noun,R5,Y
 1457,дэнлүү,뎅루,등불,lamp,noun,R5,Y
 1458,лаа,라,양초,candle,noun,R5,Y
 1459,мартагдах,마르타그다흐,잊히다,be forgotten,verb,R5,N
@@ -1471,8 +1471,8 @@ rank,word,reading,ko,en,pos,level,picturable
 1470,соёмбо,서욤버,소욤보,Soyombo,noun,R5,Y
 1471,албан,알방,공식의,official,adj,R5,N
 1472,агааржуулагч,아가르조라그치,에어컨,air conditioner,noun,R5,Y
-1473,албан тушаал,알방 토살,직위,position,noun,R5,N
-1474,чийгшүүлэгч,치그수레그치,가습기,humidifier,noun,R5,Y
+1473,албан тушаал,알방 토샬,직위,position,noun,R5,N
+1474,чийгшүүлэгч,치그슈레그치,가습기,humidifier,noun,R5,Y
 1475,хурандаа,호랑다,대령,colonel,noun,R5,N
 1476,тариачин,타리아칭,농부,farmer,noun,R5,Y
 1477,анчин,앙칭,사냥꾼,hunter,noun,R5,Y
@@ -1498,4 +1498,4 @@ rank,word,reading,ko,en,pos,level,picturable
 1497,мэндлэх,멩드레흐,인사하다,greet,verb,R5,Y
 1498,онцлог,엉츠럭,특징,feature,noun,R5,N
 1499,ач холбогдол,아치 헐버그덜,의의,significance,noun,R5,N
-1500,шуруп,소롭,나사,screw,noun,R5,Y
+1500,шуруп,쇼롭,나사,screw,noun,R5,Y
