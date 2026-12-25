@@ -45,7 +45,7 @@ class ChunkIndexService {
         t.es,
         t.rd ?? '',
         t.ko ?? '',
-        trf('회화 · {0}', [titles['${t.level}/${t.episodeId}'] ?? t.level]),
+        trf('회화 · {0}', [tr(titles['${t.level}/${t.episodeId}'] ?? t.level)]),
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
       ));
     }
@@ -55,7 +55,7 @@ class ChunkIndexService {
           final tl = '${ex['tl'] ?? ''}';
           if (tl.isEmpty) continue;
           _add(IndexedSentence(tl, '${ex['rd'] ?? ''}', '${ex['ko'] ?? ''}',
-              trf('문법 · {0}', [l.title]), 'female'));
+              trf('문법 · {0}', [tr(l.title)]), 'female'));
         }
       }
     }
@@ -108,8 +108,16 @@ class ChunkIndexService {
       ];
       return hits.isEmpty ? const [] : [ChunkHit(q, hits)];
     }
+    // 고른 화면 언어의 뜻에서도 찾는다(영어 화면에서 water) — 뜻으로 찾은 문장은 맨 뒤 한 묶음.
+    final lq = q.toLowerCase();
+    final byMeaning = UiLang.code == 'ko'
+        ? const <IndexedSentence>[]
+        : [
+            for (final s in _all)
+              if (tr(s.ko).toLowerCase().contains(lq)) s,
+          ];
     final nq = _norm(q);
-    if (nq.isEmpty) return const [];
+    if (nq.isEmpty) return [if (byMeaning.isNotEmpty) ChunkHit(q, byMeaning)];
     final keys = _index.keys.where((k) => k.contains(nq)).toList()
       ..sort((a, b) {
         final ea = a == nq ? 0 : (a.startsWith(nq) ? 1 : 2);
@@ -121,6 +129,7 @@ class ChunkIndexService {
     return [
       for (final k in keys.take(40))
         ChunkHit(_display(k), [for (final i in _index[k]!) _all[i]]),
+      if (byMeaning.isNotEmpty) ChunkHit(q, byMeaning),
     ];
   }
 }
