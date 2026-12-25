@@ -76,13 +76,13 @@ Future<bool> _startupWork() async {
     } catch (_) {}
   }
 
-  // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(2026-11-04).
-  // 목록은 첫 설치 때만 10초까지 기다리고(내려받기 화면을 띄울지 정해야 한다), 한 번 받은 뒤로는 원고와 같은 시간까지만.
+  // 그림(장면 컷·단어 그림): 여기서는 목록만 받는다. 새 그림이 있으면 내려받기 화면이 크기를 보이고 묻는다(12-25).
+  // 목록은 첫 설치 때만 10초까지 기다리고(내려받기 화면을 띄울지 정해야 한다), 한 번 물어본 뒤로는 원고와 같은 시간까지만.
   Future<bool> art() async {
     try {
       final v = WidgetsBinding.instance.platformDispatcher.views.first;
       final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
-      final wait = await ContentSync.instance.syncedBefore() ? ScriptSync.startupWait : const Duration(seconds: 10);
+      final wait = await ContentSync.instance.askedBefore() ? ScriptSync.startupWait : const Duration(seconds: 10);
       return await ContentSync.instance.init(large: wide).timeout(wait);
     } catch (_) {
       return false;

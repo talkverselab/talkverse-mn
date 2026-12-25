@@ -42,7 +42,7 @@ void main() {
     await LearnerPrefs.load();
     await AchievementService.instance.load();
     Purchase.plans = kMnPlans;
-    await t.pumpWidget(const GermanUniverseApp());
+    await t.pumpWidget(GermanUniverseApp(startup: ValueNotifier(false)));
     await wait(t, 1500);
     await shot(t, '01_home_wide');
 

@@ -4,6 +4,8 @@ import '../core/tr_text.dart';
 import 'ui_lang_select_screen.dart';
 
 import 'about_screen.dart';
+import 'sync_screen.dart';
+import '../services/content_sync.dart';
 
 import '../core/pane.dart';
 import '../core/theme.dart';
@@ -122,6 +124,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   subtitle: on ? tr('표시 — 탭하면 숨김') : tr('미표시(기본) — 힘들어도 보지 않고 익혀보세요'),
                   onTap: () => KoReadingPrefs.toggle(context)),
             ]),
+          ),
+          const SizedBox(height: 8),
+          // 처음에 「나중에」를 골랐거나 받다가 멈춘 그림을 이어 받는다(12-25)
+          ValueListenableBuilder<SyncProgress>(
+            valueListenable: ContentSync.instance.progress,
+            builder: (context, p, _) {
+              final sync = ContentSync.instance;
+              final (n, mb) = sync.estimate;
+              return _SettingsGroup(items: [
+                _SettingItem(
+                    icon: Icons.download_outlined,
+                    title: tr('그림 내려받기'),
+                    subtitle: !sync.listed ? tr('탭해서 확인') : n == 0 ? tr('그림을 모두 받았어요.') : trf('그림 {0}장 · 약 {1}MB', [n, mb]),
+                    onTap: () => Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()))),
+              ]);
+            },
           ),
           const SizedBox(height: 16),
           _SectionTitle(tr('정보')),
