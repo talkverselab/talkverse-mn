@@ -12,6 +12,8 @@ EP.update({os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/data/l0/ep/*.jso
 NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Стелла', '스텔라', '스텔라')}
 FIX = {'Сараа': ('F', '+6%', '+8%'), 'Номин': ('F', '-3%', '0%'), 'Бат': ('M', '-6%', '-4%'), 'Тэмүүлэн': ('M', '+3%', '0%'), 'Анужин': ('F', '+1%', '+2%')}
 OLD_F = ('할머니', '아주머니', '이모', '어머니'); OLD_M = ('아저씨', '사냥꾼', '삼촌', '아버지')
+MALE = ('Болд', 'Тулга', '도르지')   # 그림 계획 cast·HANDOFF 인물표로 확인한 남자 조연
+ELDER_F = ('둘마',); ADULT_F = ('오윤', '체체게')   # 할머니 둘마 · 사라 어머니 오윤 · 체체게(HANDOFF 12-25 인물표, 그림 계획 cast)
 YOUNG_F = ('점원', '식당 주인', '접수원', '약사')
 EMO = {'excited': ('+6%', '+8%'), 'surprised': ('+8%', '+5%'), 'happy': ('+4%', '+4%'), 'teasing': ('+3%', '+3%'), 'angry': ('+2%', '+6%'),
        'sad': ('-5%', '-8%'), 'worried': ('-3%', '-4%'), 'tired': ('-6%', '-10%'), 'shy': ('+2%', '-5%')}
@@ -28,10 +30,16 @@ def voice(name, g):
         s, p, r = 'F', '-9%', '-8%'
     elif any(k in name for k in OLD_M):
         s, p, r = 'M', '-10%', '-6%'
+    elif name in ELDER_F:   # 12-25 필수 회화·새 회화의 여자 조연(이름표가 한국어) — 표에 없으면 남자 목소리로 나간다
+        s, p, r = 'F', '-9%', '-8%'
+    elif name in ADULT_F:
+        s, p, r = 'F', '-4%', '-3%'
     elif any(k in name for k in YOUNG_F):
         s, p, r = 'F', '+2%', '0%'
-    else:
+    elif name in MALE:
         s, p, r = 'M', '-2%', '0%'
+    else:   # 12-25 uk: 표에 없는 이름을 남자로 넘기지 않고 멈춘다(조연 이름이 새로 붙은 편에서 여자가 남자 목소리로 나감)
+        sys.exit(f'성별을 모르는 이름: {name} — azure_pack.py 의 FIX·ELDER_F·ADULT_F·MALE 에 넣을 것')
     return ('mn-MN-YesuiNeural' if s == 'F' else 'mn-MN-BataaNeural', p, r, name)
 
 
