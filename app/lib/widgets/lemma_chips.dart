@@ -95,7 +95,7 @@ Future<void> showWordSheet(BuildContext context, WordRow w) => showModalBottomSh
             Text([if (w.pos != null) w.pos!, cliffLabel(regionOf(w.rank)), trf('빈도 {0}위', [w.rank])].join(' · '),
                 style: const TextStyle(fontSize: 12, color: AppColors.muted)),
             FutureBuilder<String?>(
-              future: ArtService.instance.urlFor(w.word, rank: w.rank),
+              future: ArtService.instance.urlFor(w.word),
               builder: (_, s) => s.data == null
                   ? const SizedBox.shrink()
                   : Padding(
