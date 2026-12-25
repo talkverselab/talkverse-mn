@@ -39,7 +39,7 @@ def main():
         has = json.loads(trp.read_text(encoding='utf-8')).get('s', {}) if trp.exists() else {}
         for p in sorted(d.glob('*.json')):
             for ko, tr in json.loads(p.read_text(encoding='utf-8')).items():
-                if ko in ui and has.get(ko): continue
+                if ko in ui and has.get(ko) and p.name != 'words.json': continue  # words.json = 낱말 전용 번역(앱 trWord 가 화면 문구보다 먼저 봄). 화면 문구와 같은 키는 20개 언어에 모두 넣을 것 — 빠진 언어는 영어 뜻이 나온다
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
                 if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): ph += 1; continue

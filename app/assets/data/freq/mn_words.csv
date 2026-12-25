@@ -289,7 +289,7 @@ rank,word,reading,ko,en,pos,level,picturable
 288,эмнэлэг,엠네렉,병원,hospital,noun,R4,Y
 289,толгой,털거이,머리,head,noun,R4,Y
 290,нүд,누드,눈(신체),eye,noun,R4,Y
-291,хэр,헤르,얼마나,how (much),adv,R4,N
+291,хэр,헤르,얼마나(정도),how (much),adv,R4,N
 292,бие,비예,몸,body,noun,R4,Y
 293,ам,암,입,mouth,noun,R4,Y
 294,хувцас,홉차스,옷,clothes,noun,R4,Y
@@ -791,7 +791,7 @@ rank,word,reading,ko,en,pos,level,picturable
 790,чанга,창가,큰 소리/단단한,loud,adj,R5,N
 791,сонирхох,서니르허흐,관심 갖다,be interested,verb,R5,N
 792,зүүд,주드,꿈(잠),dream,noun,R5,Y
-793,зүүдлэх,주드레흐,꿈꾸다,dream,verb,R5,N
+793,зүүдлэх,주드레흐,꿈꾸다(잠),dream,verb,R5,N
 794,шүү,슈,~야(강조),emphatic particle,part,R5,N
 795,зөвлөгөө,즙르그,조언,advice,noun,R5,N
 796,даатгал,다트갈,보험,insurance,noun,R5,N
@@ -855,7 +855,7 @@ rank,word,reading,ko,en,pos,level,picturable
 854,навч,납치,잎,leaf,noun,R5,Y
 855,гэрч,게르치,증인,witness,noun,R5,N
 856,үндэс,웅데스,뿌리,root,noun,R5,Y
-857,баталгаажуулах,바탈가조라흐,확인하다,verify,verb,R5,N
+857,баталгаажуулах,바탈가조라흐,확인하다(확정),verify,verb,R5,N
 858,булаг,보락,샘,spring (water),noun,R5,Y
 859,хад,하드,바위,rock,noun,R5,Y
 860,судлах,소드라흐,연구하다,study,verb,R5,N
@@ -1112,11 +1112,11 @@ rank,word,reading,ko,en,pos,level,picturable
 1111,төмс,틈스,감자,potato,noun,R5,Y
 1112,эрх чөлөө,에르흐 츠르,자유,freedom,noun,R5,N
 1113,чиглэл,치그렐,방향,direction,noun,R5,N
-1114,ялгаатай,얄가테,다른,different,adj,R5,N
+1114,ялгаатай,얄가테,다른(차이 있는),different,adj,R5,N
 1115,сонгино,성깅,양파,onion,noun,R5,Y
 1116,лууван,로방,당근,carrot,noun,R5,Y
 1117,хил,힐,국경,border,noun,R5,N
-1118,хуваалцах,호발차흐,나누다,share,verb,R5,N
+1118,хуваалцах,호발차흐,나누다(함께),share,verb,R5,N
 1119,гааль,갈,세관,customs,noun,R5,Y
 1120,чемодан,쳬머당,여행 가방,suitcase,noun,R5,Y
 1121,үсчин,우스칭,미용사,hairdresser,noun,R5,Y
@@ -1197,7 +1197,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1196,аав ээж,압 에즈,부모,parents,noun,R5,Y
 1197,ах дүү,아흐 두,형제,siblings,noun,R5,Y
 1198,захирагдах,자히라그다흐,복종하다,obey,verb,R5,N
-1199,эвгүй,엡구이,불편한,awkward,adj,R5,N
+1199,эвгүй,엡구이,불편한(거북한),awkward,adj,R5,N
 1200,ичгүүртэй,이치구르테,창피한,embarrassing,adj,R5,N
 1201,номын сан,너밍 상,도서관,library,noun,R5,Y
 1202,хэцүүхэн,헤추헹,좀 어려운,rather difficult,adj,R5,N
@@ -1417,7 +1417,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1416,алга,알가,손바닥/없다,palm/absent,noun,R5,N
 1417,саад,사드,방해,obstacle,noun,R5,N
 1418,тохой,터허이,팔꿈치,elbow,noun,R5,Y
-1419,эрсдэл,에르스델,위험,risk,noun,R5,N
+1419,эрсдэл,에르스델,위험(리스크),risk,noun,R5,N
 1420,өсгий,으스기,발꿈치,heel,noun,R5,Y
 1421,гарц,가르츠,출구,exit,noun,R5,Y
 1422,гүзээлзгэнэ,구젤즈겡,딸기,strawberry,noun,R5,Y
