@@ -18,7 +18,7 @@ ROOT = REPO
 DATA = REPO / 'app/assets/data'
 HAN = re.compile('[가-힣]')
 VI = re.compile('[А-Яа-яЁёӨөҮү]')
-SKIP = {'rd', 'read', 'reading', '_meta', 'lemmas', 'x', 'who_rd'}
+SKIP = {'rd', 'read', 'reading', '_meta', 'lemmas', 'nolemmas', 'x', 'who_rd'}
 CTX = ('tl', 'mn', 'word', 'text', 'phrase', 'q', 'a')
 AREAS = ['sentences', 'grammar', 'freq', 'vocab', 'curriculum_mn.json', 'dialogues']
 

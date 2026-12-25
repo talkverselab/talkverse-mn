@@ -10,8 +10,8 @@ import 'dialogue_service.dart';
 import '../core/embed_env.dart';
 
 /// 문장 레마 ↔ 단어장(빈도 단어 1,500) 연결 — 사용자 지시 2026-11-04(일본어앱 `byLemmas` 와 같은 역할).
-/// 턴에 `lemmas: [[표면형, 기본형, 읽기]]` 데이터가 있으면 그것을, 없으면 앱의 접사 분석기로 기본형 후보를 만든다
-/// (낱말 그대로 → 어간 → 어간+х / 어간+모음조화 ах·ох·эх·өх = 동사 사전형).
+/// 턴에 `lemmas: [[표면형, 기본형]]` 데이터가 있으면 그것을(잇지 않을 말은 `nolemmas: [표면형]`, 만드는 법 tools/lemma_data.py), 없으면 앱의 접사 분석기로 기본형 후보를 만든다
+/// (낱말 그대로 → 어간 → 어간+모음조화 ах·ох·эх·өх / 어간+х = 동사 사전형. 동사 어미를 뗀 어간은 명사로 보지 않는다).
 class LemmaHit {
   final String surface; // 문장 속 형태
   final String base; // 기본형(단어장에 있으면 그 표제어)
@@ -22,17 +22,40 @@ class LemmaHit {
 /// 내용어가 아닌 품사 — 칩에서 뺀다.
 const _skipPos = {'pron', 'conj', 'part', 'postp', 'interj', 'question particle', 'num'};
 
+/// 접사처럼 끝나지만 한 덩어리이거나 어간이 다른 낱말로 잘못 읽히는 것 → 기본형(단어장에 없으면 회색 칩).
+const _fixedBase = {
+  'сараа': 'сараа', 'хаанаас': 'хаана', 'тавтай': 'тавтай', 'худлаа': 'худлаа', 'билээ': 'билээ', 'билүү': 'билүү',
+  'тиймээс': 'тиймээс', 'байхгүй': 'байхгүй', 'аймаар': 'аймаар', 'эмээд': 'эмээ',
+};
+
+/// 동사 어미만으로 쓰이는 형태 — 떼고 남은 어간은 명사로 읽지 않는다(гарсан = гарах, 「гар 손」이 아님).
+final _verbForms = {
+  for (final a in kMnAffixes)
+    if (a.kind == AffixKind.verb && a.id != 'neg' && a.id != 'inf') ...a.allForms,
+};
+
 List<String> lemmaCandidates(String w) {
   final s = w.toLowerCase();
+  final fixed = _fixedBase[s];
+  if (fixed != null) return [fixed];
   final out = <String>[s];
   // 단어장 조회용이라 분석기보다 넓게: 끝이 접사 형태와 같으면 긴 것부터 떼어 본다(어간 2자 이상 — ир-сэн 같은 짧은 동사).
-  final forms = <String>{for (final a in kMnAffixes) ...a.allForms}.where((f) => f.length >= 2).toList()
+  // 「-ах」(사전형)는 떼지 않는다 — хөөх(우와) 가 хөх(파란)로 이어졌다.
+  final forms = <String>{for (final a in kMnAffixes) if (a.id != 'inf') ...a.allForms}.where((f) => f.length >= 2).toList()
     ..sort((x, y) => y.length.compareTo(x.length));
   const inf = {'a': 'ах', 'o': 'ох', 'e': 'эх', 'ö': 'өх'};
   for (final f in forms) {
     if (!s.endsWith(f) || s.length - f.length < 2) continue;
     final st = s.substring(0, s.length - f.length);
-    out.addAll([st, '$stх', '$st${inf[harmonyOf(st)]}']);
+    final verb = _verbForms.contains(f);
+    final open = RegExp(r'[аэиоуөүыяёею]$').hasMatch(st); // гомдо-но → гомдох, гар-сан → гарах
+    out.addAll([
+      if (!verb) st,
+      if (open) '$stх',
+      '$st${inf[harmonyOf(st)]}',
+      if (!open) '$stх',
+      if (st.endsWith('ь')) '${st.substring(0, st.length - 1)}их', // тавь-сан → тавих
+    ]);
   }
   return out;
 }
@@ -43,8 +66,8 @@ Future<List<LemmaHit>> lemmasForTurn(DialogueTurn t) async {
   final cands = <String, List<String>>{};
   for (var i = 0; i < surfaces.length; i++) {
     final s = surfaces[i];
-    if (s.length < 2) continue;
-    cands[s] = given.isNotEmpty ? [given[i].$2.toLowerCase(), s.toLowerCase()] : lemmaCandidates(s);
+    if (s.length < 2 || (given.isNotEmpty && given[i].$2 == '-')) continue;
+    cands[s] = given.isNotEmpty ? [given[i].$2.toLowerCase()] : lemmaCandidates(s);
   }
   if (cands.isEmpty) return const [];
   final all = {for (final l in cands.values) ...l}.toList();
@@ -76,7 +99,7 @@ Future<Map<String, WordRow>> wordsInText(String text, {List<(String, String, Str
   final given = {for (final l in lemmas) l.$1: l.$2.toLowerCase()};
   final cands = <String, List<String>>{
     for (final s in splitWords(text))
-      if (s.length >= 2) s: [if (given[s] != null) given[s]!, ...lemmaCandidates(s)],
+      if (s.length >= 2) s: given[s] != null ? [given[s]!] : lemmaCandidates(s),
   };
   if (cands.isEmpty) return const {};
   final all = {for (final l in cands.values) ...l}.toList();

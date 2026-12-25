@@ -87,7 +87,7 @@ void main() {
         'lesson': 16,
         'title': '스텝 16',
         'patterns': [
-          {'id': 'p1', 'label': '-маар', 'examples': [{'tl': 'Би унтмаар байна.', 'rd': '비 온트마르 벵', 'ko': '자고 싶어.'}]}
+          {'id': 'p1', 'label': '-маар', 'examples': [{'tl': 'Би унтмаар байна.', 'rd': '비 온트마르 벤', 'ko': '자고 싶어.'}]}
         ],
       }),
       'grammar/sense_course.json': json.encode({...sense, 'levels': levels}),

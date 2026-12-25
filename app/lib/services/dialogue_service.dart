@@ -60,6 +60,8 @@ class DialogueTurn {
         lemmas: [
           for (final l in (j['lemmas'] as List? ?? const []))
             if (l is List && l.length >= 2) ('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : ''),
+          // 이 문장에서는 단어장에 잇지 않는 말(「단지」의 зүгээр, 사람 이름) — 기본형 「-」
+          for (final l in (j['nolemmas'] as List? ?? const [])) ('$l', '-', ''),
         ],
       );
 

@@ -69,10 +69,10 @@ EXC = {
     'улаанбаатар': '울란바토르', 'мин': '민', 'минжүн': '민준',
 }
 
-# ш·щ + 모음 = sh 소리라 ㅑ·ㅕ·ㅛ·ㅠ·ㅖ 로 적는다(шар 샤르, шүд 슈드). ө(으)는 짝이 없어 그대로(шөнө 승).
-SH_JUNG = {0: 2, 4: 6, 5: 7, 8: 12, 13: 17}
+# ш·щ + 모음 = sh 소리라 ㅑ·ㅕ·ㅛ·ㅠ·ㅖ 로 적는다(шар 샤르, шүд 슈드). ө(으)는 짝이 없어 ㅕ 로(шөнө 션).
+SH_JUNG = {0: 2, 4: 6, 5: 7, 8: 12, 13: 17, 18: 6}
 
-# 어말 단모음 탈락(구어) 대상: 2음절 이상에서 어말 а/э/о/ө 는 떨어짐 (байна 벵, ирнэ 이릉).
+# 어말 단모음 탈락(구어) 대상: 2음절 이상에서 어말 а/э/о/ө 는 떨어짐 (байна 벤).
 DROP_FINAL = {'а', 'э', 'о', 'ө'}
 
 
@@ -94,21 +94,24 @@ def _syllabify(word):
         if kind == 'batchim' and not final and c in MID_SYL:
             out.append(MID_SYL[c])
         elif kind == 'batchim' and out and isinstance(out[-1], list) and out[-1][2] == '':
-            out[-1][2] = val
+            out[-1][2] = 'ㄴ' if c == 'н' and final and soft_n else val
         elif kind == 'batchim':
             out.append([cho, 18, ''])  # 자음+ㅡ  ※ㅡ=18
         else:
             out.append(val)
 
     chars = [c for c in word if c not in SILENT]
+    # 끝 모음이 떨어졌거나 ь 가 붙은 н 은 ㅇ 이 아니라 ㄴ 소리(хана 한 ↔ хан 항, хонь 헌).
+    soft_n = word.endswith('нь')
     # 구어 어말 단모음 탈락: 모음 2개 이상 + 마지막이 а/э/о/ө + 그 앞이
-    # '받침 가능 자음 + 모음' 구조일 때만 깔끔히 탈락 (байна 벵, энэ 엥).
+    # '받침 가능 자음 + 모음' 구조일 때만 깔끔히 탈락 (байна 벤, энэ 엔).
     # 자음 뒤(ирнэ 등)는 잔여음이 생겨 제외.
     if (len(chars) >= 3 and chars[-1] in DROP_FINAL
             and sum(1 for ch in chars if ch in VOWELS) >= 2
             and chars[-2] in CONS and CONS[chars[-2]][1][0] == 'batchim'
             and chars[-3] in VOWELS):
         chars = chars[:-1]
+        soft_n = chars[-1] == 'н'
     n = len(chars)
     skip_next = False
     for i, c in enumerate(chars):
@@ -120,6 +123,8 @@ def _syllabify(word):
             prev = chars[i - 1] if i > 0 else ''
             # 구어 이중모음 단모음화: ай/эй → 에 (сайн 셍, байна 베나)
             if c in ('а', 'э') and nxt == 'й':
+                if pending == 'л' and out and isinstance(out[-1], list) and out[-1][2] == '':
+                    out[-1][2] = 'ㄹ'
                 cho = CONS[pending][0] if pending else 'ㅇ'
                 out.append([cho, SH_JUNG[5] if pending in ('ш', 'щ') else 5, ''])  # ㅔ
                 pending = None
@@ -130,6 +135,9 @@ def _syllabify(word):
                     and out and isinstance(out[-1], list) and out[-1][2] == ''
                     and out[-1][1] in (JUNG[c], SH_JUNG.get(JUNG[c]))):
                 continue
+            # 모음 사이 л 은 ㄹㄹ(олох 얼러흐) — р(орох 어러흐)와 갈라 적는다.
+            if pending == 'л' and out and isinstance(out[-1], list) and out[-1][2] == '':
+                out[-1][2] = 'ㄹ'
             cho = CONS[pending][0] if pending else 'ㅇ'
             out.append([cho, SH_JUNG.get(JUNG[c], JUNG[c]) if pending in ('ш', 'щ') else JUNG[c], ''])
             pending = None

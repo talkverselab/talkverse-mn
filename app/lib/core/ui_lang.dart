@@ -218,6 +218,13 @@ class UiLang {
   /// 낱말 뜻 — 화면 문구와 글자가 같은 낱말(「나」「금」「회사」)은 낱말 전용 번역을 먼저 본다.
   static String trWord(String ko) => code == 'ko' ? ko : (_w[ko] ?? tr(ko));
 
+  /// 칩처럼 좁은 자리의 낱말 뜻 — **먼저 옮긴 뒤** 첫 뜻만 남긴다(괄호 안의 / 는 자르지 않음).
+  /// 한국어를 먼저 자르면 「있다/이다」→「있다」처럼 번역에 없거나 다른 뜻의 열쇠가 된다.
+  static String trWordShort(String ko) {
+    final full = trWord(ko);
+    return RegExp(r'^(?:\([^)]*\)|[^,;·/(])+').stringMatch(full)?.trim() ?? full;
+  }
+
   static bool _content = false;
   static final _readingOnly = RegExp(r'''^[가-힣ㄱ-ㅎㅏ-ㅣ\s\d.,!?~…"'“”‘’()\-·/:]+$''');
 
