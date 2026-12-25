@@ -15,7 +15,7 @@
  "scene": "집 보러 간 날. 집주인이 「같이 딸려 오는 것」을 하나씩 말한다",
  "speakers": {
   "A": "{name}",
-  "B": "집주인"
+  "B": "바산"
  },
  "register": "polite",
  "twist": 9,

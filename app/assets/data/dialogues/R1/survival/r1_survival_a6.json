@@ -15,7 +15,7 @@
  "scene": "카페. 와이파이와 화장실을 묻는다",
  "speakers": {
   "A": "{name}",
-  "B": "점원"
+  "B": "오르길"
  },
  "register": "polite",
  "twist": 6,

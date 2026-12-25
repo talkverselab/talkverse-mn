@@ -15,7 +15,7 @@
  "scene": "식당에서 주문한다. 먹고 싶던 음식이 다 떨어졌다",
  "speakers": {
   "A": "{name}",
-  "B": "식당 종업원"
+  "B": "투굴두르"
  },
  "register": "polite",
  "twist": 0,

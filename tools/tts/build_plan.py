@@ -7,13 +7,13 @@ import glob, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / 'data/tts/plan'
 CAST = {'Сараа': 'saraa', 'Бат': 'bat', 'Номин': 'nomin', 'Тэмүүлэн': 'temuulen'}  # 고정 인물. 그 밖은 나이·성별 칸을 편 작성 때 정한다
-EXTRA = {'점원': 'woman_y', '택시 기사': 'man_m', '식당 주인': 'woman_m'}
+NAMED = json.load(open(ROOT / 'data/names/names.json'))  # 조연 이름·목소리(12-25)
 KEEP = re.compile(r"[^А-Яа-яЁёӨөҮү0-9{}_a-z ,.!?…-]")
 
 def spoken(s): return re.sub(r'\s+', ' ', KEEP.sub('', s)).strip()
 
 def plan(e):
-    cast = {k: CAST.get(v) or EXTRA.get(v) or 'man_y' for k, v in e['speakers'].items() if k != 'A'}
+    cast = {k: CAST.get(v) or NAMED.get(e['id'], {}).get(k, {}).get('voice') or 'man_y' for k, v in e['speakers'].items() if k != 'A'}
     turns = {}
     for t in e['turns']:
         segs = []

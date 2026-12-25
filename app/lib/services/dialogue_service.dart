@@ -112,7 +112,7 @@ class Dialogue {
     final n = raw.replaceAll(RegExp(r'[{}]'), '');
     final s = _names[n];
     if (s != null) return UiLang.code == 'ko' ? s.$1 : s.$2;
-    return n;
+    return UiLang.tr(n); // 조연 이름(한글)은 뜻풀이 번역 묶음에서 화면 언어 글자로 — 첫 글자 동그라미·「이름 · 번호」도 함께
   }
 
   /// 몽골 사람 이름 꼬리표 — 화면 언어 글자로(uk NOTICES 12-09 23:40). 대사 본문 속 이름은 몽골어 글자 그대로.

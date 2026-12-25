@@ -16,7 +16,7 @@
  "scene": "관리사무소에 난방이 안 된다고 전화한다",
  "speakers": {
   "A": "{name}",
-  "B": "관리사무소 직원"
+  "B": "간조리그"
  },
  "register": "polite",
  "twist": 6,
