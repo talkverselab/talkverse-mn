@@ -56,6 +56,18 @@ void main() {
     expect(again.rev, 3);
     expect(await again.load(a), newA);
 
+    // 상태를 읽는 중에 나란히 불러도 다 읽힌 것을 본다(kk 제보 12-25)
+    final race = ScriptSync.forTest(dir: dir, fetch: fetch, baseline: base(2));
+    final first = race.init();
+    expect(await race.load(a), newA);
+    expect(race.rev, 3);
+    await first;
+    final race2 = ScriptSync.forTest(dir: dir, fetch: fetch, baseline: base(2));
+    final reading = race2.init();
+    expect(await race2.refresh(), isFalse);
+    expect(asked, ['${ScriptSync.root}/index.json']); // 서버 확인은 하고, 이미 받은 파일은 다시 받지 않는다
+    await reading;
+
     // rev 3 을 실은 새 빌드를 깔면 받은 것을 버린다
     final newer = ScriptSync.forTest(dir: dir, fetch: (_) async => null, baseline: base(3));
     await newer.init();

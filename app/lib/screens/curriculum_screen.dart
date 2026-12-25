@@ -46,9 +46,20 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
 
   CurriculumState get _st => _svc.state;
 
+  void _onScript() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.updates.removeListener(_onScript);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    DialogueService.instance.updates.addListener(_onScript); // 늦게 온 서버 원고
     _svc.ensureLoaded().then((_) {
       if (!mounted) return;
       setState(() {

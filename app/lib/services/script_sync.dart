@@ -39,7 +39,6 @@ class ScriptSync {
   Future<String?> Function(String url)? _fetch;
 
   Directory? _dir;
-  bool _ready = false;
   int baseRev = 0;
   Map<String, String> _base = {};
 
@@ -62,10 +61,18 @@ class ScriptSync {
   /// 서버 목록을 못 받았으면 앱 안 기준표 그대로(문법 스텝 목록을 이것으로 그린다, 2026-11-23).
   Iterable<String> get files => {..._base.keys, ..._over.keys}.where((p) => !_removed.contains(p));
 
-  /// 기기 상태만 읽는다(네트워크 없음). 여러 번 불러도 한 번만.
+  /// 기기 상태만 읽는다(네트워크 없음). 여러 번 불러도 한 번만 — 읽는 중이면 같은 것을 기다린다.
+  /// (전에는 표시만 해 두어, 나란히 부른 쪽이 덜 읽힌 상태로 지나가 서버 확인이 빠질 수 있었다 — kk 제보 12-25)
   Future<void> init() async {
     if (_ready) return;
+    await (_init ??= _readState());
     _ready = true;
+  }
+
+  Future<void>? _init;
+  bool _ready = false; // 다 읽었음
+
+  Future<void> _readState() async {
     try {
       final b = _testBaseline ?? json.decode(utf8.decode((await rootBundle.load(assetPath(_kBaseline))).buffer.asUint8List())) as Map<String, dynamic>;
       baseRev = (b['rev'] as int?) ?? 0;
@@ -102,6 +109,20 @@ class ScriptSync {
       } catch (_) {}
     }
     return utf8.decode((await rootBundle.load(assetPath('assets/data/$rel'))).buffer.asUint8List());
+  }
+
+  /// 한 번 읽어 두고 쓰는 자료 — 서버 원고가 늦게 와 판이 바뀌었으면 다음에 열 때 다시 읽는다.
+  static Future<T> Function() cached<T>(Future<T> Function() read) {
+    Future<T>? f;
+    int? at;
+    return () async {
+      await instance.init();
+      if (f == null || at != instance.rev) {
+        at = instance.rev;
+        f = read();
+      }
+      return f!;
+    };
   }
 
   /// 서버 판을 확인하고 바뀐 파일을 받는다. 무엇이든 바뀌었으면 true(읽어 둔 원고를 다시 읽을 것).

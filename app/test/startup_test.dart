@@ -7,8 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mn_app/core/embed_env.dart' as env;
 import 'package:mn_app/core/ui_lang.dart';
 import 'package:mn_app/embed.dart';
+import 'package:mn_app/screens/dialogue_screen.dart';
 import 'package:mn_app/screens/sync_screen.dart';
 import 'package:mn_app/screens/ui_lang_select_screen.dart';
+import 'package:mn_app/services/dialogue_service.dart';
 import 'package:mn_app/services/script_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,6 +56,24 @@ void main() {
     expect(find.byType(UiLangSelectScreen), findsOneWidget);
     expect(find.byType(SyncScreen), findsNothing);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('늦게 온 원고가 떠 있는 회화 목록에 보인다', (t) async {
+    final svc = DialogueService.instance;
+    Dialogue ep(String id, String title) => Dialogue.fromJson({
+          'id': id, 'region': 'R1', 'island': 'friends', 'title': title, 'emoji': '💬', 'scene': '', 'free': true, 'speakers': {'A': '{name}'},
+          'turns': [{'num': 1, 'speaker': 'A', 'tl': 'Сайн уу?', 'rd': '센오', 'ko': '안녕?'}],
+        });
+    addTearDown(() => svc.debugSetAll([]));
+    svc.debugSetAll([ep('r1_friends_a1', 'OLD')]);
+    await t.pumpWidget(const MaterialApp(home: DialogueListScreen(region: 'R1', island: 'friends')));
+    expect(find.textContaining('OLD'), findsOneWidget);
+    svc.debugSetAll([ep('r1_friends_a1', 'NEW'), ep('r1_friends_a2', 'ADDED')]);
+    svc.revision.value++;
+    await t.pump();
+    expect(find.textContaining('OLD'), findsNothing);
+    expect(find.textContaining('NEW'), findsOneWidget);
+    expect(find.textContaining('ADDED'), findsOneWidget);
   });
 
   testWidgets('통합 앱 — 서버가 답하지 않아도 embedInit 이 바로 끝나고 시작 화면이 보이며, 기다림이 끝나면 넘어간다', (t) async {

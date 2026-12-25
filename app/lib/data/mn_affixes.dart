@@ -145,7 +145,15 @@ class AffixCorpus {
   Future<void>? _loading;
   final List<AffixExample> _all = [];
 
-  Future<void> ensureLoaded() => _loading ??= _load();
+  int _rev = 0;
+
+  /// 서버 원고가 늦게 와 회화가 다시 읽혔으면 예문도 다시 모은다.
+  Future<void> ensureLoaded() {
+    final r = DialogueService.instance.revision.value;
+    if (r != _rev) _loading = null;
+    _rev = r;
+    return _loading ??= _load();
+  }
 
   Future<void> _load() async {
     final lines = <(String, String, String)>[];
@@ -166,6 +174,7 @@ class AffixCorpus {
         }
       }
     } catch (_) {}
+    _all.clear();
     final seen = <String>{};
     for (final (tl, ko, src) in lines) {
       for (final w in splitWords(tl)) {

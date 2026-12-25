@@ -29,9 +29,7 @@ class L0Item {
 class L0Data {
   static const perDay = 20;
   static const rel = 'sentences/mn_l0.json';
-  static Future<(List<String>, List<L0Item>)>? _f;
-
-  static Future<(List<String>, List<L0Item>)> load() => _f ??= () async {
+  static final load = ScriptSync.cached<(List<String>, List<L0Item>)>(() async {
         final j = json.decode(await ScriptSync.instance.load(rel)) as Map<String, dynamic>;
         final per = <int, int>{};
         final items = [
@@ -39,7 +37,7 @@ class L0Data {
             L0Item('${s['id']}', (s['day'] as num).toInt(), per.update((s['day'] as num).toInt(), (v) => v + 1, ifAbsent: () => 1), '${s['tl']}', '${s['rd'] ?? ''}', '${s['ko']}'),
         ];
         return ([for (final d in (j['days'] as List? ?? const [])) '$d'], items);
-      }();
+      });
 
   static int dayCount(List<L0Item> all) => all.isEmpty ? 0 : all.map((x) => x.day).reduce((a, b) => a > b ? a : b);
   static List<L0Item> newOf(List<L0Item> all, int day) => all.where((x) => x.day == day).toList();
@@ -63,14 +61,13 @@ class L0Bundle {
   final List<String> ids;
   const L0Bundle(this.id, this.title, this.place, this.ids);
 
-  static Future<List<L0Bundle>>? _f;
-  static Future<List<L0Bundle>> load() => _f ??= ScriptSync.instance
+  static final load = ScriptSync.cached<List<L0Bundle>>(() => ScriptSync.instance
       .load('sentences/mn_l0_bundles.json')
       .then((raw) => [
             for (final b in ((json.decode(raw) as Map<String, dynamic>)['sets'] as List).cast<Map<String, dynamic>>())
               L0Bundle('${b['id']}', '${b['title']}', '${b['place']}', [for (final i in b['ids'] as List) '$i']),
           ])
-      .catchError((Object _) => const <L0Bundle>[]);
+      .catchError((Object _) => const <L0Bundle>[]));
 
   bool doneBy(Set<String> known) => ids.every(known.contains);
 }

@@ -20,9 +20,7 @@ class L0Place {
           L0Place(p['id'] as String, p['name'] as String, p['emoji'] as String? ?? '📍', ((p['ix'] ?? p['x']) as num).toDouble(), ((p['iy'] ?? p['y']) as num).toDouble()),
       ];
 
-  static Future<List<L0Place>>? _f;
-  static void clear() => _f = null;
-  static Future<List<L0Place>> load() => _f ??= ScriptSync.instance.load('map_places.json').then(parse).catchError((Object _) => const <L0Place>[]);
+  static final load = ScriptSync.cached<List<L0Place>>(() => ScriptSync.instance.load('map_places.json').then(parse).catchError((Object _) => const <L0Place>[]));
 }
 
 /// L0 상황 지도 — 몽골 동네 그림(assets/images/map/l0_town.jpg, 서버 art/map/mn) 위에 장소 핀. 핀을 누르면 [onTap].
