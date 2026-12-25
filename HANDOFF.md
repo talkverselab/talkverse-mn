@@ -1,5 +1,10 @@
 # HANDOFF — talkverse-mn (몽골어유니버스) — 2026-12-14 필수 회화 빌드 63, Fable 재작성 대기(한도 12-19)
 
+## 12-25 남은 번역 — Opus 5.6 호출 불가로 멈춤
+- 사용자 12-25: 남은 번역을 Opus 5.6 으로 지금(NOTICES 12-25). 남은 것 = 필수 회화 Fable 판 tv_01~10 300문장×20개 언어(묶음 `data/i18n/content_chunks/c12.json`, 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 검사 `assemble_content.py <코드> c12`) + vi 화면 문구 「필수」「토크버스 필수 회화」(tr/vi.json 에 없음). 그 밖의 화면 문구·뜻풀이는 빠진 것 없음(이름·정규식 12개, ★ 빈 값 59~61개는 일부러).
+- Agent 의 model "opus" 가 claude-opus-5-5 로 떠서 번역 0건, uk 에 알림(다른 모델로 대신하지 않음). 5.6 방법이 정해지면 언어 5개씩 차례로.
+- 지금 앱·서버의 Opus 판 5편 124문장은 Fable 판으로 바뀔 것이라 따로 옮기지 않기로 함.
+
 ## 12-21 필수 회화 tv_01~10 Fable 판 (원고만 — 서버·빌드·번역·음성·그림 없음)
 - `data/newdlg/TV/tv_01~10.json` 전부 Fable 하위 에이전트가 씀(01~05 는 Opus 판을 다시 씀, 06~10 새로: 이름(아버지 이름+-ийн)·호칭(ах/эгч/та)·나이와 띠·격 어미·시제). 견줌 메모 `data/newdlg/TV/NOTES.md`.
 - **앱 자산(`app/assets/data/dialogues/R1/*/tv_0*.json`)과 서버 원고 rev 30 은 아직 Opus 판 5편 그대로** — 사용자가 말하면 그때 앱 파일 바꿈·`script_publish.py --publish`·그림 요청서(`READY/mn_tv_scene_request_20261214.md` 는 옛 판 기준, 다시 써야 함).
