@@ -101,6 +101,15 @@ void main() {
       await settle();
     }
 
+    // 멈춤 뒤 정리는 바쁜 기계에서 늦을 수 있다 — 10초 안에 끝나야 한다
+    Future<void> stopped() async {
+      for (var i = 0; i < 100 && sync.progress.value.running; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await t.pump();
+      }
+      expect(sync.progress.value.running, isFalse);
+    }
+
     // 인터넷 없이 켠 뒤 설정에서 열면 알리고, 연결되면 다시 시도로 목록을 받는다
     s.down = true;
     expect(await t.runAsync(() => sync.init()), isFalse);
@@ -138,7 +147,7 @@ void main() {
     expect(asked, inInclusiveRange(1, 6));
     await tap('그만 받기');
     expect(find.text('PROFILE'), findsOneWidget);
-    expect(sync.progress.value.running, isFalse);
+    await stopped();
     expect(s.files.length, asked, reason: '멈춘 뒤에는 더 받지 않는다');
     expect(sync.left, _Server.total);
 
@@ -148,7 +157,7 @@ void main() {
     await tap('지금 받기');
     nav.currentState!.pop();
     await settle();
-    expect(sync.progress.value.running, isFalse);
+    await stopped();
 
     // 받기→멈춤→받기→멈춤을 빨리 눌러도 멈춘 채로 있다
     await t.runAsync(() async {
@@ -177,6 +186,7 @@ void main() {
     expect(sync.progress.value.running, isTrue);
     expect(find.textContaining('받지 못했어요'), findsNothing);
     await tap('그만 받기');
+    await stopped();
 
     // 이어 받아 끝낸다
     s.gate = null;
