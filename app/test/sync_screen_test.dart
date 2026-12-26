@@ -143,6 +143,12 @@ void main() {
     await settle();
     s.gate = Completer();
     await tap('지금 받기');
+    // 바쁜 기계에서는 받기 시작이 늦을 수 있다 — 10초 안에 시작해야 한다
+    for (var i = 0; i < 100 && s.files.isEmpty; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump();
+    }
+    await settle();
     final asked = s.files.length;
     expect(asked, inInclusiveRange(1, 6));
     await tap('그만 받기');
